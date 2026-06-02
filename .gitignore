@@ -1,5 +1,14 @@
 .env
 venv_py311/
+venv/
 __pycache__/
 *.mp3
 *.ipynb
+
+# OS / editor cruft
+.DS_Store
+
+# Scratch audio captured during dev
+temp_*.webm
+temp_*.wav
+*.webm
