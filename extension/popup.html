@@ -1,68 +1,40 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <style>
-        body {
-            width: 250px;
-            padding: 10px;
-            font-family: sans-serif;
-        }
-
-        button {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            cursor: pointer;
-        }
-
-        #mute-btn {
-            background: #eee;
-            border: 1px solid #ccc;
-        }
-
-        #mute-btn.muted {
-            background: #c0392b;
-            color: #fff;
-            border-color: #a5281b;
-        }
-
-        #status {
-            margin-top: 10px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        #vad {
-            margin-top: 8px;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        #vad-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #bbb;
-            transition: background 0.1s;
-        }
-
-        #vad-dot.speaking {
-            background: #2ecc71;
-        }
-    </style>
-    <script src="popup.js"></script>
+    <meta charset="utf-8">
+    <title>Com-Mute</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="captions.js" defer></script>
+    <script src="popup.js" defer></script>
 </head>
-
 <body>
-    <h3>Com-Mute Controller</h3>
-    <button id="start-btn">Start Listening</button>
-    <button id="stop-btn" disabled>Stop Listening</button>
-    <button id="mute-btn" disabled>Mute (all) — OFF</button>
-    <div id="status">Ready</div>
-    <div id="vad"><span id="vad-dot"></span><span id="vad-label">—</span></div>
+    <header>
+        <svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#adf4cb"/>
+            <path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#15332d" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h1>Com-Mute</h1>
+        <span class="badge" id="badge">Idle</span>
+    </header>
+    <main>
+        <div id="controls">
+            <button id="start-btn" disabled>Start listening</button>
+            <button id="stop-btn" hidden>Stop listening</button>
+            <button id="mute-btn" hidden>Mute all</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <section>
+            <div class="section-head">
+                <h2>Voices</h2>
+                <button id="reset" hidden>Clear voices</button>
+            </div>
+            <p id="status" role="status">Play a video, then start listening.</p>
+            <ul id="voices"></ul>
+        </section>
+        <p id="limit">When a muted voice speaks, all tab audio goes quiet. You may hear the first words.</p>
+        <button id="captions"><b aria-hidden="true">CC</b>Toggle player captions</button>
+        <p id="caption-result" role="status" hidden></p>
+    </main>
+    <footer>Audio stays on this device. Stop clears the voices.</footer>
 </body>
-
 </html>

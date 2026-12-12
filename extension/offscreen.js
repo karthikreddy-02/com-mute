@@ -1,223 +1,225 @@
-// offscreen.js
-// Step 1: playback plumbing — capture tab audio, delay it, gate it.
-// Step 2: voice-activity detection — a parallel 16kHz analysis path runs
-//         Silero VAD (ONNX) on the live stream and reports speaking/silent.
+let session = null;
 
-// How far behind live we play, in seconds. Keep as small as the decision
-// latency allows to minimize audio/video desync.
-const DELAY_SECONDS = 1.5;
+function state() {
+    if (!session) return { running: false };
+    const { tabId, muted, analysis, speaking, current, voices, blocked } = session;
+    return { running: true, tabId, muted, analysis, speaking, current,
+        voices: voices.map(id => ({ id, muted: blocked.has(id) })) };
+}
 
-// --- Playback graph (Step 1) ---
-let media = null;
-let audioCtx = null;
-let sourceNode = null;
-let delayNode = null;
-let gateNode = null;
-let muted = false;
+function notify(error) {
+    chrome.runtime.sendMessage({ target: 'popup', state: state(), error }).catch(() => {});
+}
 
-// --- Analysis graph + VAD (Step 2) ---
-let analysisCtx = null;
-let analysisSource = null;
-let vadNode = null;
-let vadSilentGain = null;
-let vadSession = null;
-let vadState = null;     // Float32Array, shape [2,1,128] flattened
-let vadQueue = [];
-let vadRunning = false;
-let speaking = false;
-let redemption = 0;
+function applyVolume(s) {
+    const now = s.output.currentTime;
+    const gain = s.volume.gain;
+    const block = s.current !== null && s.blocked.has(s.current);
+    gain.cancelScheduledValues(now);
+    gain.setTargetAtTime(s.muted || block ? 0 : 1, now, 0.008);
+    // Every automatic mute expires, even if recognition or its worker stalls.
+    if (block && !s.muted) gain.setTargetAtTime(1, now + 0.85, 0.008);
+}
 
-const VAD_THRESHOLD = 0.5;       // prob >= this -> speech
-const REDEMPTION_FRAMES = 8;     // ~256ms hangover so the indicator doesn't flicker
-const MAX_QUEUE = 50;            // drop oldest frames if inference falls behind
+function stopAnalysis(s) {
+    s.worker?.terminate();
+    s.worker = null;
+    if (s.frames) s.frames.port.onmessage = null;
+    s.input?.close().catch(() => {});
+    s.input = null;
+    s.frames = null;
+    s.current = null;
+    s.speaking = false;
+    s.voices = [];
+    s.blocked.clear();
+}
 
-chrome.runtime.onMessage.addListener((message) => {
-    if (message.target !== 'offscreen') return;
+async function stop(error) {
+    if (!session) return;
+    const s = session;
+    session = null;
+    clearInterval(s.checkAudio);
+    clearTimeout(s.modelTimeout);
+    stopAnalysis(s);
+    s.media?.getTracks().forEach(track => track.stop());
+    await s.output.close().catch(() => {});
+    notify(error);
+}
 
-    switch (message.type) {
-        case 'start-recording':
-            start(message.data);
-            break;
-        case 'stop-recording':
-            stop();
-            break;
-        case 'toggle-mute':
-            setMuted(Boolean(message.data));
-            break;
-        default:
-            break;
-    }
-});
+async function ended(s, error) {
+    if (s !== session) return;
+    await stop(error);
+    chrome.runtime.sendMessage({ target: 'controller', type: 'ended' }).catch(() => {});
+}
 
-async function start(streamId) {
-    if (media) return; // already running
+// A live track can still supply only zeroes. Check before the volume control
+// so a deliberate mute never looks like a failed capture. Remove this tap
+// after the first signal, allowing normal pauses and silence from then on.
+function checkStartupAudio(s, source) {
+    const meter = s.output.createAnalyser();
+    source.connect(meter);
+    const samples = new Float32Array(meter.fftSize);
+    const deadline = performance.now() + 6000;
+    s.checkAudio = setInterval(() => {
+        meter.getFloatTimeDomainData(samples);
+        if (samples.some(value => Math.abs(value) > 0.00001)) {
+            clearInterval(s.checkAudio);
+            source.disconnect(meter);
+        } else if (performance.now() >= deadline) {
+            ended(s, 'No audio arrived. Capture stopped. Play the video with sound and retry.');
+        }
+    }, 80);
+}
 
+async function withTimeout(promise, message) {
+    let timer;
     try {
-        media = await navigator.mediaDevices.getUserMedia({
-            audio: {
-                mandatory: {
-                    chromeMediaSource: 'tab',
-                    chromeMediaSourceId: streamId
-                }
-            },
+        return await Promise.race([promise, new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error(message)), 4000);
+        })]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function start({ streamId, tabId }) {
+    if (session) return state();
+    const s = session = {
+        tabId, output: new AudioContext({ latencyHint: 'interactive' }),
+        muted: false, blocked: new Set(), voices: [], current: null,
+        speaking: false, analysis: 'loading'
+    };
+    try {
+        // Make sure playback is available before taking over the tab's audio.
+        await withTimeout(s.output.resume(), 'Playback is blocked. Play the video and retry.');
+        if (s.output.state !== 'running') throw new Error('Playback is unavailable.');
+        const request = navigator.mediaDevices.getUserMedia({
+            audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } },
             video: false
         });
-    } catch (err) {
-        console.error('getUserMedia (tab) failed:', err);
-        media = null;
-        return;
+        request.then(stream => {
+            if (session !== s) stream.getTracks().forEach(track => track.stop());
+        }, () => {});
+        s.media = await withTimeout(request, 'The tab did not provide audio.');
+        const [track] = s.media.getAudioTracks();
+        if (session !== s || track?.readyState !== 'live') throw new Error('No live audio track.');
+        s.volume = s.output.createGain();
+        const source = s.output.createMediaStreamSource(s.media);
+        source.connect(s.volume).connect(s.output.destination);
+        checkStartupAudio(s, source);
+        track.onended = () => ended(s);
+        s.media.oninactive = () => ended(s);
+        s.output.onstatechange = () => {
+            if (s.output.state !== 'running') ended(s, 'Audio output stopped. Capture ended.');
+        };
+        if (s.output.state !== 'running') throw new Error('Playback stopped during setup.');
+        startAnalysis(s).catch(error => analysisFailed(s, error));
+        return state();
+    } catch (error) {
+        if (session === s) await stop();
+        throw error;
     }
-
-    startPlayback();
-    startAnalysis().catch((err) => console.error('VAD analysis failed to start:', err));
 }
 
-// ---------------------------------------------------------------------------
-// Playback: source -> delay -> gate -> speakers
-// ---------------------------------------------------------------------------
-function startPlayback() {
-    audioCtx = new AudioContext();
-    sourceNode = audioCtx.createMediaStreamSource(media);
-
-    delayNode = audioCtx.createDelay(10);
-    delayNode.delayTime.value = DELAY_SECONDS;
-
-    gateNode = audioCtx.createGain();
-    gateNode.gain.value = muted ? 0 : 1;
-
-    sourceNode.connect(delayNode);
-    delayNode.connect(gateNode);
-    gateNode.connect(audioCtx.destination);
-
-    console.log(`Playback started. Delay=${DELAY_SECONDS}s, muted=${muted}`);
+function analysisFailed(s, error) {
+    if (session !== s) return;
+    clearTimeout(s.modelTimeout);
+    console.warn('Recognition stopped:', error);
+    stopAnalysis(s);
+    s.analysis = 'failed';
+    applyVolume(s);
+    notify();
 }
 
-function setMuted(value) {
-    muted = value;
-    if (gateNode && audioCtx) {
-        const now = audioCtx.currentTime;
-        gateNode.gain.setTargetAtTime(muted ? 0 : 1, now, 0.02);
-    }
-    console.log('Muted:', muted);
-}
+async function startAnalysis(s) {
+    const worker = s.worker = new Worker('recognition.js');
+    s.modelTimeout = setTimeout(() => analysisFailed(s, 'Model loading timed out'), 15000);
+    // Limit in-flight audio to about 250 ms. Ignore old results after a gap.
+    let pending = 0;
+    let generation = 0;
+    let dropped = false;
+    s.reset = () => {
+        generation++;
+        worker.postMessage({ type: 'reset' });
+        s.current = null;
+        s.speaking = false;
+        s.voices = [];
+        s.blocked.clear();
+    };
+    const fail = error => analysisFailed(s, error);
+    worker.onerror = fail;
+    worker.onmessageerror = fail;
+    worker.onmessage = ({ data }) => {
+        if (worker !== s.worker) return;
+        if (data.error) return fail(data.error);
+        if (data.ready) {
+            clearTimeout(s.modelTimeout);
+            s.analysis = 'ready';
+            notify();
+            return;
+        }
+        pending--;
+        if (data.generation !== generation) return;
+        const changed = s.speaking !== data.speaking || s.current !== data.current ||
+            s.voices.length !== data.count;
+        s.speaking = data.speaking;
+        s.current = data.current;
+        if (s.voices.length !== data.count) {
+            s.voices = Array.from({ length: data.count }, (_, i) => i + 1);
+        }
+        if (changed || data.matched) applyVolume(s);
+        if (changed) notify();
+    };
 
-// ---------------------------------------------------------------------------
-// Analysis: a separate 16kHz context feeds Silero VAD.
-// Kept off the playback context so playback stays full quality.
-// ---------------------------------------------------------------------------
-async function initVadSession() {
-    if (vadSession) return;
-    ort.env.wasm.wasmPaths = chrome.runtime.getURL('vendor/');
-    ort.env.wasm.numThreads = 1;
-    vadSession = await ort.InferenceSession.create(
-        chrome.runtime.getURL('models/silero_vad.onnx'),
-        { executionProviders: ['wasm'] }
-    );
-    console.log('Silero VAD session ready.');
-}
-
-function resetVadState() {
-    vadState = new Float32Array(2 * 1 * 128);
-    vadQueue = [];
-    speaking = false;
-    redemption = 0;
-}
-
-async function startAnalysis() {
-    await initVadSession();
-    resetVadState();
-
-    analysisCtx = new AudioContext({ sampleRate: 16000 });
-    analysisSource = analysisCtx.createMediaStreamSource(media);
-
-    await analysisCtx.audioWorklet.addModule(chrome.runtime.getURL('vad-processor.js'));
-    vadNode = new AudioWorkletNode(analysisCtx, 'vad-frame-processor');
-
-    // The worklet must reach a destination to be pulled, but we don't want to
-    // hear it — route through a silent gain so it runs without audio output.
-    vadSilentGain = analysisCtx.createGain();
-    vadSilentGain.gain.value = 0;
-
-    analysisSource.connect(vadNode);
-    vadNode.connect(vadSilentGain);
-    vadSilentGain.connect(analysisCtx.destination);
-
-    vadNode.port.onmessage = (event) => {
-        vadQueue.push(event.data);
-        if (vadQueue.length > MAX_QUEUE) vadQueue.shift();
-        pumpVad();
+    // Keep the 16 kHz mono analysis path separate from full quality output.
+    const input = s.input = new AudioContext({ sampleRate: 16000 });
+    await withTimeout(input.resume(), 'Analysis audio is unavailable.');
+    await input.audioWorklet.addModule('vad-processor.js');
+    if (s.worker !== worker) return;
+    const frames = s.frames = new AudioWorkletNode(input, 'vad-frame-processor', {
+        channelCount: 1, channelCountMode: 'explicit'
+    });
+    frames.onprocessorerror = fail;
+    input.createMediaStreamSource(s.media).connect(frames);
+    const silent = input.createGain();
+    silent.gain.value = 0;
+    frames.connect(silent).connect(input.destination);
+    frames.port.onmessage = ({ data }) => {
+        if (s.analysis !== 'ready' || s.worker !== worker) return;
+        if (pending >= 8) {
+            if (!dropped) {
+                dropped = true;
+                generation++;
+                s.current = null;
+                applyVolume(s);
+                notify();
+            }
+            return;
+        }
+        pending++;
+        worker.postMessage({ frame: data, generation, dropped }, [data.buffer]);
+        dropped = false;
     };
 }
 
-async function pumpVad() {
-    if (vadRunning || !vadSession) return;
-    vadRunning = true;
-    try {
-        while (vadQueue.length > 0) {
-            const frame = vadQueue.shift();
-            await runVadFrame(frame);
-        }
-    } finally {
-        vadRunning = false;
+async function command({ type, data }) {
+    if (type === 'start-recording') return start(data);
+    if (type === 'stop-recording') await stop();
+    if (!session || type === 'status') return state();
+    const s = session;
+    if (type === 'toggle-mute') s.muted = Boolean(data);
+    if (type === 'mute-voice' && s.voices.includes(data.id)) {
+        if (data.muted) s.blocked.add(data.id);
+        else s.blocked.delete(data.id);
     }
+    if (type === 'reset-voices' && s.worker) s.reset();
+    applyVolume(s);
+    notify();
+    return state();
 }
 
-async function runVadFrame(frame) {
-    try {
-        const feeds = {
-            input: new ort.Tensor('float32', frame, [1, frame.length]),
-            state: new ort.Tensor('float32', vadState, [2, 1, 128]),
-            sr: new ort.Tensor('int64', BigInt64Array.from([16000n]), [])
-        };
-        const out = await vadSession.run(feeds);
-        vadState = out.stateN.data; // feed state forward
-        updateSpeaking(out.output.data[0]);
-    } catch (err) {
-        console.error('VAD inference error:', err);
-    }
-}
-
-function updateSpeaking(prob) {
-    const was = speaking;
-    if (prob >= VAD_THRESHOLD) {
-        speaking = true;
-        redemption = REDEMPTION_FRAMES;
-    } else if (speaking) {
-        if (--redemption <= 0) speaking = false;
-    }
-    if (speaking !== was) {
-        // popup may be closed; ignore "no receiver" errors.
-        chrome.runtime.sendMessage({ type: 'vad-status', data: { speaking } }).catch(() => {});
-    }
-}
-
-// ---------------------------------------------------------------------------
-function stop() {
-    // playback
-    if (media) {
-        media.getTracks().forEach((track) => track.stop());
-        media = null;
-    }
-    if (audioCtx) {
-        audioCtx.close();
-        audioCtx = null;
-    }
-    sourceNode = null;
-    delayNode = null;
-    gateNode = null;
-
-    // analysis
-    if (vadNode) {
-        vadNode.port.onmessage = null;
-    }
-    if (analysisCtx) {
-        analysisCtx.close();
-        analysisCtx = null;
-    }
-    analysisSource = null;
-    vadNode = null;
-    vadSilentGain = null;
-    vadQueue = [];
-
-    console.log('Stopped.');
-}
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+    if (message.target !== 'offscreen') return;
+    command(message).then(respond, error => respond({ error: error.message }));
+    return true;
+});

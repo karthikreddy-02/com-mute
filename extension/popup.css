@@ -1,0 +1,57 @@
+:root {
+    color-scheme: dark;
+    --mint: #adf4cb;
+    --dim: #b1bfbd;
+    --line: #31413f;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    width: 336px;
+    color: #f6f9f8;
+    background: #101918;
+    font: 14px/1.45 system-ui, sans-serif;
+}
+header, .section-head, li, #controls { display: flex; align-items: center; gap: 9px; }
+header { padding: 18px 18px 14px; }
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: 19px; letter-spacing: -0.6px; }
+h2, .badge { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.badge { margin-left: auto; color: var(--dim); }
+.badge.live { color: var(--mint); }
+.badge::before, li::before {
+    content: ''; display: inline-block; width: 7px; height: 7px;
+    margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px;
+}
+main { padding: 0 18px; }
+button {
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font: inherit;
+    font-weight: 600;
+    background: #1d2c2a;
+    border: 1px solid #394b48;
+    color: inherit;
+}
+button:disabled { opacity: 0.6; cursor: wait; }
+button:hover:enabled { filter: brightness(1.14); }
+button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+#start-btn, #stop-btn { flex: 1; }
+#start-btn { background: var(--mint); border-color: transparent; color: #10211c; }
+button[aria-pressed=true] { background: #4a2d2b; color: #ffc0b6; border-color: #814943; }
+section { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 12px; }
+.section-head { justify-content: space-between; }
+#reset { border: 0; background: transparent; color: var(--mint); padding: 3px; font-size: 12px; }
+#status, #error, #caption-result, #limit { color: var(--dim); font-size: 13px; margin-top: 8px; }
+#error { color: #ffc0b6; }
+ul { padding: 0 3px; max-height: 206px; overflow-y: auto; }
+li { min-height: 49px; border-bottom: 1px solid var(--line); }
+li::before { color: #526762; margin-right: 0; }
+li.active::before { color: var(--mint); box-shadow: 0 0 0 4px #224337; }
+li.active { color: var(--mint); }
+li button { margin-left: auto; padding: 5px 10px; min-width: 78px; font-size: 13px; }
+#limit { margin: 13px 0; }
+#captions { width: 100%; font-size: 13px; }
+#captions b { border: 1px solid currentColor; padding: 0 3px; border-radius: 3px; margin-right: 8px; font-size: 11px; }
+footer { padding: 13px 16px 16px; text-align: center; color: var(--dim); font-size: 11px; }
