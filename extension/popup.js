@@ -3,8 +3,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const stopBtn = document.getElementById('stop-btn');
     const muteBtn = document.getElementById('mute-btn');
     const statusDiv = document.getElementById('status');
+    const vadDot = document.getElementById('vad-dot');
+    const vadLabel = document.getElementById('vad-label');
 
     let muted = false;
+
+    function setVad(speaking) {
+        vadDot.classList.toggle('speaking', speaking);
+        vadLabel.textContent = speaking ? 'Speaking' : 'Silent';
+    }
+
+    function resetVad() {
+        vadDot.classList.remove('speaking');
+        vadLabel.textContent = '—';
+    }
 
     function setRunningUI(running) {
         startBtn.disabled = running;
@@ -13,6 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!running) {
             muted = false;
             updateMuteButton();
+            resetVad();
+        } else {
+            setVad(false);
         }
     }
 
@@ -50,5 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
             type: 'toggle-mute',
             data: muted
         });
+    });
+
+    // Live speaking/silent updates from the VAD running in the offscreen doc.
+    chrome.runtime.onMessage.addListener((message) => {
+        if (message.type === 'vad-status') {
+            setVad(Boolean(message.data && message.data.speaking));
+        }
     });
 });
