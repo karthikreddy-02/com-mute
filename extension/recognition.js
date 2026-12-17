@@ -11,7 +11,31 @@ const rate = new ort.Tensor('int64', BigInt64Array.of(16000n), []);
 let vad, speaker, tracker;
 let hidden, context, frames, quiet, current, speaking;
 
+// Keep the longest run of matching windows for each voice, capped at 3 s.
+// Reuse only the new part of overlapping windows. Clear on reset or Stop.
+const references = new Map();
+let run;
+
+function saveReference(id, audio) {
+    if (!id) {
+        run = null;
+        return;
+    }
+    if (run?.id !== id) {
+        run = { id, audio };
+    } else if (run.audio.length < 48000) {
+        const length = Math.min(48000, run.audio.length + STRIDE * FRAME);
+        const joined = new Float32Array(length);
+        joined.set(run.audio);
+        joined.set(audio.subarray(audio.length - STRIDE * FRAME,
+            audio.length - STRIDE * FRAME + length - run.audio.length), run.audio.length);
+        run.audio = joined;
+    }
+    if (run.audio.length > (references.get(id)?.length || 0)) references.set(id, run.audio);
+}
+
 function clearSpeech() {
+    run = null;
     frames = [];
     quiet = 0;
     current = null;
@@ -51,8 +75,17 @@ async function speechProbability(frame) {
     return result.output.data[0];
 }
 
-async function processFrame({ frame, generation, dropped, type }) {
+async function processFrame({ frame, generation, dropped, type, id }) {
+    if (type === 'reference') {
+        const ref = references.get(id);
+        if (!ref) return postMessage({ reference: null, id });
+        const reference = new Float32Array(48000);
+        for (let i = 0; i < reference.length; i++) reference[i] = ref[i % ref.length];
+        postMessage({ reference, id }, [reference.buffer]);
+        return;
+    }
     if (type === 'reset') {
+        references.clear();
         tracker = new SpeakerTracker();
         resetStream();
         return;
@@ -79,6 +112,7 @@ async function processFrame({ frame, generation, dropped, type }) {
                 audio: new ort.Tensor('float32', audio, [1, 1, audio.length])
             });
             current = tracker.match(result.embs.data, preview);
+            if (!preview) saveReference(current, audio);
             matched = true;
         }
     }

@@ -31,7 +31,7 @@ module.exports = async function testVoices({ page, audio, click, until, sleep })
     await sleep(800);
     for (const [index, id] of [1, 2, 3, 4, 3, 2, 4, 1].entries()) {
         if (index === 4) {
-            await click('#voices li:nth-child(3) button');
+            await click('#voices li:nth-child(3) .turn');
             await until(() => audio('state().voices[2]?.muted'), 'Voice 3 did not stay selected');
         }
         const clip = clips[id - 1][Number(index >= 4)];

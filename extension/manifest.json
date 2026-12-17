@@ -1,10 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Com-Mute",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minimum_chrome_version": "116",
-  "description": "Recognize voices locally and mute the tab during selected speakers' turns.",
-  "permissions": ["tabCapture", "activeTab", "offscreen", "scripting"],
+  "description": "Reduce one voice in a tab while keeping the rest of the audio. Uses the optional local Com-Mute helper.",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "offscreen",
+    "scripting",
+    "nativeMessaging"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Com-Mute"

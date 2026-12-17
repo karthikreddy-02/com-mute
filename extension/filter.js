@@ -1,0 +1,132 @@
+// The service worker relays this private port to the native helper. Raw audio never enters
+// the popup, a content script, extension storage or a network connection.
+function encodePcm(samples) {
+    const bytes = new Uint8Array(samples.buffer, samples.byteOffset, samples.byteLength);
+    let result = '';
+    for (let i = 0; i < bytes.length; i += 8192) {
+        result += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    }
+    return btoa(result);
+}
+
+function decodePcm(encoded) {
+    const raw = atob(encoded);
+    if (raw.length !== 1920 * 4) throw new Error('Invalid estimate size');
+    const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
+    const samples = new Float32Array(bytes.buffer);
+    if (!samples.every(Number.isFinite)) throw new Error('Invalid estimate');
+    return samples;
+}
+
+function blend(s, wet, enable) {
+    const now = s.output.currentTime;
+    for (const [gain, value] of [[s.dry.gain, enable ? 0 : 1], [wet.gain, enable ? 1 : 0]]) {
+        gain.cancelScheduledValues(now);
+        gain.setValueAtTime(gain.value, now);
+        gain.linearRampToValueAtTime(value, now + 0.012);
+    }
+}
+
+function stopFilter(s) {
+    const f = s.filter;
+    if (!f) return;
+    s.filter = null;
+    clearTimeout(f.timeout);
+    f.port?.disconnect();
+    if (f.node) {
+        f.node.port.onmessage = null;
+        blend(s, f.wet, false);
+        setTimeout(() => {
+            f.node.port.postMessage({ stop: true });
+            if (s.output.state !== 'closed') s.source.disconnect(f.node);
+            f.node.disconnect();
+            f.wet.disconnect();
+            f.node.port.close();
+        }, 30);
+    }
+}
+
+function filterFailed(s, f, message) {
+    if (s.filter !== f) return;
+    stopFilter(s);
+    notify(message);
+}
+
+async function routeFilter(s, f, lag) {
+    if (!Number.isInteger(lag) || lag < 0 || lag > 1920) throw new Error('Invalid filter timing');
+    if (!s.filterModule) {
+        s.filterModule = s.output.audioWorklet.addModule('filter-processor.js');
+    }
+    await s.filterModule;
+    if (s.filter !== f) return;
+    const node = f.node = new AudioWorkletNode(s.output, 'voice-filter', {
+        outputChannelCount: [2], processorOptions: { lag }
+    });
+    f.wet = s.output.createGain();
+    f.wet.gain.value = 0;
+    node.onprocessorerror = () => filterFailed(s, f, 'Filter stopped. Original audio restored.');
+    node.port.onmessage = ({ data }) => {
+        if (s.filter !== f) return;
+        if (data.late) {
+            // A few isolated misses over a long broadcast should not end a session.
+            f.late++;
+            f.recentMisses = f.recentMisses.filter(seq => data.seq - seq < 50);
+            f.recentMisses.push(data.seq);
+            if (f.recentMisses.length > 3) {
+                filterFailed(s, f, 'Processing fell behind. Original audio restored.');
+            }
+            return;
+        }
+        if (data.seq - f.received >= 4) {
+            filterFailed(s, f, 'Filter timed out. Original audio restored.');
+            return;
+        }
+        if (!f.active && data.seq >= 3 && f.received >= 2) {
+            f.active = true;
+            clearTimeout(f.timeout);
+            blend(s, f.wet, true);
+            notify();
+        }
+        try {
+            f.port.postMessage({ type: 'audio', seq: data.seq, pcm: encodePcm(data.samples) });
+        } catch {
+            filterFailed(s, f, 'Helper disconnected. Original audio restored.');
+        }
+    };
+    s.source.connect(node).connect(f.wet).connect(s.volume);
+}
+
+function startFilter(s, id) {
+    stopFilter(s);
+    if (!id) return;
+    s.blocked.clear();
+    const f = s.filter = { id, active: false, received: 0, late: 0, recentMisses: [] };
+    const fail = () => filterFailed(s, f, 'Filter unavailable. Check the Mac helper. Original audio is on.');
+    f.timeout = setTimeout(fail, 12000);
+    try {
+        const port = f.port = chrome.runtime.connect({ name: 'voice-filter' });
+        port.onDisconnect.addListener(() => {
+            if (chrome.runtime.lastError) console.warn(chrome.runtime.lastError.message);
+            fail();
+        });
+        port.onMessage.addListener(message => {
+            if (s.filter !== f) return;
+            try {
+                if (message.type === 'connected') {
+                    s.worker.postMessage({ type: 'reference', id });
+                } else if (message.type === 'ready') {
+                    routeFilter(s, f, message.lag).catch(fail);
+                } else if (message.type === 'estimate' && message.seq === f.received) {
+                    const samples = decodePcm(message.pcm);
+                    f.node.port.postMessage({ samples, seq: f.received++ }, [samples.buffer]);
+                } else {
+                    fail();
+                }
+            } catch {
+                fail();
+            }
+        });
+    } catch {
+        fail();
+    }
+}

@@ -76,6 +76,7 @@ async function handle({ type, data }) {
         }
         case 'toggle-mute':
         case 'mute-voice':
+        case 'filter-voice':
         case 'reset-voices':
             return await hasDocument() ? audio(type, data) : { running: false };
         default: throw new Error('Unknown control.');
@@ -98,4 +99,21 @@ function stopTab(tabId) {
 chrome.tabs.onRemoved.addListener(stopTab);
 chrome.tabs.onUpdated.addListener((tabId, change) => {
     if (change.status === 'loading') stopTab(tabId);
+});
+
+// Brave exposes native messaging in the service worker. Relay one connection
+// from this extension's offscreen audio page and close both ends together.
+chrome.runtime.onConnect.addListener(port => {
+    if (port.name !== 'voice-filter' || port.sender?.url !== offscreenUrl) {
+        port.disconnect();
+        return;
+    }
+    const host = chrome.runtime.connectNative('com.commute.filter');
+    port.onMessage.addListener(message => host.postMessage(message));
+    host.onMessage.addListener(message => port.postMessage(message));
+    port.onDisconnect.addListener(() => host.disconnect());
+    host.onDisconnect.addListener(() => {
+        if (chrome.runtime.lastError) console.warn(chrome.runtime.lastError.message);
+        port.disconnect();
+    });
 });

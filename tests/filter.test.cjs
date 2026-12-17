@@ -1,0 +1,89 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const vm = require('node:vm');
+
+function extensionFile(name) {
+    return readFileSync(join(__dirname, '../extension', name), 'utf8');
+}
+
+function processor(lag) {
+    let Filter;
+    const messages = [];
+    vm.runInNewContext(extensionFile('filter-processor.js'), {
+        AudioWorkletProcessor: class {
+            port = { postMessage: m => messages.push(structuredClone(m)), close() {} };
+        },
+        registerProcessor(name, implementation) {
+            assert.equal(name, 'voice-filter');
+            Filter = implementation;
+        }
+    });
+    const node = new Filter({ processorOptions: { lag } });
+    const send = data => node.port.onmessage({ data });
+    function tick(left, right) {
+        const input = [new Float32Array(128).fill(left), new Float32Array(128).fill(right)];
+        const output = [new Float32Array(128), new Float32Array(128)];
+        const live = node.process([input], [output]);
+        return { output, live };
+    }
+    return { node, messages, send, tick };
+}
+
+test('Align the estimate with stereo samples across a full ring and preserve the stereo difference', () => {
+    const { messages, send, tick } = processor(1212);
+    const impulse = 17865;
+    for (let i = 0; i < 27000; i += 128) {
+        const { output } = tick(0.75, 0.25);
+        for (let j = 0; j < 128; j++) {
+            const pos = i + j - 6144;
+            const removed = pos === impulse ? 0.47 : 0;
+            assert.ok(Math.abs(output[0][j] - (pos < 0 ? 0 : 0.75 - removed)) < 1e-6);
+            assert.ok(Math.abs(output[1][j] - (pos < 0 ? 0 : 0.25 - removed)) < 1e-6);
+        }
+        if (messages.length) {
+            const { seq, samples } = messages.shift();
+            assert.equal(samples.length, 1920);
+            assert.ok(samples.every(value => value === 0.5));
+            const prediction = new Float32Array(1920);
+            if (seq === Math.floor((impulse + 1212) / 1920)) prediction[(impulse + 1212) % 1920] = 0.5;
+            send({ seq, samples: prediction });
+        }
+    }
+});
+
+test('Discard a late estimate, pass the original through and end the worklet on Stop', () => {
+    const { messages, send, tick } = processor(1212);
+    for (let i = 0; i < 55; i++) tick(0.5, 0.125);
+    send({ seq: 0, samples: new Float32Array(1920).fill(1) });
+    assert.ok(messages.at(-1).late);
+    for (let i = 0; i < 165; i++) {
+        const { output } = tick(0.5, 0.125);
+        assert.ok(output[0].every(x => x === 0.5));
+        assert.ok(output[1].every(x => x === 0.125));
+    }
+    send({ stop: true });
+    assert.equal(tick(0, 0).live, false);
+});
+
+test('Keep unique samples from overlapping reference windows and discard them on reset', async () => {
+    const messages = [];
+    const worker = {
+        importScripts() {}, SpeakerTracker: class {}, postMessage: m => messages.push(m),
+        self: { location: { href: 'https://commute.test/' } }, URL,
+        ort: { Tensor: class {}, env: { wasm: {} }, InferenceSession: { create: async () => ({}) } }
+    };
+    vm.runInNewContext(extensionFile('recognition.js'), worker);
+    const original = Float32Array.from({ length: 64000 }, (_, i) => i);
+    for (let i = 0; i <= 32768; i += 8192) {
+        worker.saveReference(3, original.slice(i, i + 22528));
+    }
+    await worker.processFrame({ type: 'reference', id: 3 });
+    const reference = messages.find(m => m.id === 3).reference;
+    assert.equal(reference.length, 48000);
+    assert.ok(reference.every((value, i) => value === i));
+    await worker.processFrame({ type: 'reset' });
+    await worker.processFrame({ type: 'reference', id: 3 });
+    assert.equal(messages.at(-1).reference, null);
+});

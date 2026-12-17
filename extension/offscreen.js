@@ -4,6 +4,7 @@ function state() {
     if (!session) return { running: false };
     const { tabId, muted, analysis, speaking, current, voices, blocked } = session;
     return { running: true, tabId, muted, analysis, speaking, current,
+        filterId: session.filter?.id || null, filtering: !!session.filter?.active,
         voices: voices.map(id => ({ id, muted: blocked.has(id) })) };
 }
 
@@ -22,6 +23,7 @@ function applyVolume(s) {
 }
 
 function stopAnalysis(s) {
+    stopFilter(s);
     s.worker?.terminate();
     s.worker = null;
     if (s.frames) s.frames.port.onmessage = null;
@@ -85,7 +87,7 @@ async function withTimeout(promise, message) {
 async function start({ streamId, tabId }) {
     if (session) return state();
     const s = session = {
-        tabId, output: new AudioContext({ latencyHint: 'interactive' }),
+        tabId, output: new AudioContext({ latencyHint: 'interactive', sampleRate: 48000 }),
         muted: false, blocked: new Set(), voices: [], current: null,
         speaking: false, analysis: 'loading'
     };
@@ -104,8 +106,9 @@ async function start({ streamId, tabId }) {
         const [track] = s.media.getAudioTracks();
         if (session !== s || track?.readyState !== 'live') throw new Error('No live audio track.');
         s.volume = s.output.createGain();
-        const source = s.output.createMediaStreamSource(s.media);
-        source.connect(s.volume).connect(s.output.destination);
+        const source = s.source = s.output.createMediaStreamSource(s.media);
+        s.dry = s.output.createGain();
+        source.connect(s.dry).connect(s.volume).connect(s.output.destination);
         checkStartupAudio(s, source);
         track.onended = () => ended(s);
         s.media.oninactive = () => ended(s);
@@ -152,6 +155,16 @@ async function startAnalysis(s) {
     worker.onmessage = ({ data }) => {
         if (worker !== s.worker) return;
         if (data.error) return fail(data.error);
+        if ('reference' in data) {
+            if (!s.filter || s.filter.id !== data.id) return;
+            if (!data.reference) return filterFailed(s, s.filter, 'Wait for more speech and retry.');
+            try {
+                s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference) });
+            } catch {
+                filterFailed(s, s.filter, 'Helper disconnected. Original audio restored.');
+            }
+            return;
+        }
         if (data.ready) {
             clearTimeout(s.modelTimeout);
             s.analysis = 'ready';
@@ -209,10 +222,19 @@ async function command({ type, data }) {
     const s = session;
     if (type === 'toggle-mute') s.muted = Boolean(data);
     if (type === 'mute-voice' && s.voices.includes(data.id)) {
-        if (data.muted) s.blocked.add(data.id);
+        if (data.muted) {
+            stopFilter(s);
+            s.blocked.add(data.id);
+        }
         else s.blocked.delete(data.id);
     }
-    if (type === 'reset-voices' && s.worker) s.reset();
+    if (type === 'filter-voice' && s.worker && (data.id === null || s.voices.includes(data.id))) {
+        startFilter(s, data.id);
+    }
+    if (type === 'reset-voices' && s.worker) {
+        stopFilter(s);
+        s.reset();
+    }
     applyVolume(s);
     notify();
     return state();
