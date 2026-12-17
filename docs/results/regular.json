@@ -1,0 +1,11 @@
+{
+  "gain_db_voices_1_2_3_4_crowd": [
+    -0.58,
+    -2.25,
+    -15.91,
+    -0.54,
+    -3.45
+  ],
+  "error_improvement_db": 6.93,
+  "capture_alignment_samples_16k": 8172
+}

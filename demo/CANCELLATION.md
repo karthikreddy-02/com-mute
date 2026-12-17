@@ -5,7 +5,7 @@ Press **Play**, then switch between **Current**, **Lookahead** and **Trained**.
 **Ideal** plays the original tracks without Voice 3.
 
 **Lookahead was the most promising option for selective muting.** It can still leave words audible.
-The existing Brave extension does not use either experimental filter.
+Brave now includes a streaming version of Lookahead. The trained filter remains an offline experiment.
 
 ## What changed
 
@@ -45,7 +45,7 @@ When the selected person was absent, that method had the largest median error.
 
 The separate 13-second listening test gives a more favorable example.
 Voice 3 lost 15.09 dB with Current, 24.25 dB with Lookahead and 18.54 dB with Trained.
-The previous [Brave recording](../docs/listen.html) includes tab capture and uses a sample from live voice discovery.
+The [Brave comparison](../docs/listen.html) includes tab capture and uses samples from live voice discovery.
 This offline comparison gives each method the same three-second sample directly.
 
 ## Did the added context matter?

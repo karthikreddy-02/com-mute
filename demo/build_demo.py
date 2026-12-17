@@ -8,8 +8,11 @@ import numpy as np
 here = Path(__file__).resolve().parent
 out = here / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
-experiment = parser.parse_args().cancel
+options = parser.add_mutually_exclusive_group()
+options.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
+options.add_argument('--lookahead', action='store_true', help='Include the Brave lookahead recording')
+args = parser.parse_args()
+experiment = args.cancel
 folder = out / 'cancel' if experiment else out
 if experiment:
     scores = json.loads((folder / 'report.json').read_text())['demo']
@@ -28,6 +31,15 @@ else:
     method = ('Brave played one combined track. We recorded the extension output, aligned it with the original '
               'and converted it to 16 kHz mono.')
     result = 'Switch between Original and Brave filter to hear how much of Voice 3 remains.'
+    if args.lookahead:
+        scores['lookahead'] = json.loads((out / 'lookahead.json').read_text())
+        modes = {
+            'brave': ('Regular', 'Brave ran the standard filter with a 128 ms audio buffer.'),
+            'lookahead': ('Lookahead', 'Brave checked the voice using up to 640 ms of upcoming sound.'),
+        }
+        method = ('We recorded both modes separately inside Brave. Each run learned the voices again. '
+                  'We aligned the audio to remove the playback delays and converted it to 16 kHz mono.')
+        result = 'Switch between Regular and Lookahead while Voice 3 overlaps the other readers.'
 
 modes = {
     'original': ('Original', 'Listen for the orange track. Voice 3 enters after 1.7 seconds.'),
