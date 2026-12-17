@@ -46,8 +46,15 @@ def main():
     verifier = 'redimnet_b2_vox2.onnx'
     shutil.copyfile(HERE.parent / 'extension/models' / verifier, APP / 'models' / verifier)
     shutil.copyfile(HERE / 'host.py', APP / 'host.py')
+    shutil.copyfile(HERE / 'voice_cc.py', APP / 'voice_cc.py')
+    model = HERE / 'models' / 'ggml-base.en.bin'
+    cli = shutil.which('whisper-cli')
+    setup = ''
+    if cli and model.is_file():
+        shutil.copyfile(model, APP / 'models' / model.name)
+        setup = 'export COM_MUTE_WHISPER=' + shlex.quote(str(Path(cli).absolute())) + '\n'
     command = shlex.join([sys.executable, '-I', '-u', str(APP / 'host.py')])
-    launcher.write_text('#!/bin/sh\nexec ' + command + ' "$@"\n')
+    launcher.write_text('#!/bin/sh\n' + setup + 'exec ' + command + ' "$@"\n')
     launcher.chmod(0o700)
     manifest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     manifest.write_text(json.dumps({

@@ -10,6 +10,11 @@ import sys
 import numpy as np
 import onnxruntime as ort
 
+# Brave starts this script in isolated Python mode. Only load our sibling.
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import voice_cc
+
 MODELS = Path(__file__).resolve().parent / 'models'
 RATE = 16000
 BLOCK = 640  # 40 ms at 16 kHz. The browser sends 3x this at 48 kHz.
@@ -150,6 +155,10 @@ class VoiceFilter:
         self.tail = voice[BLOCK:]
 
         self.protect_other_sounds(voice[:BLOCK])
+        # This block is already delayed, verified and gain-adjusted. Neither
+        # the captioner nor the strict mute needs the original soundtrack.
+        self.selected = voice[:BLOCK]
+        self.detected = bool(np.mean(self.selected ** 2) > self.reference_power * 0.012)
         upsampled = np.zeros_like(mono)
         upsampled[::3] = voice[:BLOCK] * 3
         stream = np.concatenate((self.up, upsampled))
@@ -225,6 +234,9 @@ def receive():
 def serve():
     send({'type': 'connected'})
     processor = None
+    captions = None
+    cc_available = voice_cc.available()
+    skip_cc = 0
     expected = 0
     while (message := receive()) is not None:
         pcm = np.frombuffer(base64.b64decode(message['pcm'], validate=True), dtype='<f4')
@@ -232,13 +244,32 @@ def serve():
             ahead = message.get('lookahead') is True
             processor = (LookaheadFilter if ahead else VoiceFilter)(Models(), pcm)
             lag = LAG_48K + (FUTURE_BLOCKS * 3 * BLOCK if ahead else 0)
-            send({'type': 'ready', 'lag': lag, 'lookahead': ahead})
+            send({'type': 'ready', 'lag': lag, 'lookahead': ahead,
+                  'voiceCC': cc_available, 'strict': True})
         elif processor and message['type'] == 'audio' and message['seq'] == expected:
             if message.get('newClip') is True:
                 processor.reset_context()
+                skip_cc = FUTURE_BLOCKS + 1 if ahead else 1
             estimate = processor.estimate(pcm)
             payload = base64.b64encode(estimate.astype('<f4').tobytes()).decode('ascii')
-            send({'type': 'estimate', 'seq': expected, 'pcm': payload})
+            reply = {'type': 'estimate', 'seq': expected, 'pcm': payload,
+                     'detected': processor.detected}
+            epoch = message.get('cc', 0)
+            if skip_cc:
+                epoch = 0
+                skip_cc -= 1
+            if cc_available and (epoch or captions is not None):
+                try:
+                    if captions is None:
+                        captions = voice_cc.VoiceCaptions(processor)
+                    text = captions.update(epoch, processor.selected, processor.detected)
+                    if text:
+                        reply.update(cc=epoch, caption=text)
+                except Exception as error:
+                    # A caption failure must never disconnect the audio stream.
+                    cc_available = False
+                    reply.update(cc=epoch, ccError=type(error).__name__)
+            send(reply)
             expected += 1
         else:
             raise ValueError('Unexpected command or missing audio')
