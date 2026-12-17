@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 from compare import RATE
-from host import BLOCK, FUTURE_BLOCKS, LAG_48K, LookaheadFilter
+from host import BLOCK, FUTURE_BLOCKS, LAG_48K, STEP_BLOCKS, LookaheadFilter, VoiceFilter
 
 
 class Inline:
@@ -32,6 +32,38 @@ class FakeModels:
 
 
 class LookaheadTests(unittest.TestCase):
+    def test_pause_starts_fresh_checks_without_losing_enrollment(self):
+        models = FakeModels()
+        processor = VoiceFilter(models, np.ones(RATE * 3, dtype='f'))
+        target = processor.target
+        for _ in range(16):
+            processor.protect_other_sounds(np.ones(BLOCK, 'f'))
+        processor.h.fill(1)
+        processor.c.fill(1)
+        processor.quiet_blocks = STEP_BLOCKS - 1
+        for _ in range(10):
+            output = processor.estimate(np.zeros(3 * BLOCK, 'f'))
+            np.testing.assert_array_equal(output, 0)
+        self.assertIs(processor.target, target)
+        self.assertIsNone(processor.pending)
+        self.assertEqual(processor.blocks, 0)
+        for state in (processor.h, processor.c, processor.recent):
+            np.testing.assert_array_equal(state, 0)
+        processor.quiet_blocks = 0
+        for _ in range(16):
+            processor.protect_other_sounds(np.full(BLOCK, 2, 'f'))
+        np.testing.assert_array_equal(models.windows[-1], np.full(BLOCK * 16, 2, 'f'))
+
+    def test_clip_change_keeps_lookahead_audio_aligned(self):
+        processor = LookaheadFilter(FakeModels(), np.ones(RATE * 3, dtype='f'))
+        for i in range(1, 42):
+            if i == 20:
+                processor.reset_context()
+                self.assertFalse(processor.history)
+            voice = np.full(BLOCK, i, 'f')
+            processor.protect_other_sounds(voice)
+            np.testing.assert_array_equal(voice, max(0, i - FUTURE_BLOCKS))
+
     def test_delayed_blocks_use_correct_identity_window(self):
         models = FakeModels()
         processor = LookaheadFilter(models, np.ones(RATE * 3, dtype='f'))

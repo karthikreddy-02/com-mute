@@ -77,10 +77,31 @@ class VoiceFilter:
         self.kernel = lowpass()
         self.down = np.zeros(TAPS - 1, 'f')
         self.up = np.zeros(TAPS - 1, 'f')
+        self.quiet_blocks = 0
+
+    def reset_context(self):
+        # Drop the previous scene's speaker dynamics, not the enrolled voice.
+        # Leave the sample clock and any delayed audio in place.
+        self.h.fill(0)
+        self.c.fill(0)
+        self.previous.fill(0)
+        self.tail.fill(0)
+        self.reset_checks()
+
+    def reset_checks(self):
+        self.blocks = 0
+        self.recent.fill(0)
+        if self.pending:
+            self.pending.cancel()
+            self.pending = None
+        self.confidence = self.gain = 1.0
 
     def protect_other_sounds(self, voice):
         # Limit subtraction for faint estimates and likely speaker swaps.
         # These thresholds are heuristics, not calibrated probabilities.
+        if self.quiet_blocks >= STEP_BLOCKS:
+            # Start the next speaker check with speech, not a window of silence.
+            return
         self.recent[:-BLOCK] = self.recent[BLOCK:]
         self.recent[-BLOCK:] = voice
         self.blocks += 1
@@ -89,7 +110,7 @@ class VoiceFilter:
             similarity = self.pending.result() @ self.target
             self.confidence = float(np.clip((similarity - 0.03) / 0.12, 0.2, 1.0))
             self.pending = None
-        if self.blocks >= 16 and self.blocks % 8 == 0 and self.pending is None:
+        if self.blocks >= FUTURE_BLOCKS and self.blocks % STEP_BLOCKS == 0 and self.pending is None:
             if np.mean(self.recent ** 2) > 0.12 * self.reference_power:
                 self.pending = self.models.checker.submit(self.models.identity, self.recent.copy())
             else:
@@ -110,18 +131,22 @@ class VoiceFilter:
         full = np.concatenate((self.down, mono))
         self.down = full[-(TAPS - 1):]
         audio = np.convolve(full, self.kernel, mode='valid')[::3]
+        self.quiet_blocks = self.quiet_blocks + 1 if np.mean(audio ** 2) < 1e-8 else 0
+        if self.quiet_blocks == STEP_BLOCKS:
+            self.reset_context()
         window = np.concatenate((self.previous, audio))
         self.previous = window[-OVERLAP:]
-        frames, self.h, self.c = self.model.run(None, {
-            **self.condition, 'wav': window[None], 'h': self.h, 'c': self.c
-        })
         # VoxLock v2 returns windowed frames at about -2x input scale.
         # Four overlapping squared Hann windows sum to 1.5.
         voice = np.zeros_like(window)
         voice[:OVERLAP] = self.tail
-        for i, frame in enumerate(frames[0]):
-            offset = i * HOP
-            voice[offset:offset + WINDOW] -= frame / 3
+        if self.quiet_blocks < STEP_BLOCKS:
+            frames, self.h, self.c = self.model.run(None, {
+                **self.condition, 'wav': window[None], 'h': self.h, 'c': self.c
+            })
+            for i, frame in enumerate(frames[0]):
+                offset = i * HOP
+                voice[offset:offset + WINDOW] -= frame / 3
         self.tail = voice[BLOCK:]
 
         self.protect_other_sounds(voice[:BLOCK])
@@ -142,6 +167,11 @@ class LookaheadFilter(VoiceFilter):
         super().__init__(models, reference)
         self.history = deque(maxlen=3 * STEP_BLOCKS)
         self.waiting = deque()
+
+    def reset_checks(self):
+        # The pending check belongs to audio still in the delay queue.
+        # Keep that decision and clock, but start a fresh identity window.
+        self.history.clear()
 
     def check_identity(self, segment):
         if np.mean(segment ** 2) < 1e-9:
@@ -204,6 +234,8 @@ def serve():
             lag = LAG_48K + (FUTURE_BLOCKS * 3 * BLOCK if ahead else 0)
             send({'type': 'ready', 'lag': lag, 'lookahead': ahead})
         elif processor and message['type'] == 'audio' and message['seq'] == expected:
+            if message.get('newClip') is True:
+                processor.reset_context()
             estimate = processor.estimate(pcm)
             payload = base64.b64encode(estimate.astype('<f4').tobytes()).decode('ascii')
             send({'type': 'estimate', 'seq': expected, 'pcm': payload})

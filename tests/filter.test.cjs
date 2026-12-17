@@ -56,6 +56,23 @@ function verifyStereo(lag, delay) {
 test('Align stereo samples after ring wrap in regular mode', () => verifyStereo(1212, 6144));
 test('Align stereo samples after ring wrap in lookahead mode', () => verifyStereo(31932, 36864));
 
+test('Remove residual solo speech, keep stereo detail and release for mixed speech', () => {
+    const { messages, send, tick } = processor(0);
+    for (let i = 0; i < 90; i++) {
+        const { output } = tick(0.35, 0.15);
+        if (messages.length) {
+            const { seq } = messages.shift();
+            // The first estimate leaves 6% of the center amplitude.
+            // The next estimate accounts for less than half of that signal.
+            send({ seq, samples: new Float32Array(1920).fill(seq === 0 ? 0.25 : 0.1) });
+        }
+        if (i < 50 || (i >= 63 && i < 65)) continue;
+        const center = i < 63 ? 0 : 0.25 - 0.94 * 0.1;
+        assert.ok(output[0].every(x => Math.abs(x - (center + 0.1)) < 1e-6));
+        assert.ok(output[1].every(x => Math.abs(x - (center - 0.1)) < 1e-6));
+    }
+});
+
 test('Discard a late estimate, pass the original through and end the worklet on Stop', () => {
     const { messages, send, tick } = processor(1212);
     for (let i = 0; i < 55; i++) tick(0.5, 0.125);
