@@ -39,6 +39,7 @@ async function measureSync(page, audio) {
 module.exports = async function testFilter({ page, audio, popup, click, until, sleep, openPopup, closePopup, video }) {
     const folder = path.resolve(__dirname, '../demo/output');
     const ahead = process.argv.includes('--lookahead');
+    const strictCC = process.argv.includes('--voice-cc');
     const overlay = () => page.locator('canvas[data-com-mute-delay]').count();
     async function play(name) {
         const wav = fs.readFileSync(path.join(folder, name + '.wav')).toString('base64');
@@ -63,6 +64,12 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     if (ahead) {
         await click('#lookahead');
         await until(() => audio('state().lookahead'), 'Lookahead did not turn on');
+    }
+    if (strictCC) {
+        await click('#voice-cc');
+        await until(() => audio('state().voiceCC'), 'Cannot enable CC');
+        await click('#strict');
+        await until(() => audio('state().strict'), 'Cannot enable strict mute');
     }
     await click(target);
     try {
@@ -101,7 +108,16 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     `);
     await sleep(300);
     await play('original');
-    await sleep(ahead ? 14300 : 13600);
+    if (strictCC) {
+        let visible = 0;
+        for (let i = 0; i < 56; i++) {
+            if (await page.locator('[data-com-mute-cc]').isVisible()) visible++;
+            await sleep(250);
+        }
+        assert.ok(visible > 0, 'No muted voice captions appeared');
+    } else {
+        await sleep(ahead ? 14300 : 13600);
+    }
     const performance = await audio('[state(),session.filter?.received,session.filter?.late]');
     console.log('After mix', performance);
     assert.equal(performance[0].filtering, true);
@@ -115,7 +131,8 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         samples.forEach((frame, i) => pcm.set(frame, i * 2048));
         return encodePcm(pcm);
     })()`);
-    fs.writeFileSync(path.join(folder, ahead ? 'lookahead.f32' : 'brave.f32'), Buffer.from(data, 'base64'));
+    const name = strictCC ? 'strict.f32' : ahead ? 'lookahead.f32' : 'brave.f32';
+    fs.writeFileSync(path.join(folder, name), Buffer.from(data, 'base64'));
     if (process.argv.includes('--soak')) {
         // Exercise a sustained stream with the popup closed. Do not record these repeats.
         await closePopup();

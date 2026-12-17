@@ -5,6 +5,10 @@ It reduces **one voice** in a playing tab, even when two people speak together.
 The experimental filter also affects some of the crowd and other voices.
 It can leave words audible. It does not generate replacement speech.
 
+For stronger muting, select **Strict mute**. This silences both channels when Com-Mute detects the selected voice.
+You also lose overlapping speech, music and crowd noise during those moments. Missed speech can still get through.
+Select **CC for muted voice** for local English captions. The two settings work independently.
+
 **[Listen to a four-voice test](docs/listen.html)**. Download the HTML file and open it locally.
 Select **Preview Voice 3**. Press **Play** and switch between **Regular**, **Lookahead** and **Ideal**.
 The page contains the real extension output and works offline. The ideal mix uses the separate source recordings.
@@ -35,6 +39,20 @@ For browser matching alone, run `./scripts/setup-model.sh` and follow steps 2 th
 Without the helper, a match silences the whole tab while that person speaks.
 The older Python prototype in `main.py` and `engine.py` runs separately.
 
+### Optional local English captions
+
+Install [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with `whisper-cli` on your path.
+We tested the Homebrew version 1.9.2. From this directory, run the following commands.
+
+```sh
+./scripts/setup-captions.sh
+./scripts/install-brave.sh
+```
+
+The first script downloads and verifies the [148 MB English model](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en.bin).
+The second script sets up the helper with that model. Reload Com-Mute at `brave://extensions`.
+Leave the player's own captions off if you want only the muted voice.
+
 ## Select a voice
 
 1. Wait for the commentator to speak alone for about three seconds. Look for the highlighted voice number.
@@ -55,13 +73,29 @@ While the helper filters the audio, the list stays fixed.
 | Control | Effect |
 | --- | --- |
 | **Mute** | Keeps reducing one voice until you select **Unmute** or end the session. |
+| **Strict mute** | Silences the whole mix on a match. This also silences other speakers during overlap. |
+| **CC for muted voice** | Shows delayed English captions for speech the helper attributes to your selected voice. |
 | **Lookahead** | Delays the picture and sound by about 0.77 seconds while filtering. Starts off for each session. |
 | **Mute all** | Silences the whole tab until you release it. Preserves the other settings. |
-| **Toggle player captions** | Switches existing YouTube captions or an HTML subtitle track on or off. |
+| **Toggle player captions for all** | Switches existing YouTube captions or an HTML subtitle track on or off. |
 | **Stop listening** | Ends capture, closes the helper and clears temporary voice data. |
 
-The player controls caption availability and language. Com-Mute does not transcribe or separate captions by speaker.
+The player controls its own caption availability and language. Local captions work independently of those tracks.
 Protected content can block audio capture. Some embedded players hide caption controls.
+
+### Strict mute and local captions
+
+Both options start off each session. The helper estimates the selected voice before Com-Mute changes playback volume.
+Strict mute uses the energy of that estimate. It covers up to 40 ms of buffered audio before a match.
+It also bridges gaps of up to 240 ms. It fades the mix at each edge to avoid clicks.
+Keep Strict mute off when you want to hear overlapping speakers.
+
+Com-Mute sends only the estimated voice to the local caption model after another speaker check.
+It groups up to four seconds of audio at a time. Expect several seconds of delay.
+The recognizer can miss words, make mistakes or include another speaker. It skips some phrases when busy.
+Captions appear over the video and disappear when you unmute, change Shorts or disable them.
+Captions need the helper. They stop if the browser switches to backup matching.
+The model uses additional CPU while enabled. Com-Mute keeps the audio and text in memory only.
 
 ## How Lookahead works
 
@@ -114,6 +148,25 @@ Filtering uses the CPU. We did not measure battery drain. Select **Stop listenin
 
 ## What the tests show
 
+### Strict mute with captions
+
+In Brave we selected reader 2277 once and enabled both new settings.
+The reader's three clips lost 40.29, 46.05 and 40.13 dB of total signal level.
+The other reader lost 0.01 dB. **Unmute** restored the original level.
+Captions appeared for all three selected clips and none for the other reader.
+We checked expected keywords and visibility. This test does not establish word accuracy.
+
+With four readers and crowd noise, we enabled Strict mute, Lookahead and local captions together.
+The selected Voice 3 lost 48.45 dB. Voices 2 and 4 lost 59.23 and 58.66 dB.
+Voice 1 lost 3.47 dB and the crowd lost 13.56 dB.
+We used the waveform comparison below. Strict mute removed much of the other commentary during overlap.
+Use regular mute with captions if keeping other speakers audible matters more.
+
+In a separate check on the [ESPN Short](https://www.youtube.com/shorts/1qxxV-Okf4w), we selected Voice 1.
+No caption appeared during the first 11 seconds after selection.
+Captions appeared after we swiped away and returned to the opening of the clip.
+We checked visibility without saving the transcript. We could not verify the speaker or wording.
+
 ### One click across Shorts
 
 We opened a [public NBA on ESPN Short](https://www.youtube.com/shorts/1qxxV-Okf4w) in a temporary, signed-out Brave profile.
@@ -144,7 +197,7 @@ This test measures speech with one person at a time. A mixed soundtrack is harde
 The [Shorts test](tests/shorts.cjs) checks for at least 15 dB of reduction on each return.
 It allows the other reader to lose up to 1 dB.
 
-### Four voices and crowd noise
+### Four voices and crowd noise with Strict mute off
 
 Four LibriSpeech readers spoke separately first. We selected Voice 3 in the popup.
 For the next 13 seconds, the extension received one combined track with stadium noise.
@@ -219,6 +272,10 @@ python="$HOME/Library/Application Support/Com-Mute/venv/bin/python"
 "$python" demo/compare.py demo/output/sources
 "$python" demo/check_pairs.py demo/output/sources
 node tests/brave.cjs --shorts
+# Optional. Requires whisper-cli and the local English model.
+node tests/brave.cjs --shorts --voice-cc
+node tests/brave.cjs --filter --lookahead --voice-cc
+"$python" demo/score_brave.py --strict
 node tests/brave.cjs --filter
 "$python" demo/score_brave.py
 node tests/brave.cjs --filter --lookahead --soak
@@ -227,7 +284,8 @@ node tests/brave.cjs --filter --lookahead --soak
 "$python" demo/build_demo.py --lookahead
 ```
 
-The scripts save audio and scores in `demo/output/`. The browser score check requires at least 6 dB of target reduction.
+The scripts save audio and scores in `demo/output/`. The strict test measures loss of overlapping speech separately.
+The regular and Lookahead comparisons require at least 6 dB of target reduction.
 It also checks the other tracks, the difference between tracks and the error against the ideal mix.
 Omit `--soak` to skip four additional playback cycles with the popup closed.
 
@@ -239,6 +297,9 @@ Omit `--soak` to skip four additional playback cycles with the popup closed.
   We also processed one mix through the filter. [Test sources and timings](demo/compare.py)
 
 ## Model and runtime sources
+
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) runs the optional English [Whisper](https://github.com/openai/whisper) model locally.
+  The [caption setup script](scripts/setup-captions.sh) verifies the model checksum before installation.
 
 - [VoxLock](https://github.com/arbazsiddiqui/voxlock) supplies the [v2 enrollment and streaming models](https://huggingface.co/arbazsiddiqui/voxlock/tree/1df3074af3359070ec1c08d9627f3a28d711b9b9).
   See the [Apache 2.0 license](native/LICENSE.voxlock) and [attribution](native/NOTICE). The setup script downloads the weights separately.
