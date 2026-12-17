@@ -141,6 +141,14 @@ async function startAnalysis(s) {
     let pending = 0;
     let generation = 0;
     let dropped = false;
+    // The helper checks the selected voice itself. Suspend discovery during
+    // filtering to avoid enrolling combinations of overlapping speakers.
+    s.pauseMatching = () => {
+        generation++;
+        dropped = true;
+        s.current = null;
+        s.speaking = false;
+    };
     s.reset = () => {
         generation++;
         worker.postMessage({ type: 'reset' });
@@ -198,7 +206,7 @@ async function startAnalysis(s) {
     silent.gain.value = 0;
     frames.connect(silent).connect(input.destination);
     frames.port.onmessage = ({ data }) => {
-        if (s.analysis !== 'ready' || s.worker !== worker) return;
+        if (s.analysis !== 'ready' || s.worker !== worker || s.filter?.active) return;
         if (pending >= 8) {
             if (!dropped) {
                 dropped = true;

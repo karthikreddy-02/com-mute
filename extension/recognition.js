@@ -7,6 +7,7 @@ const PREVIEW = 25;   // Check known voices after 800 ms of speech
 const WINDOW = 44;    // 1.408 s at 16 kHz
 const STRIDE = 16;    // 512 ms between matches during speech
 const SILENCE = 5;    // release after 160 ms without speech
+const BREAK = 12;     // keep the window across pauses shorter than 384 ms
 const rate = new ort.Tensor('int64', BigInt64Array.of(16000n), []);
 let vad, speaker, tracker;
 let hidden, context, frames, quiet, current, speaking;
@@ -16,7 +17,7 @@ let hidden, context, frames, quiet, current, speaking;
 const references = new Map();
 let run;
 
-function saveReference(id, audio) {
+function saveReference(id, audio, fresh = STRIDE * FRAME) {
     if (!id) {
         run = null;
         return;
@@ -24,11 +25,11 @@ function saveReference(id, audio) {
     if (run?.id !== id) {
         run = { id, audio };
     } else if (run.audio.length < 48000) {
-        const length = Math.min(48000, run.audio.length + STRIDE * FRAME);
+        const length = Math.min(48000, run.audio.length + fresh);
         const joined = new Float32Array(length);
         joined.set(run.audio);
-        joined.set(audio.subarray(audio.length - STRIDE * FRAME,
-            audio.length - STRIDE * FRAME + length - run.audio.length), run.audio.length);
+        joined.set(audio.subarray(audio.length - fresh,
+            audio.length - fresh + length - run.audio.length), run.audio.length);
         run.audio = joined;
     }
     if (run.audio.length > (references.get(id)?.length || 0)) references.set(id, run.audio);
@@ -95,15 +96,22 @@ async function processFrame({ frame, generation, dropped, type, id }) {
     if (speech) {
         speaking = true;
         quiet = 0;
-    } else if (speaking && ++quiet >= SILENCE) {
-        clearSpeech();
+    } else if (frames.length) {
+        quiet++;
+        if (quiet >= BREAK) clearSpeech();
+        else if (quiet >= SILENCE) {
+            speaking = false;
+            current = null;
+        }
     }
 
     let matched = false;
-    if (speaking) {
+    if (speaking || frames.length) {
         frames.push(frame);
         const preview = frames.length === PREVIEW && tracker.profiles.length > 0;
         if ((preview || frames.length >= WINDOW) && speech) {
+            // A window ending in a pause waits for speech before recognition.
+            const fresh = (frames.length - WINDOW + STRIDE) * FRAME;
             const window = frames.slice(-WINDOW);
             const audio = new Float32Array(FRAME * window.length);
             window.forEach((chunk, i) => audio.set(chunk, i * FRAME));
@@ -112,7 +120,7 @@ async function processFrame({ frame, generation, dropped, type, id }) {
                 audio: new ort.Tensor('float32', audio, [1, 1, audio.length])
             });
             current = tracker.match(result.embs.data, preview);
-            if (!preview) saveReference(current, audio);
+            if (!preview) saveReference(current, audio, fresh);
             matched = true;
         }
     }

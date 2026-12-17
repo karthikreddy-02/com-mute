@@ -70,14 +70,15 @@ test('Discard a late estimate, pass the original through and end the worklet on 
 test('Keep unique samples from overlapping reference windows and discard them on reset', async () => {
     const messages = [];
     const worker = {
-        importScripts() {}, SpeakerTracker: class {}, postMessage: m => messages.push(m),
+        importScripts() {}, SpeakerTracker: require('../extension/speaker-tracker.js').SpeakerTracker, postMessage: m => messages.push(m),
         self: { location: { href: 'https://commute.test/' } }, URL,
         ort: { Tensor: class {}, env: { wasm: {} }, InferenceSession: { create: async () => ({}) } }
     };
     vm.runInNewContext(extensionFile('recognition.js'), worker);
     const original = Float32Array.from({ length: 64000 }, (_, i) => i);
-    for (let i = 0; i <= 32768; i += 8192) {
-        worker.saveReference(3, original.slice(i, i + 22528));
+    // The third window waited five extra frames for speech after a pause.
+    for (const i of [0, 8192, 18944, 27136]) {
+        worker.saveReference(3, original.slice(i, i + 22528), i === 18944 ? 10752 : 8192);
     }
     await worker.processFrame({ type: 'reference', id: 3 });
     const reference = messages.find(m => m.id === 3).reference;
@@ -86,4 +87,27 @@ test('Keep unique samples from overlapping reference windows and discard them on
     await worker.processFrame({ type: 'reset' });
     await worker.processFrame({ type: 'reference', id: 3 });
     assert.equal(messages.at(-1).reference, null);
+});
+
+test('Release a muted speaker promptly but keep short pauses in a reference', async () => {
+    const worker = {
+        importScripts() {}, SpeakerTracker: require('../extension/speaker-tracker.js').SpeakerTracker, postMessage() {},
+        self: { location: { href: 'https://commute.test/' } }, URL,
+        ort: { Tensor: class {}, env: { wasm: {} }, InferenceSession: { create: async () => ({}) } }
+    };
+    vm.createContext(worker);
+    const run = code => vm.runInContext(code, worker);
+    run(extensionFile('recognition.js'));
+    await run('queue');
+    worker.speechProbability = async frame => frame[0];
+    await worker.processFrame({ frame: [1] });
+    run('current = 3');
+    for (let i = 0; i < 5; i++) await worker.processFrame({ frame: [0] });
+    assert.equal(run('current'), null);
+    assert.equal(run('speaking'), false);
+    assert.equal(run('frames.length'), 6);
+    await worker.processFrame({ frame: [1] });
+    assert.equal(run('frames.length'), 7);
+    for (let i = 0; i < 12; i++) await worker.processFrame({ frame: [0] });
+    assert.equal(run('frames.length'), 0);
 });

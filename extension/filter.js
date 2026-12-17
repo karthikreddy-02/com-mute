@@ -83,6 +83,7 @@ async function routeFilter(s, f, lag) {
         }
         if (!f.active && data.seq >= 3 && f.received >= 2) {
             f.active = true;
+            s.pauseMatching();
             clearTimeout(f.timeout);
             blend(s, f.wet, true);
             notify();

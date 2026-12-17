@@ -14,7 +14,7 @@ function describe(s) {
     if (s.analysis === 'loading') return 'Loading local voice matching…';
     if (s.muted) return 'All tab audio is muted.';
     if (s.filterId) {
-        return s.filtering ? 'Reducing Voice ' + s.filterId + ' · Local filter on'
+        return s.filtering ? 'Filtering Voice ' + s.filterId + '. Restore to find new voices.'
             : 'Starting filter for Voice ' + s.filterId + '…';
     }
     if (s.current) return 'Voice ' + s.current + ' is speaking.';
