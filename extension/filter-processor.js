@@ -49,7 +49,8 @@ class FilterProcessor extends AudioWorkletProcessor {
             // Include soft leading consonants, but never write behind the read head.
             if (data.detected && power > 1e-9 * CHUNK && voicePower > 0.05 * power) {
                 const from = Math.max(start - CHUNK, this.position - this.delay);
-                for (let i = from; i < start + CHUNK; i++) this.speech[i & (RING - 1)] = 1;
+                const release = data.shortRelease ? 2 : 6;
+                for (let i = from; i < start + CHUNK; i++) this.speech[i & (RING - 1)] = release;
             }
             if (power > 1e-7 * CHUNK && residual < 0.015 * power) {
                 for (let i = 0; i < CHUNK; i++) this.solo[(start + i) & (RING - 1)] = 1;
@@ -76,8 +77,8 @@ class FilterProcessor extends AudioWorkletProcessor {
             this.target[read] = 0;
             this.solo[read] = 0;
             // Strict mute cuts both channels, including any overlapping
-            // speaker. Bridge gaps of 240 ms and fade at both edges.
-            if (this.speech[read]) this.hold = 6 * CHUNK + 1;
+            // speaker. Bridge 240 ms, or 80 ms at a likely end of speech.
+            if (this.speech[read]) this.hold = this.speech[read] * CHUNK + 1;
             else if (this.hold) this.hold--;
             this.speech[read] = 0;
             this.quiet = Math.max(0, Math.min(192, this.quiet + (this.strict && this.hold ? 1 : -1)));

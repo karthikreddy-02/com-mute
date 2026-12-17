@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-async function measureSync(page, audio) {
+async function measureSync(page, audio, delayMs) {
     const start = await audio(`(() => {
         window.heard = null;
         const timer = setInterval(() => {
@@ -32,13 +32,23 @@ async function measureSync(page, audio) {
     const heard = await audio('window.heard');
     const delta = Math.round(shown - heard);
     console.log('Flash / tone / difference in ms', Math.round(shown-at), Math.round(heard-at), delta);
-    assert.ok(heard > start && heard-at >= 750 && shown-at >= 735 && Math.abs(delta) < 120,
+    assert.ok(heard > start && Math.abs(heard - at - delayMs) < 140 &&
+        Math.abs(shown - at - delayMs) < 140 && Math.abs(delta) < 120,
         'Audio and picture timing mismatch');
 }
 
 module.exports = async function testFilter({ page, audio, popup, click, until, sleep, openPopup, closePopup, video }) {
     const folder = path.resolve(__dirname, '../demo/output');
-    const ahead = process.argv.includes('--lookahead');
+    const delayMs = process.argv.includes('--one-second') ? 1000 : process.argv.includes('--lookahead') ? 768 : 0;
+    const ahead = delayMs !== 0;
+    async function selectDelay() {
+        await popup(`(() => {
+            const select = document.querySelector('#lookahead');
+            select.value = "${delayMs}";
+            select.dispatchEvent(new Event('change'));
+        })()`);
+        await until(() => audio('state().lookaheadMs === ' + delayMs), 'Cannot select delay');
+    }
     const strictCC = process.argv.includes('--voice-cc');
     const overlay = () => page.locator('canvas[data-com-mute-delay]').count();
     async function play(name) {
@@ -60,11 +70,8 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         console.log('After', name, 'voice count', count);
         assert.equal(count, index + 1, 'Unexpected voice assignment during enrollment');
     }
-    assert.ok(!await audio('state().lookahead'));
-    if (ahead) {
-        await click('#lookahead');
-        await until(() => audio('state().lookahead'), 'Lookahead did not turn on');
-    }
+    assert.equal(await audio('state().lookaheadMs'), 0);
+    if (ahead) await selectDelay();
     if (strictCC) {
         await click('#voice-cc');
         await until(() => audio('state().voiceCC'), 'Cannot enable CC');
@@ -81,7 +88,8 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     }
     if (ahead) {
         await until(overlay, 'Missing delayed video');
-        await measureSync(page, audio);
+        assert.equal(await page.locator('canvas[data-com-mute-delay]').getAttribute('data-com-mute-delay'), String(delayMs));
+        await measureSync(page, audio, delayMs);
         await page.evaluate(() => {
             const video = document.querySelector('video');
             video.textTracks[0].addCue(new VTTCue(0, video.currentTime + 10, 'Com-Mute test'));
@@ -116,12 +124,13 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         }
         assert.ok(visible > 0, 'No muted voice captions appeared');
     } else {
-        await sleep(ahead ? 14300 : 13600);
+        await sleep(13600 + delayMs);
     }
     const performance = await audio('[state(),session.filter?.received,session.filter?.late]');
     console.log('After mix', performance);
     assert.equal(performance[0].filtering, true);
     assert.equal(performance[0].filterId, 3);
+    assert.equal(performance[0].lookaheadMs, delayMs);
     assert.equal(performance[0].voices.length, 4, 'Overlapping voices changed the list');
     const data = await audio(`(() => {
         session.volume.disconnect(tap);
@@ -131,7 +140,7 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         samples.forEach((frame, i) => pcm.set(frame, i * 2048));
         return encodePcm(pcm);
     })()`);
-    const name = strictCC ? 'strict.f32' : ahead ? 'lookahead.f32' : 'brave.f32';
+    const name = strictCC ? 'strict.f32' : delayMs === 1000 ? 'one_second.f32' : ahead ? 'lookahead.f32' : 'brave.f32';
     fs.writeFileSync(path.join(folder, name), Buffer.from(data, 'base64'));
     if (process.argv.includes('--soak')) {
         // Exercise a sustained stream with the popup closed. Do not record these repeats.
@@ -147,11 +156,11 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         const end = await video();
         assert.ok(end.time - start.time > 50 && !end.paused && !end.muted);
         if (ahead) {
-            await sleep(1000);
-            await measureSync(page, audio);
+            await sleep(delayMs + 300);
+            await measureSync(page, audio, delayMs);
         }
         await openPopup();
-        assert.equal(await popup('document.querySelector("#lookahead").checked'), ahead);
+        assert.equal(await popup('document.querySelector("#lookahead").value'), String(delayMs));
         assert.equal(await popup(`document.querySelector('${target}').textContent`), 'Unmute');
     }
     await click(target);
@@ -180,10 +189,9 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     await until(() => audio('!state().muteId && !state().filterId'), 'Unmute failed after recovery');
     if (ahead) {
         await page.locator('video').evaluate(v => v.style.display = 'none');
-        await click('#lookahead');
-        await until(() => audio('state().lookahead'), 'Lookahead restart failed');
+        await selectDelay();
         await click(target);
-        await until(() => audio('!state().lookahead && state().muteId === 3 && state().filtering'),
+        await until(() => audio('!state().lookaheadMs && state().muteId === 3 && state().filtering'),
             'Failed to keep voice muted after losing the picture', 12000);
         assert.equal(await overlay(), 0);
         await page.locator('video').evaluate(v => v.style.display = '');

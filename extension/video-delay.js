@@ -101,13 +101,19 @@
                 buffer.fillText(line, width / 2, y, width * 0.92);
             });
         }
-        function begin(delayMs) {
-            const area = v => v.clientWidth * v.clientHeight;
+        function begin(delayMs, shorts) {
+            const area = v => {
+                if (!shorts) return v.clientWidth * v.clientHeight;
+                const r = v.getBoundingClientRect();
+                return Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left)) *
+                    Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top));
+            };
             video = [...document.querySelectorAll('video')]
                 .filter(v => !v.paused && !v.ended && v.readyState >= 2 && area(v) &&
                     getComputedStyle(v).visibility !== 'hidden')
                 .sort((a, b) => area(b) - area(a))[0];
-            if (!video?.requestVideoFrameCallback || video.mediaKeys || delayMs !== 768) return stop();
+            if (!video?.requestVideoFrameCallback || video.mediaKeys || ![768, 1000].includes(delayMs)) return stop();
+            const capacity = Math.ceil(delayMs / 32) + 2;
             overlay = document.createElement('canvas');
             overlay.dataset.comMuteDelay = String(delayMs);
             overlay.setAttribute('aria-hidden', 'true');
@@ -133,7 +139,7 @@
                         }
                         buffer.drawImage(video, 0, 0, width, height);
                         subtitles(width, height);
-                        if (frames.length >= 26) frames.shift().image.close();
+                        if (frames.length >= capacity) frames.shift().image.close();
                         frames.push({ image: surface.transferToImageBitmap(), time: time + delayMs });
                         last = time;
                     }
@@ -154,7 +160,7 @@
         port.onMessage.addListener(message => {
             try {
                 if (message.show && ready) active = true;
-                else if (!video) begin(message.delayMs);
+                else if (!video) begin(message.delayMs, message.shorts);
                 else stop();
             } catch {
                 stop();

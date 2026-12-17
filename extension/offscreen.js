@@ -5,7 +5,7 @@ function state() {
     const { tabId, muted, analysis, speaking, current, voices, muteId, shortsOrigin } = session;
     return { running: true, tabId, muted, analysis, speaking, current,
         muteId, shortsOrigin,
-        lookahead: !!session.lookahead,
+        lookaheadMs: session.lookaheadMs || 0,
         strict: !!session.strict, voiceCC: !!session.voiceCC,
         optionError: session.filter?.ccError ||
             (session.strict && session.filter?.active && !session.filter.supportsStrict
@@ -177,7 +177,7 @@ async function startAnalysis(s) {
             if (!data.reference) return filterFailed(s, s.filter, 'Wait for more speech and retry.');
             try {
                 s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference),
-                    lookahead: s.filter.lookahead });
+                    lookahead: !!s.filter.lookaheadMs, lookaheadMs: s.filter.lookaheadMs });
             } catch {
                 filterFailed(s, s.filter, 'Helper disconnected.');
             }
@@ -241,6 +241,7 @@ async function command({ type, data }) {
     if (type === 'short-changed') {
         if (s.filter) {
             s.filter.newClip = true;
+            refreshPicture(s, s.filter);
             if (s.voiceCC) configureCaptions(s, s.filter);
         }
         s.pauseMatching?.();
@@ -254,8 +255,9 @@ async function command({ type, data }) {
         if (s.filter) configureCaptions(s, s.filter);
     }
     if (type === 'toggle-mute') s.muted = Boolean(data);
-    if (type === 'set-lookahead' && s.lookahead !== Boolean(data)) {
-        s.lookahead = Boolean(data);
+    if (type === 'set-lookahead' && (s.lookaheadMs || 0) !== data) {
+        if (![0, 768, 1000].includes(data)) throw new Error('Unsupported playback delay.');
+        s.lookaheadMs = data;
         if (s.muteId) selectVoice(s, s.muteId);
     }
     if (type === 'mute-voice' && s.worker && s.voices.includes(data.id)) {

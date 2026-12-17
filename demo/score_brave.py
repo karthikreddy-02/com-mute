@@ -9,9 +9,10 @@ folder = Path(__file__).parent / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--lookahead', action='store_true')
+mode.add_argument('--one-second', action='store_true')
 mode.add_argument('--strict', action='store_true', help='Measure whole-mix muting separately from speaker isolation')
 args = parser.parse_args()
-name = 'strict' if args.strict else 'lookahead' if args.lookahead else 'brave'
+name = 'one_second' if args.one_second else 'strict' if args.strict else 'lookahead' if args.lookahead else 'brave'
 stems = np.load(folder / 'stems.npy')
 full = np.fromfile(folder / (name + '.f32'), dtype='<f4')
 captured = np.convolve(full, lowpass(), mode='same')[::3]

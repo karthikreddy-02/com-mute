@@ -96,6 +96,7 @@ function stopFilter(s) {
     if (!f) return;
     s.filter = null;
     clearTimeout(f.timeout);
+    clearTimeout(f.pictureTimer);
     closeCaptions(f);
     f.port?.disconnect();
     f.picture?.disconnect();
@@ -126,8 +127,8 @@ function filterFailed(s, f, message) {
     if (s.muteId !== f.id) return;
     // Keep the user's request separate from the life of a helper process.
     // A removed Shorts player cannot keep displaying delayed video.
-    if (f.lookahead) {
-        s.lookahead = false;
+    if (f.lookaheadMs) {
+        s.lookaheadMs = 0;
         s.filterError = 'Lookahead stopped. Switching to regular voice mute.';
         startFilter(s, f.id);
     } else {
@@ -143,34 +144,55 @@ function filterFailed(s, f, message) {
     notify();
 }
 
-function startPicture(s, f) {
+// Shorts may replace or empty the old video before reporting the URL change.
+// Keep the audio queue and speaker sample while the next player starts.
+function refreshPicture(s, f, attempt = 0) {
+    if (s.filter !== f || !f.active || !f.lookaheadMs) return;
+    const previous = f.picture;
+    f.picture = null;
+    f.pictureReady = false;
+    previous?.disconnect();
+    clearTimeout(f.pictureTimer);
+    f.pictureTimer = setTimeout(() => {
+        if (s.filter === f) startPicture(s, f, attempt + 1);
+    }, attempt ? 500 : 250);
+}
+
+function startPicture(s, f, attempt = 0) {
     const picture = f.picture = chrome.runtime.connect({ name: 'video-delay' });
-    const failed = () => filterFailed(s, f,
-        'Lookahead needs a visible video.');
+    const failed = () => {
+        if (s.filter !== f || f.picture !== picture) return;
+        if (s.shortsOrigin && f.active && attempt < 4) refreshPicture(s, f, attempt);
+        else filterFailed(s, f, 'Lookahead needs a visible video.');
+    };
+    if (attempt) f.pictureTimer = setTimeout(failed, 2500);
     picture.onDisconnect.addListener(() => {
         void chrome.runtime.lastError;
         failed();
     });
     picture.onMessage.addListener(message => {
-        if (message.ready) f.pictureReady = true;
-        else failed();
+        if (s.filter !== f || f.picture !== picture) return;
+        if (!message.ready) return failed();
+        clearTimeout(f.pictureTimer);
+        f.pictureReady = true;
+        if (f.active) picture.postMessage({ show: true });
     });
-    picture.postMessage({ tabId: s.tabId, delayMs: f.delay / 48 });
+    picture.postMessage({ tabId: s.tabId, delayMs: f.delay / 48, shorts: !!s.shortsOrigin });
 }
 
 async function routeFilter(s, f, message) {
     f.supportsCC = !!message.voiceCC;
     f.supportsStrict = !!message.strict;
     const lag = message.lag;
-    const extra = f.delay - 6144;
-    if (!!message.lookahead !== f.lookahead || !Number.isInteger(lag) ||
+    const extra = f.delayBlocks * 1920;
+    if (!!message.lookahead !== !!f.lookaheadMs || !Number.isInteger(lag) ||
         lag < extra || lag > extra + 1920) throw new Error('Incompatible helper timing');
     if (!s.filterModule) {
         s.filterModule = s.output.audioWorklet.addModule('filter-processor.js');
     }
     await s.filterModule;
     if (s.filter !== f) return;
-    if (f.lookahead) startPicture(s, f);
+    if (f.lookaheadMs) startPicture(s, f);
     const node = f.node = new AudioWorkletNode(s.output, 'voice-filter', {
         outputChannelCount: [2], processorOptions: { lag, delay: f.delay, strict: !!s.strict }
     });
@@ -191,7 +213,7 @@ async function routeFilter(s, f, message) {
         }
         try {
             if (!f.active && f.pictureReady && (data.seq + 1) * 1920 >= f.delay &&
-                f.received >= (f.lookahead ? 18 : 2)) {
+                f.received >= f.delayBlocks + 2) {
                 f.picture?.postMessage({ show: true });
                 f.active = true;
                 configureCaptions(s, f);
@@ -215,10 +237,13 @@ async function routeFilter(s, f, message) {
 function startFilter(s, id) {
     stopFilter(s);
     if (!id) return;
-    const lookahead = !!s.lookahead;
+    const lookaheadMs = s.lookaheadMs || 0;
+    // The helper queues 40 ms blocks. The rest of the playback delay
+    // covers capture, processing and messaging (128 or 160 ms).
+    const delayBlocks = lookaheadMs === 1000 ? 21 : lookaheadMs === 768 ? 16 : 0;
     const f = s.filter = {
         id, active: false, received: 0, late: 0, recentMisses: [], epoch: 0,
-        lookahead, pictureReady: !lookahead, delay: 6144 + (lookahead ? 16 * 1920 : 0)
+        lookaheadMs, delayBlocks, pictureReady: !lookaheadMs, delay: (lookaheadMs || 128) * 48
     };
     const fail = () => filterFailed(s, f, 'Check the Mac helper.');
     f.timeout = setTimeout(fail, 12000);
@@ -237,7 +262,8 @@ function startFilter(s, id) {
                     routeFilter(s, f, message).catch(fail);
                 } else if (message.type === 'estimate' && message.seq === f.received) {
                     const samples = decodePcm(message.pcm);
-                    f.node.port.postMessage({ samples, seq: f.received++, detected: !!message.detected }, [samples.buffer]);
+                    f.node.port.postMessage({ samples, seq: f.received++, detected: !!message.detected,
+                        shortRelease: !!message.shortRelease }, [samples.buffer]);
                     if (message.cc) showCaption(f, message);
                 } else {
                     fail();

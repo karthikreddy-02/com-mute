@@ -55,6 +55,7 @@ function verifyStereo(lag, delay) {
 
 test('Align stereo samples after ring wrap in regular mode', () => verifyStereo(1212, 6144));
 test('Align stereo samples after ring wrap in lookahead mode', () => verifyStereo(31932, 36864));
+test('Align stereo samples after ring wrap with a one-second delay', () => verifyStereo(41532, 48000));
 
 test('Strict mute zeros both channels only near detected speech and releases after gaps', () => {
     const { messages, send, tick } = processor(0);
@@ -100,6 +101,23 @@ test('A faint estimate under a loud sound cannot silence both channels', () => {
             send({ seq, samples: new Float32Array(1920).fill(0.05), detected: true });
         }
         if (i >= 48) assert.ok(output.every(channel => channel.every(x => x > 0.45)));
+    }
+});
+
+test('Release strict mute after 80 ms of predicted absence at a speaker change', () => {
+    const { messages, send, tick } = processor(0);
+    send({ strict: true });
+    for (let i = 0; i < 142; i++) {
+        const { output } = tick(0.5, -0.25);
+        if (messages.length) {
+            const { seq } = messages.shift();
+            const detected = seq === 2;
+            send({ seq, samples: new Float32Array(1920).fill(detected ? 0.1 : 0), detected,
+                shortRelease: detected });
+        }
+        // The voice ends at tick 93. Two 40 ms blocks add 30 ticks.
+        if (i >= 93 && i < 123) assert.ok(output.every(channel => channel.every(x => x === 0)));
+        if (i >= 125) assert.ok(output[0].every(x => x === 0.5));
     }
 });
 

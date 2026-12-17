@@ -7,6 +7,8 @@ const fs = require('node:fs');
 module.exports = async function testShorts({ page, audio, popup, click, until, sleep, openPopup, closePopup }) {
     const target = '#voices li:first-child .voice-mute';
     const cc = process.argv.includes('--voice-cc');
+    const delayed = process.argv.includes('--one-second');
+    const picture = page.locator('canvas[data-com-mute-delay="1000"]');
     const overlay = page.locator('[data-com-mute-cc]');
     const isSelected = () => audio('state().muteId === 1 && state().voices[0].muted && state().filtering');
     const clipA = 'sources/2277-149896-0006';
@@ -23,7 +25,7 @@ module.exports = async function testShorts({ page, audio, popup, click, until, s
     async function reading(name) {
         await audio('inputEnergy = 0; outputEnergy = 0; true');
         await play(name);
-        await sleep(4550);
+        await sleep(delayed ? 5300 : 4550);
         const [input, output] = await audio('[inputEnergy,outputEnergy]');
         console.log('Reader', name, 'dB', (10 * Math.log10(output/input)).toFixed(1),
             await audio('[state().muteId,session.filter?.received,session.filter?.late]'));
@@ -37,6 +39,14 @@ module.exports = async function testShorts({ page, audio, popup, click, until, s
     await sleep(4350);
     await until(() => audio('state().voices.length === 1'), 'Missing reference');
     assert.doesNotMatch(await popup('document.body.innerText'), /Mute turn/);
+    if (delayed) {
+        await popup(`(() => {
+            const select = document.querySelector('#lookahead');
+            select.value = "1000";
+            select.dispatchEvent(new Event('change'));
+        })()`);
+        await until(() => audio('state().lookaheadMs === 1000'), 'No one-second delay');
+    }
     if (cc) {
         assert.ok(await audio('!state().strict && !state().voiceCC'));
         await click('#strict');
@@ -58,6 +68,7 @@ module.exports = async function testShorts({ page, audio, popup, click, until, s
     }
     await click(target);
     await until(isSelected, 'No active speaker mute', 12000);
+    if (delayed) await until(() => picture.isVisible(), 'No delayed picture');
     if (cc) {
         console.log('Voice options', await audio('[state().optionError,session.filter.ccReady]'));
         await until(() => audio('session.filter.ccReady'), 'No caption renderer');
@@ -106,6 +117,10 @@ module.exports = async function testShorts({ page, audio, popup, click, until, s
         await next.play();
     });
     const other = await reading('intro-1');
+    if (delayed) {
+        assert.ok(await picture.isVisible(), 'Lost delayed picture on replacement player');
+        assert.equal(await audio('state().lookaheadMs'), 1000);
+    }
     if (cc) {
         assert.equal(await overlay.count(), 0, 'Old line survived a swipe');
         assert.equal(await audio('lines.length'), 1, 'Captioned a different reader');
@@ -134,6 +149,7 @@ module.exports = async function testShorts({ page, audio, popup, click, until, s
     }
     await click(target);
     await until(() => audio('!state().muteId && !session.filter && session.dry.gain.value > 0.99'), 'Unmute failed');
+    if (delayed) await until(async () => !await picture.count(), 'Unmute left a delayed picture');
     const unmuted = await reading(clipA);
     console.log('Output changes in dB', { gains, other, unmuted });
     assert.ok(gains.every(db => db < (cc ? -35 : -15)), 'Selected speaker came back at high volume');

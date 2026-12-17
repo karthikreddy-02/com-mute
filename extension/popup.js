@@ -15,7 +15,7 @@ function describe(s) {
     if (s.muted) return 'All tab audio is muted.';
     if (s.muteId) {
         const voice = 'Voice ' + s.muteId;
-        if (s.filtering) return voice + (s.lookahead ? ' mute is on with lookahead.' : ' mute is on.');
+        if (s.filtering) return voice + (s.lookaheadMs ? ' mute is on with lookahead.' : ' mute is on.');
         if (s.filterError) return voice + ' mute is using backup matching.';
         return 'Muting ' + voice + '…';
     }
@@ -35,7 +35,7 @@ function render(s) {
     element('strict').checked = !!s.strict;
     element('voice-cc').checked = !!s.voiceCC;
     element('strict').disabled = element('voice-cc').disabled = busy;
-    element('lookahead').checked = !!s.lookahead;
+    element('lookahead').value = String(s.lookaheadMs || 0);
     element('lookahead').disabled = busy;
     muteButton.textContent = s.muted ? 'Unmute all' : 'Mute all';
     muteButton.setAttribute('aria-pressed', String(!!s.muted));
@@ -96,7 +96,7 @@ startButton.onclick = () => control('start-capture', { tabId: activeTab });
 stopButton.onclick = () => control('stop-capture');
 muteButton.onclick = () => control('toggle-mute', !state.muted);
 element('reset').onclick = () => control('reset-voices');
-element('lookahead').onchange = event => control('set-lookahead', event.target.checked);
+element('lookahead').onchange = event => control('set-lookahead', Number(event.target.value));
 element('strict').onchange = event => control('set-strict', event.target.checked);
 element('voice-cc').onchange = event => control('set-voice-cc', event.target.checked);
 element('captions').onclick = async () => {

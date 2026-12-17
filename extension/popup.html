@@ -42,8 +42,12 @@
                 <span><strong>CC for muted voice</strong><small>English · Local captions appear after a delay.</small></span>
             </label>
             <label>
-                <input id="lookahead" type="checkbox">
-                <span><strong>Lookahead</strong><small>Delay picture and sound by 0.77 s.</small></span>
+                <span><strong>Lookahead</strong><small>Delay picture and sound.</small></span>
+                <select id="lookahead" aria-label="Lookahead delay">
+                    <option value="0">Off</option>
+                    <option value="768">0.77 seconds</option>
+                    <option value="1000">1 second</option>
+                </select>
             </label>
         </div>
         <p id="limit"></p>

@@ -194,7 +194,7 @@ function connectVideo(audioPort) {
                 player.postMessage({ show: true });
                 return;
             }
-            if (player || !Number.isInteger(message.tabId) || message.delayMs !== 768) {
+            if (player || !Number.isInteger(message.tabId) || ![768, 1000].includes(message.delayMs)) {
                 throw new Error('Invalid video delay request');
             }
             const tabId = message.tabId;
@@ -208,7 +208,7 @@ function connectVideo(audioPort) {
             player.onMessage.addListener(event => {
                 if (!closed) audioPort.postMessage({ ready: event.ready === true });
             });
-            player.postMessage({ delayMs: message.delayMs });
+            player.postMessage({ delayMs: message.delayMs, shorts: message.shorts === true });
         } catch {
             player?.disconnect();
             audioPort.disconnect();

@@ -56,6 +56,9 @@ test('Never silently replace a selection or reapply it after explicit Unmute', a
         }}
     }`, env);
     const voice = (id, muted) => env.command({ type: 'mute-voice', data: { id, muted } });
+    const delay = data => env.command({ type: 'set-lookahead', data });
+    await assert.rejects(delay(1234), /Unsupported playback delay/);
+    for (const ms of [768, 1000, 0]) assert.equal((await delay(ms)).lookaheadMs, ms);
     const initial = await voice(1, true);
     assert.ok(initial.voices[0].muted && initial.filterError);
     assert.equal(timers.size, 1);
@@ -72,4 +75,28 @@ test('Never silently replace a selection or reapply it after explicit Unmute', a
     retry();
     assert.equal(env.state().filterId, null);
     assert.equal(env.state().filterError, null);
+});
+
+test('Ignore obsolete picture connections after a swipe and cancel pending video changes on Stop', () => {
+    const timers = new Set();
+    const env = vm.createContext({
+        clearTimeout: timer => timers.delete(timer),
+        setTimeout(fn) { timers.add(fn); return fn; }
+    });
+    vm.runInContext(source('filter'), env);
+    let disconnected = 0;
+    const f = { lookaheadMs: 1000, active: true, pictureReady: true,
+        picture: { disconnect() { disconnected++; } }, epoch: 0 };
+    const s = { filter: f, muteId: 3 };
+    env.refreshPicture(s, f);
+    env.refreshPicture(s, f);
+    assert.equal(disconnected, 1);
+    assert.equal(timers.size, 1);
+    assert.equal(s.muteId, 3);
+    assert.equal(f.pictureReady, false);
+    const queued = [...timers][0];
+    env.stopFilter(s);
+    assert.equal(timers.size, 0);
+    queued();
+    assert.equal(s.filter, null);
 });
