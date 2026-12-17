@@ -18,6 +18,15 @@ function decodePcm(encoded) {
     return samples;
 }
 
+// A missing estimate leaves the original sound in the mixer. Keep filtering
+// after a transient CPU spike. Stop only for sustained losses or a hung host.
+function overloaded(f, seq) {
+    f.late++;
+    f.recentMisses = f.recentMisses.filter(previous => seq - previous < 50);
+    f.recentMisses.push(seq);
+    return f.recentMisses.length >= 15; // 30% of a two-second window
+}
+
 function blend(s, wet, enable) {
     const now = s.output.currentTime;
     for (const [gain, value] of [[s.dry.gain, enable ? 0 : 1], [wet.gain, enable ? 1 : 0]]) {
@@ -69,16 +78,12 @@ async function routeFilter(s, f, lag) {
     node.port.onmessage = ({ data }) => {
         if (s.filter !== f) return;
         if (data.late) {
-            // A few isolated misses over a long broadcast should not end a session.
-            f.late++;
-            f.recentMisses = f.recentMisses.filter(seq => data.seq - seq < 50);
-            f.recentMisses.push(data.seq);
-            if (f.recentMisses.length > 3) {
+            if (overloaded(f, data.seq)) {
                 filterFailed(s, f, 'Processing fell behind. Original audio restored.');
             }
             return;
         }
-        if (data.seq - f.received >= 4) {
+        if (data.seq - f.received >= 8) {
             filterFailed(s, f, 'Filter timed out. Original audio restored.');
             return;
         }

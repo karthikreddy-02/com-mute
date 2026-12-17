@@ -67,6 +67,19 @@ test('Discard a late estimate, pass the original through and end the worklet on 
     assert.equal(tick(0, 0).live, false);
 });
 
+test('Recover from brief bursts of late blocks but stop on sustained overload', () => {
+    const bridge = {};
+    vm.runInNewContext(extensionFile('filter.js'), bridge);
+    const f = { late: 0, recentMisses: [] };
+    for (const start of [0, 50, 300, 500]) {
+        for (let n = start; n < start + 6; n++) assert.equal(bridge.overloaded(f, n), false);
+    }
+    assert.equal(f.late, 24);
+    assert.equal(f.recentMisses.length, 6);
+    for (let n = 506; n < 514; n++) assert.equal(bridge.overloaded(f, n), false);
+    assert.equal(bridge.overloaded(f, 514), true);
+});
+
 test('Keep unique samples from overlapping reference windows and discard them on reset', async () => {
     const messages = [];
     const worker = {
