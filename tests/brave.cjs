@@ -68,6 +68,17 @@ async function run(context) {
         const video = document.querySelector('video');
         const canvas = document.createElement('canvas');
         const paint = canvas.getContext('2d');
+        window.flash = () => {
+            paint.fillStyle = '#fff';
+            paint.fillRect(0, 0, 300, 150);
+            const tone = sound.createOscillator();
+            const gain = sound.createGain();
+            gain.gain.value = 0.25;
+            tone.connect(gain).connect(sound.destination);
+            tone.start();
+            tone.stop(sound.currentTime + 0.13);
+            setTimeout(() => paint.clearRect(0, 0, 300, 150), 200);
+        };
         setInterval(() => paint.fillText(String(Date.now()), 10, 10), 50);
         const stream = canvas.captureStream(20);
         const sound = window.sound = new AudioContext();

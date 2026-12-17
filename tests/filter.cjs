@@ -4,8 +4,42 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
+async function measureSync(page, audio) {
+    const start = await audio(`(() => {
+        window.heard = null;
+        const timer = setInterval(() => {
+            if (peak() > 0.06) {
+                window.heard = performance.timeOrigin + performance.now();
+                clearInterval(timer);
+            }
+        }, 6);
+        setTimeout(() => clearInterval(timer), 2500);
+        return performance.timeOrigin + performance.now();
+    })()`);
+    const [at, shown] = await page.evaluate(async () => {
+        const canvas = document.querySelector('canvas[data-com-mute-delay]');
+        const ctx = canvas.getContext('2d');
+        const now = () => performance.timeOrigin + performance.now();
+        const at = now();
+        window.flash();
+        while (now() - at < 2000) {
+            if (ctx.getImageData(50, 50, 1, 1).data[0] > 200) return [at, now()];
+            await new Promise(requestAnimationFrame);
+        }
+        throw new Error('No delayed flash');
+    });
+    await page.waitForTimeout(250);
+    const heard = await audio('window.heard');
+    const delta = Math.round(shown - heard);
+    console.log('Flash / tone / difference in ms', Math.round(shown-at), Math.round(heard-at), delta);
+    assert.ok(heard > start && heard-at >= 750 && shown-at >= 735 && Math.abs(delta) < 120,
+        'Audio and picture timing mismatch');
+}
+
 module.exports = async function testFilter({ page, audio, popup, click, until, sleep, openPopup, closePopup, video }) {
     const folder = path.resolve(__dirname, '../demo/output');
+    const ahead = process.argv.includes('--lookahead');
+    const overlay = () => page.locator('canvas[data-com-mute-delay]').count();
     async function play(name) {
         const wav = fs.readFileSync(path.join(folder, name + '.wav')).toString('base64');
         await page.evaluate(async wav => {
@@ -25,12 +59,37 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         console.log('After', name, 'voice count', count);
         assert.equal(count, index + 1, 'Unexpected voice assignment during enrollment');
     }
+    assert.ok(!await audio('state().lookahead'));
+    if (ahead) {
+        await click('#lookahead');
+        await until(() => audio('state().lookahead'), 'Lookahead did not turn on');
+    }
     await click(target);
     try {
         await until(() => audio('state().filtering'), 'Filter failed to start', 10000);
     } catch (e) {
         console.log(await popup('document.body.innerText'));
+        console.log(await audio('state()'));
         throw e;
+    }
+    if (ahead) {
+        await until(overlay, 'Missing delayed video');
+        await measureSync(page, audio);
+        await page.evaluate(() => {
+            const video = document.querySelector('video');
+            video.textTracks[0].addCue(new VTTCue(0, video.currentTime + 10, 'Com-Mute test'));
+        });
+        await click('#captions');
+        const captionVisible = () => page.evaluate(() => {
+            const canvas = document.querySelector('canvas[data-com-mute-delay]');
+            const pixels = canvas.getContext('2d').getImageData(70, 120, 160, 26).data;
+            return pixels.some((value, i) => i % 4 === 0 && value > 100);
+        });
+        await until(captionVisible, 'No native subtitle on delayed picture');
+        await click('#captions');
+        await until(async () => !(await captionVisible()), 'Subtitle stayed visible after toggle');
+    } else {
+        assert.equal(await overlay(), 0);
     }
     await audio(`
         window.samples = [];
@@ -42,7 +101,7 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     `);
     await sleep(300);
     await play('original');
-    await sleep(13600);
+    await sleep(ahead ? 14300 : 13600);
     const performance = await audio('[state(),session.filter?.received,session.filter?.late]');
     console.log('After mix', performance);
     assert.equal(performance[0].filtering, true);
@@ -56,7 +115,7 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         samples.forEach((frame, i) => pcm.set(frame, i * 2048));
         return encodePcm(pcm);
     })()`);
-    fs.writeFileSync(path.join(folder, 'brave.f32'), Buffer.from(data, 'base64'));
+    fs.writeFileSync(path.join(folder, ahead ? 'lookahead.f32' : 'brave.f32'), Buffer.from(data, 'base64'));
     if (process.argv.includes('--soak')) {
         // Exercise a sustained stream with the popup closed. Do not record these repeats.
         await closePopup();
@@ -70,11 +129,17 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         }
         const end = await video();
         assert.ok(end.time - start.time > 50 && !end.paused && !end.muted);
+        if (ahead) {
+            await sleep(1000);
+            await measureSync(page, audio);
+        }
         await openPopup();
+        assert.equal(await popup('document.querySelector("#lookahead").checked'), ahead);
         assert.equal(await popup(`document.querySelector('${target}').textContent`), 'Restore');
     }
     await click(target);
     await until(() => audio('!state().filterId && session.dry.gain.value > 0.99'), 'Restore failed');
+    await until(async () => !(await overlay()), 'Delayed video survived Restore');
     await page.evaluate(() => {
         const tone = sound.createOscillator();
         tone.connect(sound.destination);
@@ -89,9 +154,20 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     await audio("session.filter.port.postMessage({type:'invalid', pcm:''})");
     await until(() => audio('!state().filterId && session.dry.gain.value > 0.99 && peak() > 0.01'),
         'Audio lost after native helper failed');
+    await until(async () => !(await overlay()), 'Delayed video survived a helper failure');
     await openPopup();
     await until(() => popup('!document.querySelector("#error").hidden'), 'Missing helper error after reopening');
     assert.match(await audio('state().filterError'), /Original audio/);
+    if (ahead) {
+        await page.locator('video').evaluate(v => v.style.display = 'none');
+        await click(target);
+        await until(() => audio('state().filterError?.includes("visible") && !state().filterId && peak() > 0.01'),
+            'Lookahead did not safely release a hidden player');
+        assert.equal(await overlay(), 0);
+        await page.locator('video').evaluate(v => v.style.display = '');
+        await click('#lookahead');
+        await until(() => audio('!state().lookahead'), 'Cannot switch back to regular mode');
+    }
     await click('#reset');
     await until(() => audio('!state().voices.length && !state().filterError'), 'Voice reset failed');
     console.log('PASS: Filter, Restore, helper failure recovery and voice reset');

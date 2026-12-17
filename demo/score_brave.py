@@ -1,12 +1,16 @@
 """Align the isolated browser test capture with the known 13-second mixture."""
 import json
+import argparse
 from pathlib import Path
 import numpy as np
 from compare import measure, write_pcm, lowpass
 
 folder = Path(__file__).parent / 'output'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--lookahead', action='store_true')
+name = 'lookahead' if parser.parse_args().lookahead else 'brave'
 stems = np.load(folder / 'stems.npy')
-full = np.fromfile(folder / 'brave.f32', dtype='<f4')
+full = np.fromfile(folder / (name + '.f32'), dtype='<f4')
 captured = np.convolve(full, lowpass(), mode='same')[::3]
 ideal = stems[[0, 1, 3, 4]].sum(axis=0)
 count = len(ideal)
@@ -24,5 +28,5 @@ kept = [gains[index] for index in (0, 1, 3, 4)]
 if (scores['error_improvement_db'] <= 0 or gains[2] > -6
         or min(kept) - gains[2] < 3 or min(kept) < -8):
     raise SystemExit('The filter failed the four-voice comparison. Inspect the capture.')
-write_pcm(folder / 'brave.wav', output)
-(folder / 'brave.json').write_text(json.dumps(scores, indent=2) + '\n')
+write_pcm(folder / (name + '.wav'), output)
+(folder / (name + '.json')).write_text(json.dumps(scores, indent=2) + '\n')

@@ -8,7 +8,7 @@ function extensionFile(name) {
     return readFileSync(join(__dirname, '../extension', name), 'utf8');
 }
 
-function processor(lag) {
+function processor(lag, delay) {
     let Filter;
     const messages = [];
     vm.runInNewContext(extensionFile('filter-processor.js'), {
@@ -20,7 +20,7 @@ function processor(lag) {
             Filter = implementation;
         }
     });
-    const node = new Filter({ processorOptions: { lag } });
+    const node = new Filter({ processorOptions: { lag, delay } });
     const send = data => node.port.onmessage({ data });
     function tick(left, right) {
         const input = [new Float32Array(128).fill(left), new Float32Array(128).fill(right)];
@@ -31,13 +31,13 @@ function processor(lag) {
     return { node, messages, send, tick };
 }
 
-test('Align the estimate with stereo samples across a full ring and preserve the stereo difference', () => {
-    const { messages, send, tick } = processor(1212);
-    const impulse = 17865;
-    for (let i = 0; i < 27000; i += 128) {
+function verifyStereo(lag, delay) {
+    const { messages, send, tick } = processor(lag, delay);
+    const impulse = 66103;
+    for (let i = 0; i < impulse + delay + 1024; i += 128) {
         const { output } = tick(0.75, 0.25);
         for (let j = 0; j < 128; j++) {
-            const pos = i + j - 6144;
+            const pos = i + j - delay;
             const removed = pos === impulse ? 0.47 : 0;
             assert.ok(Math.abs(output[0][j] - (pos < 0 ? 0 : 0.75 - removed)) < 1e-6);
             assert.ok(Math.abs(output[1][j] - (pos < 0 ? 0 : 0.25 - removed)) < 1e-6);
@@ -47,11 +47,14 @@ test('Align the estimate with stereo samples across a full ring and preserve the
             assert.equal(samples.length, 1920);
             assert.ok(samples.every(value => value === 0.5));
             const prediction = new Float32Array(1920);
-            if (seq === Math.floor((impulse + 1212) / 1920)) prediction[(impulse + 1212) % 1920] = 0.5;
+            if (seq === Math.floor((impulse + lag) / 1920)) prediction[(impulse + lag) % 1920] = 0.5;
             send({ seq, samples: prediction });
         }
     }
-});
+}
+
+test('Align stereo samples after ring wrap in regular mode', () => verifyStereo(1212, 6144));
+test('Align stereo samples after ring wrap in lookahead mode', () => verifyStereo(31932, 36864));
 
 test('Discard a late estimate, pass the original through and end the worklet on Stop', () => {
     const { messages, send, tick } = processor(1212);
