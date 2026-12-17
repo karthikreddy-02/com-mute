@@ -10,7 +10,7 @@ You also lose overlapping speech, music and crowd noise during those moments. Mi
 Select **CC for muted voice** for local English captions. The two settings work independently.
 
 **[Listen to a four-voice test](docs/listen.html)**. Download the HTML file and open it locally.
-Select **Preview Voice 3**. Press **Play** and switch between **Regular**, **Lookahead** and **Ideal**.
+Select **Preview Voice 3**. Press **Play** and compare **Regular**, **0.77 seconds**, **1 second** and **Ideal**.
 The page contains the real extension output and works offline. The ideal mix uses the separate source recordings.
 
 **[Compare two offline experiments](docs/cancellation.html)** with the same four readers.
@@ -56,7 +56,7 @@ Leave the player's own captions off if you want only the muted voice.
 ## Select a voice
 
 1. Wait for the commentator to speak alone for about three seconds. Look for the highlighted voice number.
-2. For the optional delayed mode, check **Lookahead**. Leave it off for regular playback.
+2. Set **Lookahead** to **1 second** for faster voice checks. Leave it off for regular playback.
 3. Select **Mute** next to the voice number. You can close the popup.
 4. Select **Unmute** to hear that voice again or choose another person.
 
@@ -75,7 +75,7 @@ While the helper filters the audio, the list stays fixed.
 | **Mute** | Keeps reducing one voice until you select **Unmute** or end the session. |
 | **Strict mute** | Silences the whole mix on a match. This also silences other speakers during overlap. |
 | **CC for muted voice** | Shows delayed English captions for speech the helper attributes to your selected voice. |
-| **Lookahead** | Delays the picture and sound by about 0.77 seconds while filtering. Starts off for each session. |
+| **Lookahead** | Delays the picture and sound by 0.77 seconds or 1 second while filtering. Starts off each session. |
 | **Mute all** | Silences the whole tab until you release it. Preserves the other settings. |
 | **Toggle player captions for all** | Switches existing YouTube captions or an HTML subtitle track on or off. |
 | **Stop listening** | Ends capture, closes the helper and clears temporary voice data. |
@@ -88,6 +88,7 @@ Protected content can block audio capture. Some embedded players hide caption co
 Both options start off each session. The helper estimates the selected voice before Com-Mute changes playback volume.
 Strict mute uses the energy of that estimate. It covers up to 40 ms of buffered audio before a match.
 It also bridges gaps of up to 240 ms. It fades the mix at each edge to avoid clicks.
+With a one-second delay, it releases after 80 ms if the estimated voice stays faint for the next 240 ms.
 Keep Strict mute off when you want to hear overlapping speakers.
 
 Com-Mute sends only the estimated voice to the local caption model after another speaker check.
@@ -99,19 +100,28 @@ The model uses additional CPU while enabled. Com-Mute keeps the audio and text i
 
 ## How Lookahead works
 
-The Mac helper stores 16 blocks of the selected voice estimate. Each block lasts 40 ms.
-It checks identity every 320 ms using up to 320 ms of earlier audio and 640 ms of upcoming audio.
-If the check runs late, the filter removes less sound until the result arrives.
-The audio mixer allows 128 ms for processing on top of the 640 ms delay.
+The Mac helper stores 40 ms blocks of the selected voice estimate.
+It checks each interval using up to 320 ms of earlier audio plus upcoming audio.
+
+| Lookahead | Time between checks | Upcoming audio | Helper queue | Processing time allowance |
+| --- | ---: | ---: | ---: | ---: |
+| 0.77 seconds | 320 ms | 640 ms | 640 ms | 128 ms |
+| 1 second | 80 ms | 800 ms | 840 ms | 160 ms |
+
+An 80 ms interval between checks does not guarantee detection within 80 ms.
+The one-second option gives the helper more time to finish each check before playback.
+If a check runs late, the filter removes less sound. A new check replaces a stale one.
 
 Com-Mute keeps the original video playing. It displays delayed frames over the largest playing video in the main page.
-It holds at most 26 queued frames in the tab, up to 1280 × 720 and about 30 frames per second.
+It queues up to 26 or 34 frames respectively, at up to 1280 × 720 and about 30 frames per second.
 The frames never go to the helper. The extension does not save them or upload them.
 **Unmute** and **Stop listening** remove the delayed picture. Switching modes can repeat or skip a short interval.
-This extra work can increase battery use. We have not measured it.
+The longer delay checks identity four times as often. This can increase battery use. We have not measured it.
 
 Lookahead needs a visible video. Use regular mode for audio-only tabs, embedded frames or picture-in-picture.
 Native video fullscreen, protected players and some page layouts can block the delayed picture.
+After a Shorts swipe, the delayed picture needs time to fill its queue on the new player.
+Com-Mute keeps the audio filter running and retries the picture connection during this change.
 When the delayed video is unavailable, Com-Mute switches to regular mode and keeps the same voice selected.
 It draws visible native WebVTT subtitles on the delayed frames with basic styling.
 Player menus and custom captions, including YouTube's, can appear ahead of the delayed picture.
@@ -148,6 +158,30 @@ Filtering uses the CPU. We did not measure battery drain. Select **Stop listenin
 
 ## What the tests show
 
+### Does a one-second delay help?
+
+We measured the [same public audio across three modes](docs/results/delays.json) with Strict mute off.
+These offline checks use the same voice sample and separator output. They exclude browser timing and missed deadlines.
+
+| Median reduction | Regular | 0.77 seconds | 1 second |
+| --- | ---: | ---: | ---: |
+| Selected voice during overlap | 11.48 dB | 16.55 dB | 17.05 dB |
+| Other voices during overlap | 2.47 dB | 3.24 dB | 2.36 dB |
+| First 240 ms of the selected speaker | 21.04 dB | 32.16 dB | 32.16 dB |
+| First 240 ms of another speaker | 0.43 dB | 0.43 dB | 0.24 dB |
+
+Larger reductions help for the selected voice. Smaller reductions preserve other voices.
+We reused 12 short overlap mixes with two to four readers and a crowd.
+Four more clips alternated readers every 1.2 seconds without inserting silence.
+We checked eight changes to the selected speaker and eight changes back.
+The measurements use waveform coefficients. They do not measure the exact time of detection or count intelligible words.
+
+The one-second delay helped slightly on the overlap clips. Both delays gave the same median result at selected speaker starts.
+The one-second option reduced the selected voice more in seven of the twelve overlap clips.
+One overlap clip still gave only 3.22 dB of target reduction.
+In one transition the next reader lost 14.28 dB during the first 240 ms.
+These small tests do not show reliable isolation on live broadcasts.
+
 ### Strict mute with captions
 
 In Brave we selected reader 2277 once and enabled both new settings.
@@ -155,6 +189,10 @@ The reader's three clips lost 40.29, 46.05 and 40.13 dB of total signal level.
 The other reader lost 0.01 dB. **Unmute** restored the original level.
 Captions appeared for all three selected clips and none for the other reader.
 We checked expected keywords and visibility. This test does not establish word accuracy.
+
+We repeated the test with a one-second delay and replaced the video player during a simulated swipe.
+The three selected clips lost 40.21, 46.54 and 39.31 dB. The other reader kept the original level.
+The delayed picture returned on the new player. Captions appeared for all three selected clips.
 
 With four readers and crowd noise, we enabled Strict mute, Lookahead and local captions together.
 The selected Voice 3 lost 48.45 dB. Voices 2 and 4 lost 59.23 and 58.66 dB.
@@ -168,6 +206,12 @@ Captions appeared after we swiped away and returned to the opening of the clip.
 We checked visibility without saving the transcript. We could not verify the speaker or wording.
 
 ### One click across Shorts
+
+We tested the one-second delay on a [public ESPN Short](https://www.youtube.com/shorts/1qxxV-Okf4w) in signed-out Brave.
+On the first attempt, a swipe kept the voice selected but lost the delay.
+After the fix, we checked the delayed picture before the swipe, on the next Short and after returning.
+The selection and delay stayed active. The test saved no broadcast audio or video.
+This check covered playback and the controls. We did not have separate recordings to measure speaker removal.
 
 We opened a [public NBA on ESPN Short](https://www.youtube.com/shorts/1qxxV-Okf4w) in a temporary, signed-out Brave profile.
 We selected Voice 1, closed the popup, swiped to another Short and returned.
@@ -204,25 +248,31 @@ For the next 13 seconds, the extension received one combined track with stadium 
 Voice 3 spoke over the other readers in two intervals. The helper had no separate input tracks.
 The browser test recorded the signal after the extension volume control, before hardware playback.
 
-| Source | [Regular](docs/results/regular.json) | [Lookahead](docs/results/lookahead.json) |
-| --- | ---: | ---: |
-| Voice 1 | −0.24 dB | −0.17 dB |
-| Voice 2 | −2.60 dB | −4.59 dB |
-| **Voice 3** | **−15.42 dB** | **−25.59 dB** |
-| Voice 4 | −0.59 dB | −0.61 dB |
-| Crowd | −3.49 dB | −3.71 dB |
+| Source | [Regular](docs/results/regular.json) | [0.77 seconds](docs/results/lookahead.json) | [1 second](docs/results/one_second.json) |
+| --- | ---: | ---: | ---: |
+| Voice 1 | −0.24 dB | −0.17 dB | −0.15 dB |
+| Voice 2 | −2.60 dB | −4.59 dB | −5.02 dB |
+| **Voice 3** | **−15.42 dB** | **−25.59 dB** | **−24.49 dB** |
+| Voice 4 | −0.59 dB | −0.61 dB | −0.60 dB |
+| Crowd | −3.49 dB | −3.71 dB | −3.36 dB |
 
 Lookahead reduced Voice 3 more in this comparison. It also reduced Voice 2 more.
 We fitted the five original waveforms to each aligned recording by least squares.
 The table shows 20 log10 of each absolute coefficient. These numbers do not measure intelligibility.
-The regular filter reduced waveform error against the ideal mix by 6.35 dB. Lookahead reduced it by 6.76 dB.
+The regular filter reduced waveform error against the ideal mix by 6.35 dB.
+The shorter delay reduced error by 6.76 dB. The longer delay reduced it by 6.24 dB.
 Each run learned the voices again. Timing and the chosen reference affect results.
 An [earlier Lookahead run](docs/results/lookahead-first.json) reduced Voice 3 by 24.89 dB and Voice 2 by 3.83 dB.
 A later attempt timed out and restored the original audio. We then made the extra speaker check nonblocking.
 
-In both modes we forced the helper to stop while the popup was closed.
+In all three modes we forced the helper to stop while the popup was closed.
 Com-Mute restarted the helper with the same selection. When we hid the video, Lookahead switched to regular mode.
-In this Lookahead run the flash preceded the tone by 25 ms. We also checked the delayed subtitles.
+In the shorter Lookahead run the flash preceded the tone by 25 ms.
+With one second selected, the flash arrived after 1,079 ms and the tone after 1,062 ms.
+The helper returned 488 blocks without a late estimate in that test.
+In an earlier one-second run with Strict mute and local captions on, 10 of 424 estimates arrived late.
+The selected speaker lost 48.63 dB. Voices 2 and 4 lost 61.66 and 42.21 dB.
+We recommend leaving Strict mute off for overlapping commentary.
 
 An earlier Lookahead test processed 1,766 blocks over 70.6 seconds. Twelve estimates arrived late.
 A synthetic flash appeared 27 ms before the tone at the start and 21 ms before it near the end.
@@ -271,17 +321,23 @@ python="$HOME/Library/Application Support/Com-Mute/venv/bin/python"
 "$python" demo/prepare.py
 "$python" demo/compare.py demo/output/sources
 "$python" demo/check_pairs.py demo/output/sources
+"$python" demo/compare_delays.py
 node tests/brave.cjs --shorts
 # Optional. Requires whisper-cli and the local English model.
 node tests/brave.cjs --shorts --voice-cc
+node tests/brave.cjs --shorts --one-second --voice-cc
 node tests/brave.cjs --filter --lookahead --voice-cc
+"$python" demo/score_brave.py --strict
+node tests/brave.cjs --filter --one-second --voice-cc
 "$python" demo/score_brave.py --strict
 node tests/brave.cjs --filter
 "$python" demo/score_brave.py
 node tests/brave.cjs --filter --lookahead --soak
 "$python" demo/score_brave.py --lookahead
+node tests/brave.cjs --filter --one-second
+"$python" demo/score_brave.py --one-second
 # Optional. Replace the local listening page with your own measured run.
-"$python" demo/build_demo.py --lookahead
+"$python" demo/build_demo.py --one-second
 ```
 
 The scripts save audio and scores in `demo/output/`. The strict test measures loss of overlapping speech separately.

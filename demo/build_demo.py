@@ -11,6 +11,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 options = parser.add_mutually_exclusive_group()
 options.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
 options.add_argument('--lookahead', action='store_true', help='Include the Brave lookahead recording')
+options.add_argument('--one-second', action='store_true', help='Compare both Brave playback delays')
 args = parser.parse_args()
 experiment = args.cancel
 folder = out / 'cancel' if experiment else out
@@ -31,7 +32,7 @@ else:
     method = ('Brave played one combined track. We recorded the extension output, aligned it with the original '
               'and converted it to 16 kHz mono.')
     result = 'Switch between Original and Brave filter to hear how much of Voice 3 remains.'
-    if args.lookahead:
+    if args.lookahead or args.one_second:
         scores['lookahead'] = json.loads((out / 'lookahead.json').read_text())
         modes = {
             'brave': ('Regular', 'Brave ran the standard filter with a 128 ms audio buffer.'),
@@ -40,6 +41,14 @@ else:
         method = ('We recorded both modes separately inside Brave. Each run learned the voices again. '
                   'We aligned the audio to remove the playback delays and converted it to 16 kHz mono.')
         result = 'Switch between Regular and Lookahead while Voice 3 overlaps the other readers.'
+        if args.one_second:
+            scores['one_second'] = json.loads((out / 'one_second.json').read_text())
+            modes['lookahead'] = ('0.77 seconds', 'The 0.77-second delay checks the selected voice every 320 ms.')
+            modes['one_second'] = ('1 second', 'The one-second delay checks the selected voice every 80 ms.')
+            method = ('Brave learned the voices separately for each recording. '
+                      'We aligned the recordings so you can switch delays without skipping words. '
+                      'We converted each recording to 16 kHz mono.')
+            result = 'Compare the two delays. Listen for any words from Voice 3 and changes to Voice 2.'
 
 modes = {
     'original': ('Original', 'Listen for the orange track. Voice 3 enters after 1.7 seconds.'),
