@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Com-Mute • Listen to Voice 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f0;color:#142c26;font:16px/1.5 system-ui,sans-serif}
+main{width:min(860px,92%);margin:0 auto;padding:30px 0 48px}
+header,.line,.transport,.modes,.actions,.brand{display:flex;align-items:center}
+header,.line{justify-content:space-between}
+.brand{font-size:20px;gap:10px;font-weight:750;letter-spacing:-.6px}
+.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px}
+h1{text-wrap:balance;font-size:clamp(33px,5.4vw,55px);line-height:1.1;letter-spacing:-.055em;margin:29px 0 9px}
+p{margin:0;color:#465d57}
+button,input{cursor:pointer;font:inherit}
+button{padding:10px 14px;border:none;border-radius:9px;color:inherit;background:none;font-weight:650}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d98042;outline-offset:3px}
+.console{background:#102421;color:#f5fbf8;padding:26px 30px 20px;margin:23px 0 17px;border-radius:22px;box-shadow:0 10px 22px #142c260d}
+.modes{background:#213936;padding:4px;border-radius:13px;gap:4px}
+.modes button{flex:1;font-size:15px;color:#c7dcd3;white-space:nowrap}
+.modes button[aria-pressed=true],#play{color:#102421;background:#aaf3c6}
+button:hover{background:#366254}
+.console p{color:#c6d6d1;font-size:14px;margin:12px 0 19px;min-height:22px}
+.chart{position:relative;display:grid;grid-template-columns:74px 1fr 85px;align-items:center;gap:5px 12px;font-size:14px}
+.chart .tag{color:#a4bdb7;font-size:10px}
+.wave{height:38px;width:100%;background:#18302d;border-radius:5px;color:#88dbbb}
+.target{color:#ffb182;font-weight:650}
+.gain{text-align:right;font:13px ui-monospace,monospace}
+#cursor{position:absolute;left:86px;right:97px;top:20px;bottom:-2px;pointer-events:none}
+#cursor::after{content:'';display:block;position:absolute;left:var(--pos,0%);width:2px;background:white;height:100%;box-shadow:0 0 5px #132b26}
+.transport{gap:16px;margin-top:20px}
+#play{font-size:15px;min-width:90px}
+#play:hover{background:white}
+input{accent-color:#aaf3c6;min-width:30px;margin:0;flex:1;height:26px}
+time{font:13px ui-monospace,monospace;white-space:nowrap}
+.actions{margin:14px -6px -2px;gap:6px;flex-wrap:wrap}
+.actions button{font-size:13px;color:#b1eacb;padding:6px 8px}
+.actions #ref{color:#ffbc94;margin-right:auto}
+.actions #ref[aria-pressed=true]{background:#623d2e}
+details{border-top:1px solid #d0d9d1;padding:13px 0;font-size:14px;margin-top:20px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:10px 0}
+a{color:#12654c}
+#result{font-size:15px}
+@media(max-width:560px){
+ main{padding-top:17px}header>.tag{letter-spacing:.3px;font-size:10px}
+ .console{padding:15px 13px;border-radius:15px}
+ .modes button{padding:9px 1px;font-size:13px}
+ .chart{grid-template-columns:51px 1fr 62px;gap:5px 6px;font-size:12px}
+ #cursor{left:57px;right:68px}.gain,time{font-size:11px}
+ .chart .tag{font-size:9px;letter-spacing:0;white-space:nowrap}
+ .transport{gap:10px}#play{min-width:64px;padding:8px}
+ .actions{gap:0}.actions button{font-size:12px;padding:7px 6px}
+ .actions #ref{width:100%;text-align:left}
+ .console p{min-height:40px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+<rect width="32" height="32" rx="9" fill="#13332d"/>
+<path d="M7 14v4m4.5-9v14M16 6v20m4.5-15v10M25 14v4" stroke="#adf4cb" stroke-width="2.5" stroke-linecap="round"/>
+</svg>Com-Mute</div>
+<span class="tag">Listening test &nbsp; / &nbsp; 13 sec</span>
+</header>
+<h1>Can you still hear Voice&nbsp;3?</h1>
+<p>Four readers share one audio track with a stadium crowd. Switch mixes while the audio plays.</p>
+<section class="console" aria-label="Audio comparison">
+<div class="modes" role="group" aria-label="Choose a mix">
+<button data-mode="original" aria-pressed="true">Original</button>
+<button data-mode="brave" aria-pressed="false">Brave filter</button>
+<button data-mode="ideal" aria-pressed="false">Ideal mix</button>
+</div>
+<p id="note" role="status">Listen for the orange track. Voice 3 enters after 1.7 seconds.</p>
+<div class="chart" id="chart">
+<span class="tag">Source</span><span class="tag">Original audio</span><span class="tag" style="text-align:right">Filter gain</span>
+<div id="cursor"></div>
+</div>
+<div class="transport">
+<button id="play">Play</button>
+<input id="seek" type="range" min="0" max="13" step=".01" value="0" aria-label="Position in seconds">
+<time id="time">0:00 / 0:13</time>
+</div>
+<div class="actions">
+<button id="ref" aria-pressed="false">Preview Voice 3</button>
+<button data-jump="1.5">First overlap · 1.5s</button>
+<button data-jump="7.1">Second overlap · 7.1s</button>
+</div>
+</section>
+<p id="result"></p>
+<details>
+<summary>How we made and measured the mixes</summary>
+<p>We mixed four public speech recordings with stadium noise. Each reader spoke separately before this test.
+Com-Mute used a different passage from Voice 3 to learn the voice. The sample includes a quiet crowd.</p>
+<p>Brave played one combined track. We recorded the extension output, aligned it with the original and converted it to 16 kHz mono.
+We made the ideal mix directly from the original tracks without Voice 3.</p>
+<p>The chart shows each original track separately. Each row uses its own scale.
+The numbers show how much of each original waveform remained in the Brave recording.
+We fitted all five tracks together by least squares. We converted each absolute coefficient to decibels.
+The filter reduced the error against the ideal mix by __IMPROVEMENT__ dB.
+These measurements do not tell us how many words remain clear.</p>
+<p>Speech excerpts come from <a href="https://www.openslr.org/12/">LibriSpeech dev-clean</a> by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur.
+The crowd comes from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Work With Sounds / Torsten Nilsson</a>.
+Both use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+We trimmed, resampled, adjusted and mixed the recordings. The Brave version also uses the voice filter.</p>
+</details>
+</main>
+<script>
+const clips = __ASSETS__;
+const bars = __BARS__;
+const levels = __LEVELS__;
+const $ = selector => document.querySelector(selector);
+const labels = ['Voice 1','Voice 2','Voice 3','Voice 4','Crowd'];
+const notes = {
+    original: $('#note').textContent,
+    brave: 'The extension reduced Voice 3 in Brave. Listen for changes to Voice 2 and the crowd.',
+    ideal: 'We left Voice 3 out of this mix. This is the goal for the filter.'
+};
+for (const [i, row] of bars.entries()) {
+    const name = document.createElement('span');
+    name.textContent = labels[i];
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','wave');
+    svg.setAttribute('viewBox','0 0 520 220');
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.setAttribute('aria-hidden','true');
+    const path = document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',row.map((h,x) => h ? 'M'+(2*x+1)+' '+(110-h)+'v'+2*h : '').join(''));
+    path.setAttribute('stroke','currentColor');
+    path.setAttribute('stroke-width','1.3');
+    svg.append(path);
+    const number = document.createElement('span');
+    number.className = 'gain';
+    number.textContent = levels[i].toFixed(1).replace('-', '−') + ' dB';
+    for (const el of [name,svg,number]) {
+        if (i === 2) el.classList.add('target');
+        $('#chart').append(el);
+    }
+}
+$('#result').textContent = 'In this test, the filter reduced Voice 3 by ' + Math.abs(levels[2]).toFixed(1) +
+    ' dB. The other voices lost up to ' + Math.max(...[0,1,3].map(i=>-levels[i])).toFixed(1) +
+    ' dB. The crowd lost ' + (-levels[4]).toFixed(1) + ' dB.';
+let context, ready, sources = [], preview, start, position = 0, mode = 'original', action = 0;
+const buffers = {}, gains = {};
+async function prepare() {
+    if (!context) {
+        context = new AudioContext();
+        ready = Promise.all(Object.entries(clips).map(async ([key, encoded]) => {
+            const pcm = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+            buffers[key] = await context.decodeAudioData(pcm.buffer);
+            gains[key] = context.createGain();
+            gains[key].connect(context.destination);
+        }));
+    }
+    await context.resume();
+    await ready;
+}
+function select(key) {
+    mode = key;
+    for (const button of document.querySelectorAll('[data-mode]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    }
+    if (!preview) $('#note').textContent = notes[mode];
+    for (const [name, gain] of Object.entries(gains)) {
+        if (name === 'reference') continue;
+        const now = context.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(gain.gain.value, now);
+        gain.gain.linearRampToValueAtTime(name === mode ? 1 : 0, now + 0.008);
+    }
+}
+function display() {
+    $('#time').textContent = '0:' + String(Math.floor(position)).padStart(2, '0') + ' / 0:13';
+    $('#seek').value = position;
+    $('#cursor').style.setProperty('--pos', position / 13 * 100 + '%');
+}
+function stop() {
+    action++;
+    for (const source of sources) source.stop();
+    sources = [];
+    if (preview) {
+        preview.onended = null;
+        preview.stop();
+        preview = null;
+    }
+    $('#ref').textContent = 'Preview Voice 3';
+    $('#ref').setAttribute('aria-pressed','false');
+    $('#note').textContent = notes[mode];
+    $('#play').textContent = 'Play';
+}
+function source(key) {
+    const node = context.createBufferSource();
+    node.buffer = buffers[key];
+    node.connect(gains[key]);
+    return node;
+}
+async function play(from, reference = false) {
+    stop();
+    const token = action;
+    try { await prepare(); }
+    catch { $('#note').textContent = 'Cannot open audio. Open the full HTML file in Brave.'; return; }
+    if (token !== action) return;
+    if (reference) {
+        preview = source('reference');
+        preview.onended = stop;
+        $('#ref').textContent = 'Stop sample';
+        $('#ref').setAttribute('aria-pressed','true');
+        $('#note').textContent = 'Voice 3 reads a different passage. Press Play to return to the mix.';
+        preview.start();
+        return;
+    }
+    position = from >= 13 ? 0 : from;
+    const when = context.currentTime + 0.02;
+    start = when - position;
+    for (const key of Object.keys(notes)) {
+        const node = source(key);
+        gains[key].gain.cancelScheduledValues(context.currentTime);
+        gains[key].gain.value = key === mode ? 1 : 0;
+        node.start(when, position);
+        sources.push(node);
+    }
+    $('#play').textContent = 'Pause';
+    function tick() {
+        if (token !== action) return;
+        position = Math.max(position, Math.min(13, context.currentTime - start));
+        display();
+        if (position >= 13) stop();
+        else requestAnimationFrame(tick);
+    }
+    tick();
+}
+$('#play').onclick = () => sources.length ? stop() : play(position);
+$('#ref').onclick = () => preview ? stop() : play(position, true);
+for (const button of document.querySelectorAll('[data-jump]')) button.onclick = () => play(+button.dataset.jump);
+for (const button of document.querySelectorAll('[data-mode]')) button.onclick = () => select(button.dataset.mode);
+$('#seek').oninput = event => {
+    position = +event.target.value;
+    display();
+    if (sources.length) play(position);
+};
+</script>
+</body>
+</html>

@@ -143,7 +143,14 @@ async function run(context) {
     assert.ok(during.time > before.time && !during.paused && !during.muted);
     console.log('PASS: continuous video, audio, captions and popup recovery');
 
-    if (process.argv.includes('--voices')) {
+    if (process.argv.includes('--filter')) {
+        const closePopup = async () => {
+            await popup('window.close()').catch(() => {});
+            await until(async () => !(await targets()).some(t => t.url === origin + 'popup.html'),
+                'Popup did not close');
+        };
+        await require('./filter.cjs')({ page, audio, popup, click, until, sleep, openPopup, closePopup, video });
+    } else if (process.argv.includes('--voices')) {
         await require('./voices.cjs')({ page, audio, click, until, sleep });
     }
     await audio('session.worker.dispatchEvent(new ErrorEvent("error"))');
