@@ -1,0 +1,46 @@
+[
+  {
+    "target": "84-121123-0012",
+    "other": "7976-110124-0015",
+    "overlap_gain_db_target_other_crowd": [
+      -17.56,
+      -0.53,
+      -2.14
+    ],
+    "other_alone_gain_db": -1.84,
+    "error_improvement_db": 7.94
+  },
+  {
+    "target": "7976-110124-0015",
+    "other": "1988-147956-0023",
+    "overlap_gain_db_target_other_crowd": [
+      -8.75,
+      -3.79,
+      -3.38
+    ],
+    "other_alone_gain_db": -0.64,
+    "error_improvement_db": 2.59
+  },
+  {
+    "target": "1988-147956-0023",
+    "other": "777-126732-0070",
+    "overlap_gain_db_target_other_crowd": [
+      -28.77,
+      -0.32,
+      -4.82
+    ],
+    "other_alone_gain_db": -0.0,
+    "error_improvement_db": 12.76
+  },
+  {
+    "target": "777-126732-0070",
+    "other": "84-121123-0012",
+    "overlap_gain_db_target_other_crowd": [
+      -21.67,
+      -0.18,
+      -1.95
+    ],
+    "other_alone_gain_db": -0.01,
+    "error_improvement_db": 11.15
+  }
+]

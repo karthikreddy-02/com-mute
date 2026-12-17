@@ -1,0 +1,17 @@
+{
+  "gain_db_voices_1_2_3_4_crowd": [
+    -0.13,
+    -4.05,
+    -15.09,
+    -0.46,
+    -2.96
+  ],
+  "error_improvement_db": 5.51,
+  "compute_ms_per_40ms_p50_p95_max": [
+    22.54,
+    24.48,
+    24.87
+  ],
+  "blocks": 326,
+  "over_40ms": 0
+}
