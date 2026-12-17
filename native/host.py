@@ -1,0 +1,173 @@
+"""Local Com-Mute filter. One process per selection. No files or network for audio."""
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import struct
+import sys
+
+import numpy as np
+import onnxruntime as ort
+
+MODELS = Path(__file__).resolve().parent / 'models'
+RATE = 16000
+BLOCK = 640  # 40 ms at 16 kHz. The browser sends 3x this at 48 kHz.
+HOP = 128
+WINDOW = 512
+OVERLAP = WINDOW - HOP
+TAPS = 61
+# Two linear-phase filters and the separator each delay the returned estimate.
+LAG_48K = TAPS - 1 + 3 * OVERLAP
+
+
+def lowpass():
+    cutoff = 7400 / 48000
+    kernel = np.sinc(2 * cutoff * (np.arange(TAPS) - (TAPS - 1) / 2)) * np.hanning(TAPS)
+    return (kernel / kernel.sum()).astype('f')
+
+
+class Models:
+    def __init__(self, directory=MODELS):
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+
+        def load(filename):
+            path = directory / filename
+            if filename == 'redimnet_b2_vox2.onnx' and not path.exists():
+                path = directory.parent.parent / 'extension/models' / filename
+            return ort.InferenceSession(str(path), options, providers=['CPUExecutionProvider'])
+
+        self.checker = ThreadPoolExecutor(max_workers=1)
+        self.encoder = load('enroll.onnx')
+        self.separator = load('chunk_int8.onnx')
+        self.verifier = load('redimnet_b2_vox2.onnx')
+
+    def identity(self, samples):
+        vector = self.verifier.run(None, {'audio': samples.reshape(1, 1, -1)})[0].ravel()
+        return vector / max(float(np.linalg.norm(vector)), 1e-8)
+
+
+class VoiceFilter:
+    """Estimate one voice from a mixture with only past and current samples."""
+
+    def __init__(self, models, reference):
+        if reference.shape != (3 * RATE,) or not np.isfinite(reference).all():
+            raise ValueError('Expected three seconds of mono speech')
+        if np.mean(reference ** 2) < 1e-9:
+            raise ValueError('Silent reference')
+        features = models.encoder.run(None, {'enroll': reference[None].astype('f')})
+        self.condition = dict(zip(('enroll_n', 'k', 'v'), features))
+        self.model = models.separator
+        self.models = models
+        self.target = models.identity(reference)
+        self.reference_power = max(float(np.mean(reference ** 2)), 1e-9)
+        self.recent = np.zeros(BLOCK * 16, 'f')
+        self.blocks = 0
+        self.pending = None
+        self.confidence = 1.0
+        self.gain = 1.0
+        self.h = np.zeros((6, 32, 256), 'f')
+        self.c = np.zeros_like(self.h)
+        self.previous = np.zeros(OVERLAP, 'f')
+        self.tail = np.zeros(OVERLAP, 'f')
+        self.kernel = lowpass()
+        self.down = np.zeros(TAPS - 1, 'f')
+        self.up = np.zeros(TAPS - 1, 'f')
+
+    def protect_other_sounds(self, voice):
+        # Limit subtraction for faint estimates and likely speaker swaps.
+        # These thresholds are heuristics, not calibrated probabilities.
+        self.recent[:-BLOCK] = self.recent[BLOCK:]
+        self.recent[-BLOCK:] = voice
+        self.blocks += 1
+        # Recheck in parallel so this optional work cannot block live playback.
+        if self.pending is not None and self.pending.done():
+            similarity = self.pending.result() @ self.target
+            self.confidence = float(np.clip((similarity - 0.03) / 0.12, 0.2, 1.0))
+            self.pending = None
+        if self.blocks >= 16 and self.blocks % 8 == 0 and self.pending is None:
+            if np.mean(self.recent ** 2) > 0.12 * self.reference_power:
+                self.pending = self.models.checker.submit(self.models.identity, self.recent.copy())
+            else:
+                self.confidence = 1.0
+        relative_rms = np.sqrt(np.mean(voice ** 2) / self.reference_power)
+        gain = self.confidence * np.clip((relative_rms - 0.07) / 0.24, 0.14, 1)
+        ramp = np.linspace(self.gain, gain, 128, dtype='f')
+        self.gain = float(gain)
+        voice[:128] *= ramp
+        voice[128:] *= gain
+
+    def estimate(self, mono):
+        if mono.shape != (BLOCK * 3,) or not np.isfinite(mono).all():
+            raise ValueError('Invalid input block')
+        full = np.concatenate((self.down, mono))
+        self.down = full[-(TAPS - 1):]
+        audio = np.convolve(full, self.kernel, mode='valid')[::3]
+        window = np.concatenate((self.previous, audio))
+        self.previous = window[-OVERLAP:]
+        frames, self.h, self.c = self.model.run(None, {
+            **self.condition, 'wav': window[None], 'h': self.h, 'c': self.c
+        })
+        # VoxLock v2 returns windowed frames at about -2x input scale.
+        # Four overlapping squared Hann windows sum to 1.5.
+        voice = np.zeros_like(window)
+        voice[:OVERLAP] = self.tail
+        for i, frame in enumerate(frames[0]):
+            offset = i * HOP
+            voice[offset:offset + WINDOW] -= frame / 3
+        self.tail = voice[BLOCK:]
+
+        self.protect_other_sounds(voice[:BLOCK])
+        upsampled = np.zeros_like(mono)
+        upsampled[::3] = voice[:BLOCK] * 3
+        stream = np.concatenate((self.up, upsampled))
+        self.up = stream[-(TAPS - 1):]
+        estimate = np.convolve(stream, self.kernel, mode='valid')
+        if not np.isfinite(estimate).all():
+            raise ValueError('Invalid model output')
+        return estimate
+
+
+def send(message):
+    data = json.dumps(message, separators=(',', ':')).encode()
+    sys.stdout.buffer.write(struct.pack('=I', len(data)) + data)
+    sys.stdout.buffer.flush()
+
+
+def receive():
+    header = sys.stdin.buffer.read(4)
+    if not header:
+        return None
+    size, = struct.unpack('=I', header)
+    if size > 300000:
+        raise ValueError('Message too large')
+    return json.loads(sys.stdin.buffer.read(size))
+
+
+def serve():
+    send({'type': 'connected'})
+    processor = None
+    expected = 0
+    while (message := receive()) is not None:
+        pcm = np.frombuffer(base64.b64decode(message['pcm'], validate=True), dtype='<f4')
+        if processor is None and message['type'] == 'enroll':
+            processor = VoiceFilter(Models(), pcm)
+            send({'type': 'ready', 'lag': LAG_48K})
+        elif processor and message['type'] == 'audio' and message['seq'] == expected:
+            estimate = processor.estimate(pcm)
+            payload = base64.b64encode(estimate.astype('<f4').tobytes()).decode('ascii')
+            send({'type': 'estimate', 'seq': expected, 'pcm': payload})
+            expected += 1
+        else:
+            raise ValueError('Unexpected command or missing audio')
+
+
+if __name__ == '__main__':
+    try:
+        serve()
+    except BrokenPipeError:
+        pass
+    except Exception:
+        send({'type': 'error'})
+        sys.exit(1)

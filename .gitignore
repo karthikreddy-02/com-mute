@@ -15,3 +15,8 @@ temp_*.wav
 
 # Local speaker model fetched by scripts/setup-model.sh
 extension/models/redimnet_b2_vox2.onnx*
+
+# Optional local voice suppression
+native/models/
+native/.venv/
+demo/output/
