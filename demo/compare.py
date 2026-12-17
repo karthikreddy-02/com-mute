@@ -64,7 +64,10 @@ def upsample(mono):
 
 
 def render(models, reference, mixture):
-    processor = VoiceFilter(models, reference)
+    return render_filter(VoiceFilter(models, reference), mixture)
+
+
+def render_filter(processor, mixture):
     x = upsample(mixture)
     predictions = []
     times = []
