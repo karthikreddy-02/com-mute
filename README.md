@@ -8,6 +8,10 @@ It can leave words audible. It does not generate replacement speech.
 Select **Preview Voice 3**. Press **Play** and switch between **Original**, **Brave filter** and **Ideal mix**.
 The page contains the real extension output and works offline. The ideal mix uses the separate source recordings.
 
+**[Compare two offline experiments](docs/cancellation.html)** with the same four readers.
+Try **Lookahead** and **Trained** during the first overlap. [Read the results](demo/CANCELLATION.md).
+These experiments leave the installed Brave filter unchanged.
+
 ![The Brave test shows four voices with the filter on Voice 3](docs/brave-filter.png)
 
 ## Install on macOS

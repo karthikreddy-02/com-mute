@@ -1,4 +1,5 @@
-"""Build one offline listening page from a scored Brave test recording."""
+"""Build a standalone comparison from a Brave capture or the offline experiment."""
+import argparse
 from base64 import b64encode
 import json
 from pathlib import Path
@@ -6,17 +7,52 @@ import numpy as np
 
 here = Path(__file__).resolve().parent
 out = here / 'output'
-scores = json.loads((out / 'brave.json').read_text())
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
+experiment = parser.parse_args().cancel
+folder = out / 'cancel' if experiment else out
+if experiment:
+    scores = json.loads((folder / 'report.json').read_text())['demo']
+    modes = {
+        'current': ('Current', 'The current Mac helper estimates Voice 3 and subtracts that estimate.'),
+        'subtract_preview': ('Lookahead', 'Subtraction checks the voice using up to 640 ms of upcoming speech.'),
+        'preview': ('Trained', 'A trained filter uses the same 640 ms check to estimate what should remain.'),
+    }
+    method = ('We ran the Mac helper and two experiments offline on the same input. '
+              'Every filter starts with the same voice estimate. Lookahead and Trained use a longer voice check. '
+              'We trained the new filter on eight different readers. These clips do not measure browser latency.')
+    result = 'Switch between Current, Lookahead and Trained during the first overlap. Listen for Voice 2 and the crowd.'
+else:
+    scores = {'brave': json.loads((out / 'brave.json').read_text())}
+    modes = {'brave': ('Brave filter', 'The extension reduced Voice 3 in Brave. Listen for changes to Voice 2 and the crowd.')}
+    method = ('Brave played one combined track. We recorded the extension output, aligned it with the original '
+              'and converted it to 16 kHz mono.')
+    result = 'Switch between Original and Brave filter to hear how much of Voice 3 remains.'
+
+modes = {
+    'original': ('Original', 'Listen for the orange track. Voice 3 enters after 1.7 seconds.'),
+    **modes,
+    'ideal': ('Ideal', 'We left Voice 3 out of this mix. This is the goal for the filter.'),
+}
 tracks = np.load(out / 'stems.npy')
-assets = {name: b64encode((out / (name + '.wav')).read_bytes()).decode('ascii')
-          for name in ('reference', 'original', 'brave', 'ideal')}
-# One bar per 50 ms from the known input tracks. The output sounds different
-# in each mode, but the activity chart stays fixed for comparison.
+if experiment:
+    with np.load(folder / 'demo.npz') as demo:
+        if not np.array_equal(tracks, demo['parts']):
+            raise ValueError('The listening test and the experiment used different mixtures.')
+levels = {name: scores[name]['gain_db_voices_1_2_3_4_crowd'] for name in modes if name in scores}
+levels.update(original=[0]*5, ideal=[0, 0, None, 0, 0])
+assets = {}
+for name in ('reference', *modes):
+    directory = out if name in ('reference', 'original', 'ideal') else folder
+    assets[name] = b64encode((directory / (name + '.wav')).read_bytes()).decode('ascii')
+# One bar per 50 ms from the original tracks. Keep these fixed for comparison.
 peaks = np.max(np.abs(tracks.reshape(5, -1, 800)), axis=2)
 bars = np.rint(100 * np.sqrt(peaks / np.max(peaks, axis=1, keepdims=True))).astype(int)
 page = (here / 'player.html').read_text()
-page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
+page = page.replace('__MODES__', json.dumps(modes))
 page = page.replace('__BARS__', json.dumps(bars.tolist()))
-page = page.replace('__LEVELS__', json.dumps(scores['gain_db_voices_1_2_3_4_crowd']))
-page = page.replace('__IMPROVEMENT__', str(scores['error_improvement_db']))
-(here.parent / 'docs/listen.html').write_text(page)
+page = page.replace('__LEVELS__', json.dumps(levels))
+page = page.replace('__METHOD__', method).replace('__RESULT__', result)
+page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
+filename = 'cancellation.html' if experiment else 'listen.html'
+(here.parent / 'docs' / filename).write_text(page)

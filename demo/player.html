@@ -45,10 +45,10 @@ summary{font-weight:650;cursor:pointer}
 details p{margin:10px 0}
 a{color:#12654c}
 #result{font-size:15px}
-@media(max-width:560px){
+@media(max-width:650px){
  main{padding-top:17px}header>.tag{letter-spacing:.3px;font-size:10px}
  .console{padding:15px 13px;border-radius:15px}
- .modes button{padding:9px 1px;font-size:13px}
+ .modes{flex-wrap:wrap}.modes button{padding:9px 1px;font-size:13px;flex-basis:28%}
  .chart{grid-template-columns:51px 1fr 62px;gap:5px 6px;font-size:12px}
  #cursor{left:57px;right:68px}.gain,time{font-size:11px}
  .chart .tag{font-size:9px;letter-spacing:0;white-space:nowrap}
@@ -73,9 +73,6 @@ a{color:#12654c}
 <p>Four readers share one audio track with a stadium crowd. Switch mixes while the audio plays.</p>
 <section class="console" aria-label="Audio comparison">
 <div class="modes" role="group" aria-label="Choose a mix">
-<button data-mode="original" aria-pressed="true">Original</button>
-<button data-mode="brave" aria-pressed="false">Brave filter</button>
-<button data-mode="ideal" aria-pressed="false">Ideal mix</button>
 </div>
 <p id="note" role="status">Listen for the orange track. Voice 3 enters after 1.7 seconds.</p>
 <div class="chart" id="chart">
@@ -93,22 +90,21 @@ a{color:#12654c}
 <button data-jump="7.1">Second overlap · 7.1s</button>
 </div>
 </section>
-<p id="result"></p>
+<p id="result">__RESULT__</p>
 <details>
 <summary>How we made and measured the mixes</summary>
-<p>We mixed four public speech recordings with stadium noise. Each reader spoke separately before this test.
-Com-Mute used a different passage from Voice 3 to learn the voice. The sample includes a quiet crowd.</p>
-<p>Brave played one combined track. We recorded the extension output, aligned it with the original and converted it to 16 kHz mono.
+<p>We mixed four public speech recordings with stadium noise. Com-Mute used a different passage from Voice 3 to learn the voice.
+The sample includes a quiet crowd.</p>
+<p>__METHOD__
 We made the ideal mix directly from the original tracks without Voice 3.</p>
 <p>The chart shows each original track separately. Each row uses its own scale.
-The numbers show how much of each original waveform remained in the Brave recording.
+The numbers show how much of each original waveform remained in the selected mix.
 We fitted all five tracks together by least squares. We converted each absolute coefficient to decibels.
-The filter reduced the error against the ideal mix by __IMPROVEMENT__ dB.
 These measurements do not tell us how many words remain clear.</p>
 <p>Speech excerpts come from <a href="https://www.openslr.org/12/">LibriSpeech dev-clean</a> by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur.
 The crowd comes from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Work With Sounds / Torsten Nilsson</a>.
 Both use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-We trimmed, resampled, adjusted and mixed the recordings. The Brave version also uses the voice filter.</p>
+We trimmed, resampled, adjusted and mixed the recordings. Com-Mute processed the filtered versions.</p>
 </details>
 </main>
 <script>
@@ -117,11 +113,15 @@ const bars = __BARS__;
 const levels = __LEVELS__;
 const $ = selector => document.querySelector(selector);
 const labels = ['Voice 1','Voice 2','Voice 3','Voice 4','Crowd'];
-const notes = {
-    original: $('#note').textContent,
-    brave: 'The extension reduced Voice 3 in Brave. Listen for changes to Voice 2 and the crowd.',
-    ideal: 'We left Voice 3 out of this mix. This is the goal for the filter.'
-};
+const modes = __MODES__;
+const notes = {};
+for (const [key, [label, note]] of Object.entries(modes)) {
+    notes[key] = note;
+    const button = document.createElement('button');
+    button.dataset.mode = key;
+    button.textContent = label;
+    $('.modes').append(button);
+}
 for (const [i, row] of bars.entries()) {
     const name = document.createElement('span');
     name.textContent = labels[i];
@@ -137,15 +137,12 @@ for (const [i, row] of bars.entries()) {
     svg.append(path);
     const number = document.createElement('span');
     number.className = 'gain';
-    number.textContent = levels[i].toFixed(1).replace('-', '−') + ' dB';
     for (const el of [name,svg,number]) {
         if (i === 2) el.classList.add('target');
         $('#chart').append(el);
     }
 }
-$('#result').textContent = 'In this test, the filter reduced Voice 3 by ' + Math.abs(levels[2]).toFixed(1) +
-    ' dB. The other voices lost up to ' + Math.max(...[0,1,3].map(i=>-levels[i])).toFixed(1) +
-    ' dB. The crowd lost ' + (-levels[4]).toFixed(1) + ' dB.';
+const hint = $('#result').textContent;
 let context, ready, sources = [], preview, start, position = 0, mode = 'original', action = 0;
 const buffers = {}, gains = {};
 async function prepare() {
@@ -163,6 +160,13 @@ async function prepare() {
 }
 function select(key) {
     mode = key;
+    const row = levels[key];
+    document.querySelectorAll('.gain').forEach((el, i) => {
+        el.textContent = row[i] === null ? 'Off' : row[i].toFixed(1).replace('-', '−') + ' dB';
+    });
+    $('#result').textContent = key === 'original' || key === 'ideal' ? hint :
+        'In this mix, Voice 3 lost ' + (-row[2]).toFixed(1) + ' dB. The other voices lost up to ' +
+        Math.max(...[0,1,3].map(i => -row[i])).toFixed(1) + ' dB. The crowd lost ' + (-row[4]).toFixed(1) + ' dB.';
     for (const button of document.querySelectorAll('[data-mode]')) {
         button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
@@ -235,6 +239,7 @@ async function play(from, reference = false) {
     }
     tick();
 }
+select('original');
 $('#play').onclick = () => sources.length ? stop() : play(position);
 $('#ref').onclick = () => preview ? stop() : play(position, true);
 for (const button of document.querySelectorAll('[data-jump]')) button.onclick = () => play(+button.dataset.jump);
