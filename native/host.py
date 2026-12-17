@@ -172,9 +172,13 @@ class VoiceFilter:
 class LookaheadFilter(VoiceFilter):
     """Keep 640 ms of estimates before applying the speaker check."""
 
+    delay_blocks = FUTURE_BLOCKS
+    future_blocks = FUTURE_BLOCKS
+    check_step = STEP_BLOCKS
+
     def __init__(self, models, reference):
         super().__init__(models, reference)
-        self.history = deque(maxlen=3 * STEP_BLOCKS)
+        self.history = deque(maxlen=STEP_BLOCKS + self.future_blocks)
         self.waiting = deque()
 
     def reset_checks(self):
@@ -188,16 +192,19 @@ class LookaheadFilter(VoiceFilter):
         similarity = self.models.identity(segment) @ self.target
         return float(np.clip((similarity - 0.03) / 0.12, 0.2, 1.0))
 
+    def check_window(self, start):
+        return np.concatenate(self.history)
+
     def protect_other_sounds(self, voice):
-        # The identity window ends 640 ms after the decision interval starts.
+        # The identity window ends future_blocks after the interval starts.
         # It includes up to 320 ms before that interval. Keep raw history
         # separate from the amplitude ramp applied to the delayed output.
         raw = voice.copy()
         self.history.append(raw)
         self.waiting.append(raw)
         self.blocks += 1
-        if len(self.waiting) > FUTURE_BLOCKS:
-            if self.pending is not None:
+        if len(self.waiting) > self.delay_blocks:
+            if self.pending is not None and self.blocks >= self.pending_at:
                 # A slow identity check must not stall separation. Keep a
                 # conservative gain until this interval's score is ready.
                 if self.pending.done():
@@ -209,10 +216,54 @@ class LookaheadFilter(VoiceFilter):
             self.apply_gain(voice)
         else:
             voice.fill(0)
-        if self.blocks >= FUTURE_BLOCKS and self.blocks % STEP_BLOCKS == 0:
+        start = self.blocks - self.future_blocks
+        if start >= 0 and start % self.check_step == 0:
             if self.pending is not None:
                 self.pending.cancel()
-            self.pending = self.models.checker.submit(self.check_identity, np.concatenate(self.history))
+            # A fast result must not change the previous decision interval.
+            self.pending_at = start + self.delay_blocks + 1
+            self.pending = self.models.checker.submit(self.check_identity, self.check_window(start))
+
+
+class OneSecondFilter(LookaheadFilter):
+    """Use 800 ms of upcoming speech and make a new decision every 80 ms.
+
+    The 21-block queue delays estimates by 840 ms. The browser reserves the
+    remaining 160 ms for audio capture, transport, processing and playback.
+    Submit the check on block 20 for playback of block 1 on block 22.
+    """
+    delay_blocks = 21
+    future_blocks = 20
+    check_step = 2
+
+    def __init__(self, models, reference):
+        super().__init__(models, reference)
+        self.cuts = deque()
+
+    def reset_checks(self):
+        # A swipe or silence can occur while the last word is still queued.
+        # Check each decision against its own clip, even across rapid swipes.
+        if not self.cuts or self.cuts[-1] != self.blocks:
+            self.cuts.append(self.blocks)
+
+    def check_window(self, start):
+        first = self.blocks - len(self.history)
+        while self.cuts and self.cuts[0] <= first:
+            self.cuts.popleft()
+        left, right = first, self.blocks
+        for cut in self.cuts:
+            if cut <= start:
+                left = cut
+            else:
+                right = cut
+                break
+        return np.concatenate(list(self.history)[left - first:right - first])
+
+    def short_release(self):
+        # Shorten the strict mute only when the following 240 ms contain
+        # little of the estimated speaker. Keep bridging pauses within words.
+        return self.detected and all(
+            np.mean(self.waiting[i] ** 2) < 0.03 * self.reference_power for i in range(6))
 
 
 def send(message):
@@ -242,18 +293,22 @@ def serve():
         pcm = np.frombuffer(base64.b64decode(message['pcm'], validate=True), dtype='<f4')
         if processor is None and message['type'] == 'enroll':
             ahead = message.get('lookahead') is True
-            processor = (LookaheadFilter if ahead else VoiceFilter)(Models(), pcm)
-            lag = LAG_48K + (FUTURE_BLOCKS * 3 * BLOCK if ahead else 0)
+            delayed = OneSecondFilter if message.get('lookaheadMs') == 1000 else LookaheadFilter
+            processor = (delayed if ahead else VoiceFilter)(Models(), pcm)
+            delay_blocks = processor.delay_blocks if ahead else 0
+            lag = LAG_48K + delay_blocks * 3 * BLOCK
             send({'type': 'ready', 'lag': lag, 'lookahead': ahead,
                   'voiceCC': cc_available, 'strict': True})
         elif processor and message['type'] == 'audio' and message['seq'] == expected:
             if message.get('newClip') is True:
                 processor.reset_context()
-                skip_cc = FUTURE_BLOCKS + 1 if ahead else 1
+                skip_cc = delay_blocks + 1
             estimate = processor.estimate(pcm)
             payload = base64.b64encode(estimate.astype('<f4').tobytes()).decode('ascii')
             reply = {'type': 'estimate', 'seq': expected, 'pcm': payload,
                      'detected': processor.detected}
+            if isinstance(processor, OneSecondFilter):
+                reply['shortRelease'] = processor.short_release()
             epoch = message.get('cc', 0)
             if skip_cc:
                 epoch = 0

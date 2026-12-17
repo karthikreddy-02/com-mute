@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 from compare import RATE
-from host import BLOCK, FUTURE_BLOCKS, LAG_48K, STEP_BLOCKS, LookaheadFilter, VoiceFilter
+from host import BLOCK, FUTURE_BLOCKS, LAG_48K, STEP_BLOCKS, LookaheadFilter, OneSecondFilter, VoiceFilter
 
 
 class Inline:
@@ -32,6 +32,54 @@ class FakeModels:
 
 
 class LookaheadTests(unittest.TestCase):
+    def test_one_second_checks_every_two_blocks_with_real_future_context(self):
+        models = FakeModels()
+        processor = OneSecondFilter(models, np.ones(RATE * 3, 'f'))
+        for i in range(1, 81):
+            voice = np.full(BLOCK, i, 'f')
+            processor.protect_other_sounds(voice)
+            np.testing.assert_array_equal(voice, max(0, i - 21))
+            self.assertLessEqual(len(processor.waiting), 21)
+            self.assertLessEqual(len(processor.history), 28)
+        self.assertEqual(processor.delay_blocks * 3 * BLOCK + LAG_48K, 41532)
+        self.assertEqual(len(models.windows), 31)
+        for i, window in enumerate(models.windows):
+            end = 20 + 2 * i
+            expected = np.repeat(np.arange(max(1, end - 27), end + 1), BLOCK)
+            np.testing.assert_array_equal(window, expected)
+
+    def test_early_release_requires_sustained_drop_in_selected_voice(self):
+        processor = OneSecondFilter(FakeModels(), np.ones(RATE * 3, 'f'))
+        processor.detected = True
+        processor.waiting.extend(np.zeros(BLOCK, 'f') for _ in range(21))
+        self.assertTrue(processor.short_release())
+        processor.waiting[5].fill(1)
+        self.assertFalse(processor.short_release())
+
+    def test_fast_check_cannot_affect_an_earlier_block(self):
+        processor = OneSecondFilter(FakeModels(), np.ones(RATE * 3, 'f'))
+        checks = iter([0.2, 1.0, 0.2, 1.0])
+        processor.check_identity = lambda segment: next(checks)
+        gains = []
+        for _ in range(26):
+            voice = np.ones(BLOCK, 'f')
+            processor.protect_other_sounds(voice)
+            gains.append(voice[-1])
+        np.testing.assert_allclose(gains[21:], [0.2, 0.2, 1.0, 1.0, 0.2])
+
+    def test_one_second_checks_never_join_different_shorts(self):
+        models = FakeModels()
+        processor = OneSecondFilter(models, np.ones(RATE * 3, 'f'))
+        for i in range(80):
+            if i in (23, 27):
+                processor.reset_context()
+            voice = np.full(BLOCK, 1 + (i >= 23) + (i >= 27), 'f')
+            processor.protect_other_sounds(voice)
+        for window in models.windows:
+            self.assertTrue(len(window))
+            np.testing.assert_array_equal(window, window[0])
+        self.assertFalse(processor.cuts)
+
     def test_pause_starts_fresh_checks_without_losing_enrollment(self):
         models = FakeModels()
         processor = VoiceFilter(models, np.ones(RATE * 3, dtype='f'))
