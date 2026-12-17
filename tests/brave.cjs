@@ -6,7 +6,8 @@ const { chromium } = require('playwright');
 const extension = path.resolve(__dirname, '../extension');
 const executablePath = process.env.BRAVE_PATH ||
     '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
-const url = 'https://commute.test/';
+const shorts = process.argv.includes('--shorts');
+const url = shorts ? 'https://www.youtube.com/shorts/local-one' : 'https://commute.test/';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function until(check, message, timeout = 5000) {
@@ -60,7 +61,7 @@ async function run(context) {
     const worker = context.serviceWorkers().find(w => w.url().endsWith('/background.js')) ||
         await context.waitForEvent('serviceworker', w => w.url().endsWith('/background.js'));
     const page = context.pages()[0];
-    await context.route(url + '**', route => route.fulfill({
+    await context.route(new URL(url).origin + '/**', route => route.fulfill({
         contentType: 'text/html', body: '<button>Play</button><video></video>'
     }));
     await page.goto(url);
@@ -111,7 +112,7 @@ async function run(context) {
     const targets = async () => (await browser.send('Target.getTargets')).targetInfos;
     const openPopup = async () => {
         const tabs = await browser.send('Target.getTargets', { filter: [{ type: 'tab' }] });
-        const targetId = tabs.targetInfos.find(t => t.url === url).targetId;
+        const targetId = tabs.targetInfos.find(t => t.url === page.url()).targetId;
         await browser.send('Extensions.triggerAction', { id, targetId });
         await until(async () => (await targets()).some(t => t.url === origin + 'popup.html'),
             'No action popup');
@@ -154,13 +155,14 @@ async function run(context) {
     assert.ok(during.time > before.time && !during.paused && !during.muted);
     console.log('PASS: continuous video, audio, captions and popup recovery');
 
-    if (process.argv.includes('--filter')) {
+    if (shorts || process.argv.includes('--filter')) {
         const closePopup = async () => {
             await popup('window.close()').catch(() => {});
             await until(async () => !(await targets()).some(t => t.url === origin + 'popup.html'),
                 'Popup did not close');
         };
-        await require('./filter.cjs')({ page, audio, popup, click, until, sleep, openPopup, closePopup, video });
+        const check = shorts ? require('./shorts.cjs') : require('./filter.cjs');
+        await check({ page, audio, popup, click, until, sleep, openPopup, closePopup, video });
     } else if (process.argv.includes('--voices')) {
         await require('./voices.cjs')({ page, audio, click, until, sleep });
     }
@@ -179,7 +181,7 @@ async function run(context) {
     await page.evaluate(() => window.sound.resume());
     await click('#start-btn');
     await until(() => popup('!document.querySelector("#stop-btn").hidden'), 'Restart failed');
-    await page.goto(url + 'next');
+    await page.goto(shorts ? 'https://www.youtube.com/watch?v=local' : url + 'next');
     await until(stopped, 'Capture survived navigation');
     console.log('PASS: recognition failure, Stop, silent startup, restart and navigation');
 }

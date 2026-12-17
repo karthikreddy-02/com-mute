@@ -51,7 +51,7 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     }
     await page.evaluate(() => window.osc.stop());
     await sleep(600);
-    const target = '#voices li:nth-child(3) .filter';
+    const target = '#voices li:nth-child(3) .voice-mute';
     for (const [index, name] of ['intro-1', 'intro-2', 'reference', 'intro-4'].entries()) {
         await play(name);
         await sleep(4550);
@@ -135,40 +135,45 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         }
         await openPopup();
         assert.equal(await popup('document.querySelector("#lookahead").checked'), ahead);
-        assert.equal(await popup(`document.querySelector('${target}').textContent`), 'Restore');
+        assert.equal(await popup(`document.querySelector('${target}').textContent`), 'Unmute');
     }
     await click(target);
-    await until(() => audio('!state().filterId && session.dry.gain.value > 0.99'), 'Restore failed');
-    await until(async () => !(await overlay()), 'Delayed video survived Restore');
+    await until(() => audio('!state().filterId && session.dry.gain.value > 0.99'), 'Unmute failed');
+    await until(async () => !(await overlay()), 'Delayed video survived Unmute');
     await page.evaluate(() => {
         const tone = sound.createOscillator();
         tone.connect(sound.destination);
         tone.start();
     });
-    await until(() => audio('peak() > 0.01'), 'Audio lost after Restore');
+    await until(() => audio('peak() > 0.01'), 'Audio lost after Unmute');
     await until(() => audio('!session.filter && !session.speaking'), 'Filter did not release');
     await click(target);
     await until(() => audio('state().filtering'), 'Cannot restart filter', 10000);
     await closePopup();
     // Force a protocol error in this test's own helper. No other sessions are affected.
     await audio("session.filter.port.postMessage({type:'invalid', pcm:''})");
-    await until(() => audio('!state().filterId && session.dry.gain.value > 0.99 && peak() > 0.01'),
-        'Audio lost after native helper failed');
+    await until(() => audio('state().muteId === 3 && !state().filtering && !!state().filterError'),
+        'Lost selection after native helper failed');
     await until(async () => !(await overlay()), 'Delayed video survived a helper failure');
     await openPopup();
-    await until(() => popup('!document.querySelector("#error").hidden'), 'Missing helper error after reopening');
-    assert.match(await audio('state().filterError'), /Original audio/);
+    await until(() => audio('state().filtering && state().muteId === 3 && !state().filterError'),
+        'Failed to resume voice mute', 12000);
+    assert.equal(await popup(`document.querySelector('${target}').textContent`), 'Unmute');
+    await click(target);
+    await until(() => audio('!state().muteId && !state().filterId'), 'Unmute failed after recovery');
     if (ahead) {
         await page.locator('video').evaluate(v => v.style.display = 'none');
+        await click('#lookahead');
+        await until(() => audio('state().lookahead'), 'Lookahead restart failed');
         await click(target);
-        await until(() => audio('state().filterError?.includes("visible") && !state().filterId && peak() > 0.01'),
-            'Lookahead did not safely release a hidden player');
+        await until(() => audio('!state().lookahead && state().muteId === 3 && state().filtering'),
+            'Failed to keep voice muted after losing the picture', 12000);
         assert.equal(await overlay(), 0);
         await page.locator('video').evaluate(v => v.style.display = '');
-        await click('#lookahead');
-        await until(() => audio('!state().lookahead'), 'Cannot switch back to regular mode');
+        await click(target);
+        await until(() => audio('!state().muteId'), 'Cannot unmute regular mode');
     }
     await click('#reset');
     await until(() => audio('!state().voices.length && !state().filterError'), 'Voice reset failed');
-    console.log('PASS: Filter, Restore, helper failure recovery and voice reset');
+    console.log('PASS: Mute, Unmute, helper failure recovery and voice reset');
 };

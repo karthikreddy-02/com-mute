@@ -26,12 +26,15 @@ function makeClips() {
 }
 
 module.exports = async function testVoices({ page, audio, click, until, sleep }) {
+    // Simulate a browser without the optional helper. Exercise recurrent
+    // matches and the backup path in this throwaway extension instance only.
+    await audio("chrome.runtime.connect = () => { throw new Error('No test helper') }; true");
     const clips = makeClips();
     await page.evaluate(() => window.osc.stop());
     await sleep(800);
-    for (const [index, id] of [1, 2, 3, 4, 3, 2, 4, 1].entries()) {
+    for (const [index, id] of [1, 2, 3, 4, 3, 2, 4, 1, 3].entries()) {
         if (index === 4) {
-            await click('#voices li:nth-child(3) .turn');
+            await click('#voices li:nth-child(3) .voice-mute');
             await until(() => audio('state().voices[2]?.muted'), 'Voice 3 did not stay selected');
         }
         const clip = clips[id - 1][Number(index >= 4)];
@@ -56,7 +59,8 @@ module.exports = async function testVoices({ page, audio, click, until, sleep })
         const silent = readings.filter(r => r.gain < 0.01 && r.peak < 0.0001).length;
         console.log('Expected voice', id, 'observed', ids, 'muted samples', silent, '/', readings.length);
         assert.ok(readings.some(r => r.peak > 0.01), 'No voice reached the tab');
-        if (index === 4) {
+        if (index >= 4 && id === 3) {
+            assert.equal(await audio('state().muteId'), 3);
             assert.ok(silent >= 5, 'No sustained mute for voice 3');
         } else {
             assert.equal(silent, 0, 'Unexpected mute on voice ' + id);
@@ -64,6 +68,8 @@ module.exports = async function testVoices({ page, audio, click, until, sleep })
         assert.ok(ids.includes(id), 'Did not recognize voice ' + id);
         await sleep(850);
     }
+    await click('#voices li:nth-child(3) .voice-mute');
+    await until(() => audio('!state().muteId'), 'Unmute failed');
     await click('#reset');
     await until(() => audio('state().voices.length === 0'), 'Voice reset failed');
     await page.evaluate(() => {
