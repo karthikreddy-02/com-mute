@@ -56,17 +56,41 @@ function stopFilter(s) {
     }
 }
 
+function selectVoice(s, id) {
+    clearTimeout(s.retry);
+    s.muteId = id;
+    s.retries = 0;
+    s.filterError = null;
+    startFilter(s, id);
+}
+
 function filterFailed(s, f, message) {
     if (s.filter !== f) return;
     stopFilter(s);
-    s.filterError = message;
-    notify(message);
+    if (s.muteId !== f.id) return;
+    // Keep the user's request separate from the life of a helper process.
+    // A removed Shorts player cannot keep displaying delayed video.
+    if (f.lookahead) {
+        s.lookahead = false;
+        s.filterError = 'Lookahead stopped. Switching to regular voice mute.';
+        startFilter(s, f.id);
+    } else {
+        s.filterError = message + ' The tab goes quiet when this voice matches.';
+        if (s.retries < 2) {
+            const wait = [1000, 4000][s.retries++];
+            s.retry = setTimeout(() => {
+                if (s.muteId === f.id && !s.filter) startFilter(s, f.id);
+            }, wait);
+        }
+    }
+    applyVolume(s);
+    notify();
 }
 
 function startPicture(s, f) {
     const picture = f.picture = chrome.runtime.connect({ name: 'video-delay' });
     const failed = () => filterFailed(s, f,
-        'Lookahead needs a visible, unprotected video. Turn it off to use the regular filter.');
+        'Lookahead needs a visible video.');
     picture.onDisconnect.addListener(() => {
         void chrome.runtime.lastError;
         failed();
@@ -94,17 +118,17 @@ async function routeFilter(s, f, message) {
     });
     f.wet = s.output.createGain();
     f.wet.gain.value = 0;
-    node.onprocessorerror = () => filterFailed(s, f, 'Filter stopped. Original audio restored.');
+    node.onprocessorerror = () => filterFailed(s, f, 'Voice separation stopped.');
     node.port.onmessage = ({ data }) => {
         if (s.filter !== f) return;
         if (data.late) {
             if (overloaded(f, data.seq)) {
-                filterFailed(s, f, 'Processing fell behind. Original audio restored.');
+                filterFailed(s, f, 'Processing fell behind.');
             }
             return;
         }
         if (data.seq - f.received >= 8) {
-            filterFailed(s, f, 'Filter timed out. Original audio restored.');
+            filterFailed(s, f, 'The helper timed out.');
             return;
         }
         try {
@@ -112,14 +136,18 @@ async function routeFilter(s, f, message) {
                 f.received >= (f.lookahead ? 18 : 2)) {
                 f.picture?.postMessage({ show: true });
                 f.active = true;
+                s.filterError = null;
                 s.pauseMatching();
+                applyVolume(s);
                 clearTimeout(f.timeout);
                 blend(s, f.wet, true);
                 notify();
             }
-            f.port.postMessage({ type: 'audio', seq: data.seq, pcm: encodePcm(data.samples) });
+            f.port.postMessage({ type: 'audio', seq: data.seq, pcm: encodePcm(data.samples),
+                newClip: !!f.newClip });
+            f.newClip = false;
         } catch {
-            filterFailed(s, f, 'Helper disconnected. Original audio restored.');
+            filterFailed(s, f, 'Helper disconnected.');
         }
     };
     s.source.connect(node).connect(f.wet).connect(s.volume);
@@ -128,13 +156,12 @@ async function routeFilter(s, f, message) {
 function startFilter(s, id) {
     stopFilter(s);
     if (!id) return;
-    s.blocked.clear();
     const lookahead = !!s.lookahead;
     const f = s.filter = {
         id, active: false, received: 0, late: 0, recentMisses: [],
         lookahead, pictureReady: !lookahead, delay: 6144 + (lookahead ? 16 * 1920 : 0)
     };
-    const fail = () => filterFailed(s, f, 'Filter unavailable. Check the Mac helper. Original audio is on.');
+    const fail = () => filterFailed(s, f, 'Check the Mac helper.');
     f.timeout = setTimeout(fail, 12000);
     try {
         const port = f.port = chrome.runtime.connect({ name: 'voice-filter' });

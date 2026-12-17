@@ -30,6 +30,15 @@ async function stop() {
     return { running: false };
 }
 
+function shortsOrigin(url) {
+    try {
+        const page = new URL(url);
+        if (page.protocol === 'https:' && /^(www\.|m\.)?youtube\.com$/.test(page.hostname) &&
+            /^\/shorts\/[^/]+\/?$/.test(page.pathname)) return page.origin;
+    } catch {}
+    return null;
+}
+
 async function start(tabId) {
     const current = await status();
     if (current.running) return current;
@@ -47,7 +56,7 @@ async function start(tabId) {
     }
     try {
         const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
-        const state = await audio('start-recording', { streamId, tabId });
+        const state = await audio('start-recording', { streamId, tabId, shortsOrigin: shortsOrigin(tab.url) });
         if (!state?.running) throw new Error(state?.error || 'Audio did not start.');
         return state;
     } catch (error) {
@@ -77,7 +86,6 @@ async function handle({ type, data }) {
         case 'toggle-mute':
         case 'set-lookahead':
         case 'mute-voice':
-        case 'filter-voice':
         case 'reset-voices':
             return await hasDocument() ? audio(type, data) : { running: false };
         default: throw new Error('Unknown control.');
@@ -98,8 +106,20 @@ function stopTab(tabId) {
 }
 
 chrome.tabs.onRemoved.addListener(stopTab);
-chrome.tabs.onUpdated.addListener((tabId, change) => {
-    if (change.status === 'loading') stopTab(tabId);
+chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
+    if (change.status !== 'loading' && !change.url) return;
+    const next = shortsOrigin(change.url || tab.url);
+    enqueue(async () => {
+        const current = await status();
+        if (current.tabId !== tabId) return;
+        // A swipe can signal a new URL and a loading event while the same
+        // tab stream continues. Do not carry voice profiles off the feed.
+        if (current.shortsOrigin && current.shortsOrigin === next) {
+            if (change.url) await audio('short-changed');
+            return;
+        }
+        if (current.shortsOrigin || change.status === 'loading') await stop();
+    });
 });
 
 // Brave exposes native messaging in the service worker. Relay one connection

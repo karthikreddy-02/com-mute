@@ -13,10 +13,11 @@ function describe(s) {
     if (s.analysis === 'failed') return 'Voice matching failed. Check the local model and restart listening.';
     if (s.analysis === 'loading') return 'Loading local voice matching…';
     if (s.muted) return 'All tab audio is muted.';
-    if (s.filterId) {
-        if (s.filtering && s.lookahead) return 'Filtering Voice ' + s.filterId + ' with lookahead.';
-        return s.filtering ? 'Filtering Voice ' + s.filterId + '. Restore to find new voices.'
-            : 'Starting filter for Voice ' + s.filterId + '…';
+    if (s.muteId) {
+        const voice = 'Voice ' + s.muteId;
+        if (s.filtering) return voice + (s.lookahead ? ' mute is on with lookahead.' : ' mute is on.');
+        if (s.filterError) return voice + ' mute is using backup matching.';
+        return 'Muting ' + voice + '…';
     }
     if (s.current) return 'Voice ' + s.current + ' is speaking.';
     return s.speaking ? 'Listening for a clear voice…' : 'Waiting for speech…';
@@ -25,10 +26,6 @@ function describe(s) {
 function render(s) {
     state = s;
     const local = s.running && s.tabId === activeTab;
-    if (local && s.filterError && !busy) {
-        element('error').textContent = s.filterError;
-        element('error').hidden = false;
-    }
     element('badge').textContent = s.running ? 'Listening' : 'Idle';
     element('badge').classList.toggle('live', s.running);
     startButton.hidden = s.running;
@@ -51,25 +48,25 @@ function render(s) {
             button.onclick = () => control('mute-voice', {
                 id, muted: button.getAttribute('aria-pressed') !== 'true'
             });
-            const filter = document.createElement('button');
-            filter.className = 'filter';
-            filter.onclick = () => control('filter-voice', { id: state.filterId === id ? null : id });
-            button.className = 'turn';
-            row.append('Voice ' + id, filter, button);
+            button.className = 'voice-mute';
+            row.append('Voice ' + id, button);
             list.append(row);
         }
         row.classList.toggle('active', s.current === id);
-        const filter = row.querySelector('.filter');
-        const selected = s.filterId === id;
-        filter.textContent = selected ? 'Restore' : 'Filter';
-        filter.setAttribute('aria-pressed', String(selected));
-        filter.setAttribute('aria-label', filter.textContent + ' voice ' + id);
+        row.classList.toggle('selected', muted);
         const button = row.lastChild;
-        button.textContent = muted ? 'Unmute' : 'Mute turn';
+        button.textContent = muted ? 'Unmute' : 'Mute';
         button.setAttribute('aria-label', button.textContent + ' voice ' + id);
         button.setAttribute('aria-pressed', String(muted));
+        button.disabled = busy || (!!s.muteId && !muted);
     });
-    for (const button of document.querySelectorAll('button:not(#captions)')) button.disabled = busy;
+    element('limit').textContent = s.muteId
+        ? 'Unmute Voice ' + s.muteId + ' to choose another voice. Some words can still come through.'
+        : 'Mute one voice until you unmute it or stop listening. Some words can still come through.';
+    element('warning').textContent = local && s.filterError || '';
+    element('warning').hidden = !local || !s.filterError;
+    for (const button of document.querySelectorAll('button:not(#captions):not(.voice-mute)')) button.disabled = busy;
+    element('reset').disabled = busy || !!s.muteId;
 }
 
 async function control(type, data) {

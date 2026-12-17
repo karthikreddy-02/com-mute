@@ -2,12 +2,13 @@ let session = null;
 
 function state() {
     if (!session) return { running: false };
-    const { tabId, muted, analysis, speaking, current, voices, blocked } = session;
+    const { tabId, muted, analysis, speaking, current, voices, muteId, shortsOrigin } = session;
     return { running: true, tabId, muted, analysis, speaking, current,
+        muteId, shortsOrigin,
         lookahead: !!session.lookahead,
         filterId: session.filter?.id || null, filtering: !!session.filter?.active,
         filterError: session.filterError || null,
-        voices: voices.map(id => ({ id, muted: blocked.has(id) })) };
+        voices: voices.map(id => ({ id, muted: muteId === id })) };
 }
 
 function notify(error) {
@@ -17,14 +18,18 @@ function notify(error) {
 function applyVolume(s) {
     const now = s.output.currentTime;
     const gain = s.volume.gain;
-    const block = s.current !== null && s.blocked.has(s.current);
+    // While the separator starts or recovers, cover recognized speech with
+    // the browser matcher. Never forget the selection during pauses.
+    const block = !s.filter?.active && s.muteId != null && s.current === s.muteId;
     gain.cancelScheduledValues(now);
     gain.setTargetAtTime(s.muted || block ? 0 : 1, now, 0.008);
-    // Every automatic mute expires, even if recognition or its worker stalls.
+    // Release only the temporary volume change if the worker stalls.
     if (block && !s.muted) gain.setTargetAtTime(1, now + 0.85, 0.008);
 }
 
 function stopAnalysis(s) {
+    clearTimeout(s.retry);
+    s.muteId = null;
     stopFilter(s);
     s.worker?.terminate();
     s.worker = null;
@@ -35,7 +40,6 @@ function stopAnalysis(s) {
     s.current = null;
     s.speaking = false;
     s.voices = [];
-    s.blocked.clear();
 }
 
 async function stop(error) {
@@ -86,11 +90,11 @@ async function withTimeout(promise, message) {
     }
 }
 
-async function start({ streamId, tabId }) {
+async function start({ streamId, tabId, shortsOrigin }) {
     if (session) return state();
     const s = session = {
         tabId, output: new AudioContext({ latencyHint: 'interactive', sampleRate: 48000 }),
-        muted: false, blocked: new Set(), voices: [], current: null,
+        muted: false, muteId: null, shortsOrigin, voices: [], current: null,
         speaking: false, analysis: 'loading'
     };
     try {
@@ -157,7 +161,6 @@ async function startAnalysis(s) {
         s.current = null;
         s.speaking = false;
         s.voices = [];
-        s.blocked.clear();
     };
     const fail = error => analysisFailed(s, error);
     worker.onerror = fail;
@@ -172,7 +175,7 @@ async function startAnalysis(s) {
                 s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference),
                     lookahead: s.filter.lookahead });
             } catch {
-                filterFailed(s, s.filter, 'Helper disconnected. Original audio restored.');
+                filterFailed(s, s.filter, 'Helper disconnected.');
             }
             return;
         }
@@ -231,24 +234,23 @@ async function command({ type, data }) {
     if (type === 'stop-recording') await stop();
     if (!session || type === 'status') return state();
     const s = session;
-    s.filterError = null;
+    if (type === 'short-changed') {
+        if (s.filter) s.filter.newClip = true;
+        s.pauseMatching?.();
+    }
     if (type === 'toggle-mute') s.muted = Boolean(data);
     if (type === 'set-lookahead' && s.lookahead !== Boolean(data)) {
         s.lookahead = Boolean(data);
-        if (s.filter) startFilter(s, s.filter.id);
+        if (s.muteId) selectVoice(s, s.muteId);
     }
-    if (type === 'mute-voice' && s.voices.includes(data.id)) {
-        if (data.muted) {
-            stopFilter(s);
-            s.blocked.add(data.id);
+    if (type === 'mute-voice' && s.worker && s.voices.includes(data.id)) {
+        if (data.muted && s.muteId && data.id !== s.muteId) {
+            throw new Error('Unmute Voice ' + s.muteId + ' before choosing another voice.');
         }
-        else s.blocked.delete(data.id);
-    }
-    if (type === 'filter-voice' && s.worker && (data.id === null || s.voices.includes(data.id))) {
-        startFilter(s, data.id);
+        if (data.muted || s.muteId === data.id) selectVoice(s, data.muted ? data.id : null);
     }
     if (type === 'reset-voices' && s.worker) {
-        stopFilter(s);
+        selectVoice(s, null);
         s.reset();
     }
     applyVolume(s);
