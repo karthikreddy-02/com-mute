@@ -56,6 +56,53 @@ function verifyStereo(lag, delay) {
 test('Align stereo samples after ring wrap in regular mode', () => verifyStereo(1212, 6144));
 test('Align stereo samples after ring wrap in lookahead mode', () => verifyStereo(31932, 36864));
 
+test('Strict mute zeros both channels only near detected speech and releases after gaps', () => {
+    const { messages, send, tick } = processor(0);
+    send({ strict: true });
+    for (let i = 0; i < 320; i++) {
+        const { output } = tick(0.5, -0.25);
+        if (messages.length) {
+            const { seq } = messages.shift();
+            const detected = seq === 3 || seq === 7;
+            send({ seq, samples: new Float32Array(1920).fill(detected ? 0.1 : 0), detected });
+        }
+        // 48 ticks of audio delay, 15 ticks per 40 ms estimate.
+        if (i >= 80 && i < 258) {
+            assert.ok(output.every(channel => channel.every(x => x === 0)));
+        } else if ((i >= 48 && i < 78) || i > 261) {
+            assert.ok(output[0].every(x => x === 0.5));
+            assert.ok(output[1].every(x => x === -0.25));
+        }
+    }
+});
+
+test('A late caption cannot replace the current Short or reactivate disabled CC', () => {
+    const bridge = {};
+    vm.runInNewContext(extensionFile('filter.js'), bridge);
+    const texts = [];
+    const f = { id: 3, epoch: 3, ccReady: true, captions: {
+        postMessage: ({ text }) => texts.push(text), disconnect() {}
+    } };
+    bridge.showCaption(f, { cc: 2, caption: 'Earlier speaker' });
+    bridge.showCaption(f, { cc: 3, caption: 'Three points' });
+    bridge.closeCaptions(f);
+    bridge.showCaption(f, { cc: 3, caption: 'Late line' });
+    assert.deepEqual(texts, ['Voice 3 · Three points']);
+});
+
+test('A faint estimate under a loud sound cannot silence both channels', () => {
+    const { messages, send, tick } = processor(0);
+    send({ strict: true });
+    for (let i = 0; i < 120; i++) {
+        const { output } = tick(0.5, 0.5);
+        if (messages.length) {
+            const { seq } = messages.shift();
+            send({ seq, samples: new Float32Array(1920).fill(0.05), detected: true });
+        }
+        if (i >= 48) assert.ok(output.every(channel => channel.every(x => x > 0.45)));
+    }
+});
+
 test('Remove residual solo speech, keep stereo detail and release for mixed speech', () => {
     const { messages, send, tick } = processor(0);
     for (let i = 0; i < 90; i++) {

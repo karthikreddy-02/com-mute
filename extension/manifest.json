@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Com-Mute",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "minimum_chrome_version": "116",
   "description": "Reduce one voice in a tab while keeping the rest of the audio. Uses the optional local Com-Mute helper.",
   "permissions": [

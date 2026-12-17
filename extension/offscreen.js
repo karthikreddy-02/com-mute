@@ -6,6 +6,10 @@ function state() {
     return { running: true, tabId, muted, analysis, speaking, current,
         muteId, shortsOrigin,
         lookahead: !!session.lookahead,
+        strict: !!session.strict, voiceCC: !!session.voiceCC,
+        optionError: session.filter?.ccError ||
+            (session.strict && session.filter?.active && !session.filter.supportsStrict
+                ? 'Update the Mac helper to use strict mute.' : null),
         filterId: session.filter?.id || null, filtering: !!session.filter?.active,
         filterError: session.filterError || null,
         voices: voices.map(id => ({ id, muted: muteId === id })) };
@@ -235,8 +239,19 @@ async function command({ type, data }) {
     if (!session || type === 'status') return state();
     const s = session;
     if (type === 'short-changed') {
-        if (s.filter) s.filter.newClip = true;
+        if (s.filter) {
+            s.filter.newClip = true;
+            if (s.voiceCC) configureCaptions(s, s.filter);
+        }
         s.pauseMatching?.();
+    }
+    if (type === 'set-strict') {
+        s.strict = Boolean(data);
+        s.filter?.node?.port.postMessage({ strict: s.strict });
+    }
+    if (type === 'set-voice-cc') {
+        s.voiceCC = Boolean(data);
+        if (s.filter) configureCaptions(s, s.filter);
     }
     if (type === 'toggle-mute') s.muted = Boolean(data);
     if (type === 'set-lookahead' && s.lookahead !== Boolean(data)) {

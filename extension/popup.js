@@ -31,7 +31,10 @@ function render(s) {
     startButton.hidden = s.running;
     stopButton.hidden = !s.running;
     muteButton.hidden = !local;
-    element('delay-row').hidden = !local;
+    element('options').hidden = !local;
+    element('strict').checked = !!s.strict;
+    element('voice-cc').checked = !!s.voiceCC;
+    element('strict').disabled = element('voice-cc').disabled = busy;
     element('lookahead').checked = !!s.lookahead;
     element('lookahead').disabled = busy;
     muteButton.textContent = s.muted ? 'Unmute all' : 'Mute all';
@@ -63,8 +66,9 @@ function render(s) {
     element('limit').textContent = s.muteId
         ? 'Unmute Voice ' + s.muteId + ' to choose another voice. Some words can still come through.'
         : 'Mute one voice until you unmute it or stop listening. Some words can still come through.';
-    element('warning').textContent = local && s.filterError || '';
-    element('warning').hidden = !local || !s.filterError;
+    const warning = s.filterError || s.optionError;
+    element('warning').textContent = local && warning || '';
+    element('warning').hidden = !local || !warning;
     for (const button of document.querySelectorAll('button:not(#captions):not(.voice-mute)')) button.disabled = busy;
     element('reset').disabled = busy || !!s.muteId;
 }
@@ -93,6 +97,8 @@ stopButton.onclick = () => control('stop-capture');
 muteButton.onclick = () => control('toggle-mute', !state.muted);
 element('reset').onclick = () => control('reset-voices');
 element('lookahead').onchange = event => control('set-lookahead', event.target.checked);
+element('strict').onchange = event => control('set-strict', event.target.checked);
+element('voice-cc').onchange = event => control('set-voice-cc', event.target.checked);
 element('captions').onclick = async () => {
     const label = element('caption-result');
     try {

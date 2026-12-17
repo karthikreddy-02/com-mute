@@ -36,11 +36,67 @@ function blend(s, wet, enable) {
     }
 }
 
+function closeCaptions(f) {
+    const port = f.captions;
+    f.captions = null;
+    f.ccReady = false;
+    f.epoch++;
+    port?.disconnect();
+}
+
+function configureCaptions(s, f) {
+    closeCaptions(f);
+    f.ccError = null;
+    if (!s.voiceCC || !f.active) return;
+    if (!f.supportsCC) {
+        f.ccError = 'Install the English caption model and update the Mac helper.';
+        return;
+    }
+    const unavailable = () => {
+        if (s.filter !== f) return;
+        closeCaptions(f);
+        f.ccError = 'Cannot show captions on this page.';
+        notify();
+    };
+    try {
+        const port = f.captions = chrome.runtime.connect({ name: 'voice-cc' });
+        port.onDisconnect.addListener(() => {
+            void chrome.runtime.lastError;
+            if (f.captions === port) unavailable();
+        });
+        port.onMessage.addListener(({ ready }) => {
+            if (f.captions === port) f.ccReady = !!ready;
+        });
+        port.postMessage({ tabId: s.tabId });
+    } catch {
+        unavailable();
+    }
+}
+
+function showCaption(f, message) {
+    if (!f.ccReady || message.cc !== f.epoch) return;
+    if (message.ccError) {
+        closeCaptions(f);
+        f.supportsCC = false;
+        f.ccError = 'Local captions stopped. Check whisper-cli and the English model.';
+        notify();
+    } else if (message.caption) {
+        try {
+            f.captions.postMessage({ text: 'Voice ' + f.id + ' · ' + message.caption });
+        } catch {
+            closeCaptions(f);
+            f.ccError = 'Cannot show captions on this page.';
+            notify();
+        }
+    }
+}
+
 function stopFilter(s) {
     const f = s.filter;
     if (!f) return;
     s.filter = null;
     clearTimeout(f.timeout);
+    closeCaptions(f);
     f.port?.disconnect();
     f.picture?.disconnect();
     if (f.node) {
@@ -103,6 +159,8 @@ function startPicture(s, f) {
 }
 
 async function routeFilter(s, f, message) {
+    f.supportsCC = !!message.voiceCC;
+    f.supportsStrict = !!message.strict;
     const lag = message.lag;
     const extra = f.delay - 6144;
     if (!!message.lookahead !== f.lookahead || !Number.isInteger(lag) ||
@@ -114,7 +172,7 @@ async function routeFilter(s, f, message) {
     if (s.filter !== f) return;
     if (f.lookahead) startPicture(s, f);
     const node = f.node = new AudioWorkletNode(s.output, 'voice-filter', {
-        outputChannelCount: [2], processorOptions: { lag, delay: f.delay }
+        outputChannelCount: [2], processorOptions: { lag, delay: f.delay, strict: !!s.strict }
     });
     f.wet = s.output.createGain();
     f.wet.gain.value = 0;
@@ -136,6 +194,7 @@ async function routeFilter(s, f, message) {
                 f.received >= (f.lookahead ? 18 : 2)) {
                 f.picture?.postMessage({ show: true });
                 f.active = true;
+                configureCaptions(s, f);
                 s.filterError = null;
                 s.pauseMatching();
                 applyVolume(s);
@@ -144,7 +203,7 @@ async function routeFilter(s, f, message) {
                 notify();
             }
             f.port.postMessage({ type: 'audio', seq: data.seq, pcm: encodePcm(data.samples),
-                newClip: !!f.newClip });
+                newClip: !!f.newClip, cc: f.ccReady ? f.epoch : 0 });
             f.newClip = false;
         } catch {
             filterFailed(s, f, 'Helper disconnected.');
@@ -158,7 +217,7 @@ function startFilter(s, id) {
     if (!id) return;
     const lookahead = !!s.lookahead;
     const f = s.filter = {
-        id, active: false, received: 0, late: 0, recentMisses: [],
+        id, active: false, received: 0, late: 0, recentMisses: [], epoch: 0,
         lookahead, pictureReady: !lookahead, delay: 6144 + (lookahead ? 16 * 1920 : 0)
     };
     const fail = () => filterFailed(s, f, 'Check the Mac helper.');
@@ -178,7 +237,8 @@ function startFilter(s, id) {
                     routeFilter(s, f, message).catch(fail);
                 } else if (message.type === 'estimate' && message.seq === f.received) {
                     const samples = decodePcm(message.pcm);
-                    f.node.port.postMessage({ samples, seq: f.received++ }, [samples.buffer]);
+                    f.node.port.postMessage({ samples, seq: f.received++, detected: !!message.detected }, [samples.buffer]);
+                    if (message.cc) showCaption(f, message);
                 } else {
                     fail();
                 }

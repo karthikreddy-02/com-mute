@@ -85,6 +85,8 @@ async function handle({ type, data }) {
         }
         case 'toggle-mute':
         case 'set-lookahead':
+        case 'set-strict':
+        case 'set-voice-cc':
         case 'mute-voice':
         case 'reset-voices':
             return await hasDocument() ? audio(type, data) : { running: false };
@@ -125,6 +127,10 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 // Brave exposes native messaging in the service worker. Relay one connection
 // from this extension's offscreen audio page and close both ends together.
 chrome.runtime.onConnect.addListener(port => {
+    if (port.name === 'voice-cc' && port.sender?.url === offscreenUrl) {
+        connectCaptions(port);
+        return;
+    }
     if (port.name === 'video-delay' && port.sender?.url === offscreenUrl) {
         connectVideo(port);
         return;
@@ -142,6 +148,37 @@ chrome.runtime.onConnect.addListener(port => {
         port.disconnect();
     });
 });
+
+// Only the selected tab receives display text. Never relay tab audio here.
+function connectCaptions(source) {
+    let closed = false, player;
+    source.onDisconnect.addListener(() => {
+        closed = true;
+        player?.disconnect();
+    });
+    source.onMessage.addListener(async message => {
+        try {
+            if (player) {
+                player.postMessage({ text: message.text });
+                return;
+            }
+            const tabId = message.tabId;
+            await chrome.scripting.executeScript({ target: { tabId }, files: ['voice-cc.js'] });
+            if (closed) return;
+            player = chrome.tabs.connect(tabId, { name: 'voice-subtitles', frameId: 0 });
+            player.onDisconnect.addListener(() => {
+                void chrome.runtime.lastError;
+                source.disconnect();
+            });
+            player.onMessage.addListener(() => {
+                if (!closed) source.postMessage({ ready: true });
+            });
+        } catch {
+            player?.disconnect();
+            source.disconnect();
+        }
+    });
+}
 
 // This port carries timing and lifecycle events only. Video stays in the
 // selected tab. A disconnected audio session must release the overlay too.

@@ -32,12 +32,22 @@
             <p id="status" role="status">Play a video, then start listening.</p>
             <ul id="voices"></ul>
         </section>
-        <label id="delay-row" hidden>
-            <input id="lookahead" type="checkbox">
-            <span><strong>Lookahead</strong> · Experimental<small>Delay picture and sound by 0.77 s when filtering.</small></span>
-        </label>
+        <div id="options" hidden>
+            <label>
+                <input id="strict" type="checkbox">
+                <span><strong>Strict mute</strong><small>Silence all sound when this voice matches.</small></span>
+            </label>
+            <label>
+                <input id="voice-cc" type="checkbox">
+                <span><strong>CC for muted voice</strong><small>English · Local captions appear after a delay.</small></span>
+            </label>
+            <label>
+                <input id="lookahead" type="checkbox">
+                <span><strong>Lookahead</strong><small>Delay picture and sound by 0.77 s.</small></span>
+            </label>
+        </div>
         <p id="limit"></p>
-        <button id="captions"><b aria-hidden="true">CC</b>Toggle player captions</button>
+        <button id="captions"><b aria-hidden="true">CC</b>Toggle player captions for all</button>
         <p id="caption-result" role="status" hidden></p>
     </main>
     <footer>Audio stays on this device. Stop clears the voices.</footer>

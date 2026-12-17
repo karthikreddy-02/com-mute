@@ -46,9 +46,13 @@ section { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 12px
 #status, #error, #caption-result, #limit { color: var(--dim); font-size: 13px; margin-top: 8px; }
 #error, #warning { color: #ffc0b6; font-size: 13px; margin-top: 8px; }
 ul { padding: 0 3px; max-height: 168px; overflow-y: auto; }
-#delay-row:not([hidden]) { display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; font-size: 13px; }
-#lookahead { width: 17px; height: 17px; accent-color: var(--mint); flex: none; margin: 0; }
-#delay-row small { display: block; font-size: 11px; color: var(--dim); }
+#options label { display: flex; align-items: center; gap: 8px; margin-top: 7px; cursor: pointer; font-size: 13px; }
+#options input { width: 17px; height: 17px; accent-color: var(--mint); flex: none; margin: 0; }
+#options small { display: block; font-size: 11px; color: var(--dim); }
+body:has(#options:not([hidden])) header { padding-block: 10px; }
+body:has(#options:not([hidden])) section { margin-top: 10px; padding-top: 6px; }
+body:has(#options:not([hidden])) li { min-height: 38px; }
+body:has(#options:not([hidden])) ul { max-height: 152px; }
 li { min-height: 42px; border-bottom: 1px solid var(--line); }
 li::before { color: #526762; margin-right: 0; }
 li.active::before { color: var(--mint); box-shadow: 0 0 0 4px #224337; }
