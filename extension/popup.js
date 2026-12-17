@@ -14,6 +14,7 @@ function describe(s) {
     if (s.analysis === 'loading') return 'Loading local voice matching…';
     if (s.muted) return 'All tab audio is muted.';
     if (s.filterId) {
+        if (s.filtering && s.lookahead) return 'Filtering Voice ' + s.filterId + ' with lookahead.';
         return s.filtering ? 'Filtering Voice ' + s.filterId + '. Restore to find new voices.'
             : 'Starting filter for Voice ' + s.filterId + '…';
     }
@@ -33,6 +34,9 @@ function render(s) {
     startButton.hidden = s.running;
     stopButton.hidden = !s.running;
     muteButton.hidden = !local;
+    element('delay-row').hidden = !local;
+    element('lookahead').checked = !!s.lookahead;
+    element('lookahead').disabled = busy;
     muteButton.textContent = s.muted ? 'Unmute all' : 'Mute all';
     muteButton.setAttribute('aria-pressed', String(!!s.muted));
     element('status').textContent = describe(s);
@@ -91,6 +95,7 @@ startButton.onclick = () => control('start-capture', { tabId: activeTab });
 stopButton.onclick = () => control('stop-capture');
 muteButton.onclick = () => control('toggle-mute', !state.muted);
 element('reset').onclick = () => control('reset-voices');
+element('lookahead').onchange = event => control('set-lookahead', event.target.checked);
 element('captions').onclick = async () => {
     const label = element('caption-result');
     try {

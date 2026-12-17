@@ -4,6 +4,7 @@ function state() {
     if (!session) return { running: false };
     const { tabId, muted, analysis, speaking, current, voices, blocked } = session;
     return { running: true, tabId, muted, analysis, speaking, current,
+        lookahead: !!session.lookahead,
         filterId: session.filter?.id || null, filtering: !!session.filter?.active,
         filterError: session.filterError || null,
         voices: voices.map(id => ({ id, muted: blocked.has(id) })) };
@@ -168,7 +169,8 @@ async function startAnalysis(s) {
             if (!s.filter || s.filter.id !== data.id) return;
             if (!data.reference) return filterFailed(s, s.filter, 'Wait for more speech and retry.');
             try {
-                s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference) });
+                s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference),
+                    lookahead: s.filter.lookahead });
             } catch {
                 filterFailed(s, s.filter, 'Helper disconnected. Original audio restored.');
             }
@@ -231,6 +233,10 @@ async function command({ type, data }) {
     const s = session;
     s.filterError = null;
     if (type === 'toggle-mute') s.muted = Boolean(data);
+    if (type === 'set-lookahead' && s.lookahead !== Boolean(data)) {
+        s.lookahead = Boolean(data);
+        if (s.filter) startFilter(s, s.filter.id);
+    }
     if (type === 'mute-voice' && s.voices.includes(data.id)) {
         if (data.muted) {
             stopFilter(s);

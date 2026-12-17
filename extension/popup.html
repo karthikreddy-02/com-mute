@@ -31,7 +31,11 @@
             <p id="status" role="status">Play a video, then start listening.</p>
             <ul id="voices"></ul>
         </section>
-        <p id="limit"><strong>Filter</strong> reduces one voice. Other sounds may get quieter. <strong>Mute turn</strong> silences the tab during that voice. Each mode clears the other.</p>
+        <label id="delay-row" hidden>
+            <input id="lookahead" type="checkbox">
+            <span><strong>Lookahead</strong> · Experimental<small>Delay picture and sound by 0.77 s when filtering.</small></span>
+        </label>
+        <p id="limit"><strong>Filter</strong> reduces one voice. <strong>Mute turn</strong> silences the tab during that voice. Each mode clears the other.</p>
         <button id="captions"><b aria-hidden="true">CC</b>Toggle player captions</button>
         <p id="caption-result" role="status" hidden></p>
     </main>

@@ -75,6 +75,7 @@ async function handle({ type, data }) {
             return current;
         }
         case 'toggle-mute':
+        case 'set-lookahead':
         case 'mute-voice':
         case 'filter-voice':
         case 'reset-voices':
@@ -104,6 +105,10 @@ chrome.tabs.onUpdated.addListener((tabId, change) => {
 // Brave exposes native messaging in the service worker. Relay one connection
 // from this extension's offscreen audio page and close both ends together.
 chrome.runtime.onConnect.addListener(port => {
+    if (port.name === 'video-delay' && port.sender?.url === offscreenUrl) {
+        connectVideo(port);
+        return;
+    }
     if (port.name !== 'voice-filter' || port.sender?.url !== offscreenUrl) {
         port.disconnect();
         return;
@@ -117,3 +122,39 @@ chrome.runtime.onConnect.addListener(port => {
         port.disconnect();
     });
 });
+
+// This port carries timing and lifecycle events only. Video stays in the
+// selected tab. A disconnected audio session must release the overlay too.
+function connectVideo(audioPort) {
+    let closed = false, player;
+    audioPort.onDisconnect.addListener(() => {
+        closed = true;
+        player?.disconnect();
+    });
+    audioPort.onMessage.addListener(async message => {
+        try {
+            if (message.show && player) {
+                player.postMessage({ show: true });
+                return;
+            }
+            if (player || !Number.isInteger(message.tabId) || message.delayMs !== 768) {
+                throw new Error('Invalid video delay request');
+            }
+            const tabId = message.tabId;
+            await chrome.scripting.executeScript({ target: { tabId }, files: ['video-delay.js'] });
+            if (closed) return;
+            player = chrome.tabs.connect(tabId, { name: 'delay-player', frameId: 0 });
+            player.onDisconnect.addListener(() => {
+                void chrome.runtime.lastError;
+                audioPort.disconnect();
+            });
+            player.onMessage.addListener(event => {
+                if (!closed) audioPort.postMessage({ ready: event.ready === true });
+            });
+            player.postMessage({ delayMs: message.delayMs });
+        } catch {
+            player?.disconnect();
+            audioPort.disconnect();
+        }
+    });
+}

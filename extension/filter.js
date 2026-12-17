@@ -42,6 +42,7 @@ function stopFilter(s) {
     s.filter = null;
     clearTimeout(f.timeout);
     f.port?.disconnect();
+    f.picture?.disconnect();
     if (f.node) {
         f.node.port.onmessage = null;
         blend(s, f.wet, false);
@@ -62,15 +63,34 @@ function filterFailed(s, f, message) {
     notify(message);
 }
 
-async function routeFilter(s, f, lag) {
-    if (!Number.isInteger(lag) || lag < 0 || lag > 1920) throw new Error('Invalid filter timing');
+function startPicture(s, f) {
+    const picture = f.picture = chrome.runtime.connect({ name: 'video-delay' });
+    const failed = () => filterFailed(s, f,
+        'Lookahead needs a visible, unprotected video. Turn it off to use the regular filter.');
+    picture.onDisconnect.addListener(() => {
+        void chrome.runtime.lastError;
+        failed();
+    });
+    picture.onMessage.addListener(message => {
+        if (message.ready) f.pictureReady = true;
+        else failed();
+    });
+    picture.postMessage({ tabId: s.tabId, delayMs: f.delay / 48 });
+}
+
+async function routeFilter(s, f, message) {
+    const lag = message.lag;
+    const extra = f.delay - 6144;
+    if (!!message.lookahead !== f.lookahead || !Number.isInteger(lag) ||
+        lag < extra || lag > extra + 1920) throw new Error('Incompatible helper timing');
     if (!s.filterModule) {
         s.filterModule = s.output.audioWorklet.addModule('filter-processor.js');
     }
     await s.filterModule;
     if (s.filter !== f) return;
+    if (f.lookahead) startPicture(s, f);
     const node = f.node = new AudioWorkletNode(s.output, 'voice-filter', {
-        outputChannelCount: [2], processorOptions: { lag }
+        outputChannelCount: [2], processorOptions: { lag, delay: f.delay }
     });
     f.wet = s.output.createGain();
     f.wet.gain.value = 0;
@@ -87,14 +107,16 @@ async function routeFilter(s, f, lag) {
             filterFailed(s, f, 'Filter timed out. Original audio restored.');
             return;
         }
-        if (!f.active && data.seq >= 3 && f.received >= 2) {
-            f.active = true;
-            s.pauseMatching();
-            clearTimeout(f.timeout);
-            blend(s, f.wet, true);
-            notify();
-        }
         try {
+            if (!f.active && f.pictureReady && (data.seq + 1) * 1920 >= f.delay &&
+                f.received >= (f.lookahead ? 18 : 2)) {
+                f.picture?.postMessage({ show: true });
+                f.active = true;
+                s.pauseMatching();
+                clearTimeout(f.timeout);
+                blend(s, f.wet, true);
+                notify();
+            }
             f.port.postMessage({ type: 'audio', seq: data.seq, pcm: encodePcm(data.samples) });
         } catch {
             filterFailed(s, f, 'Helper disconnected. Original audio restored.');
@@ -107,7 +129,11 @@ function startFilter(s, id) {
     stopFilter(s);
     if (!id) return;
     s.blocked.clear();
-    const f = s.filter = { id, active: false, received: 0, late: 0, recentMisses: [] };
+    const lookahead = !!s.lookahead;
+    const f = s.filter = {
+        id, active: false, received: 0, late: 0, recentMisses: [],
+        lookahead, pictureReady: !lookahead, delay: 6144 + (lookahead ? 16 * 1920 : 0)
+    };
     const fail = () => filterFailed(s, f, 'Filter unavailable. Check the Mac helper. Original audio is on.');
     f.timeout = setTimeout(fail, 12000);
     try {
@@ -122,7 +148,7 @@ function startFilter(s, id) {
                 if (message.type === 'connected') {
                     s.worker.postMessage({ type: 'reference', id });
                 } else if (message.type === 'ready') {
-                    routeFilter(s, f, message.lag).catch(fail);
+                    routeFilter(s, f, message).catch(fail);
                 } else if (message.type === 'estimate' && message.seq === f.received) {
                     const samples = decodePcm(message.pcm);
                     f.node.port.postMessage({ samples, seq: f.received++ }, [samples.buffer]);

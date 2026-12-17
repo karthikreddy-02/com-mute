@@ -1,13 +1,13 @@
 // Subtract only the centered voice estimate. Left and right keep their own
 // original audio. The processing clock and all sample offsets are at 48 kHz.
 const CHUNK = 1920;
-const DELAY = 6144; // 128 ms including model framing, transport and scheduling
-const RING = 16384;
+const RING = 65536; // Cover the maximum playback delay and in-flight blocks.
 
 class FilterProcessor extends AudioWorkletProcessor {
     constructor({ processorOptions }) {
         super();
         this.lag = processorOptions.lag;
+        this.delay = processorOptions.delay ?? 6144;
         this.position = 0;
         this.channels = [new Float32Array(RING), new Float32Array(RING)];
         this.target = new Float32Array(RING);
@@ -20,7 +20,7 @@ class FilterProcessor extends AudioWorkletProcessor {
             }
             const start = data.seq * CHUNK - this.lag;
             // Never play stale predictions against a different portion of audio.
-            if (start < this.position - DELAY) {
+            if (start < this.position - this.delay) {
                 this.port.postMessage({ late: true, seq: data.seq });
                 return;
             }
@@ -37,7 +37,7 @@ class FilterProcessor extends AudioWorkletProcessor {
         for (let i = 0; i < output[0].length; i++) {
             const pos = this.position++;
             const write = pos & (RING - 1);
-            const read = (pos - DELAY) & (RING - 1);
+            const read = (pos - this.delay) & (RING - 1);
             const left = input[0]?.[i] ?? 0;
             const right = input[1]?.[i] ?? left;
             this.channels[0][write] = left;
