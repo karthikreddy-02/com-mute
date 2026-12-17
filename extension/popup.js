@@ -24,6 +24,10 @@ function describe(s) {
 function render(s) {
     state = s;
     const local = s.running && s.tabId === activeTab;
+    if (local && s.filterError && !busy) {
+        element('error').textContent = s.filterError;
+        element('error').hidden = false;
+    }
     element('badge').textContent = s.running ? 'Listening' : 'Idle';
     element('badge').classList.toggle('live', s.running);
     startButton.hidden = s.running;

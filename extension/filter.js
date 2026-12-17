@@ -49,6 +49,7 @@ function stopFilter(s) {
 function filterFailed(s, f, message) {
     if (s.filter !== f) return;
     stopFilter(s);
+    s.filterError = message;
     notify(message);
 }
 

@@ -5,6 +5,7 @@ function state() {
     const { tabId, muted, analysis, speaking, current, voices, blocked } = session;
     return { running: true, tabId, muted, analysis, speaking, current,
         filterId: session.filter?.id || null, filtering: !!session.filter?.active,
+        filterError: session.filterError || null,
         voices: voices.map(id => ({ id, muted: blocked.has(id) })) };
 }
 
@@ -228,6 +229,7 @@ async function command({ type, data }) {
     if (type === 'stop-recording') await stop();
     if (!session || type === 'status') return state();
     const s = session;
+    s.filterError = null;
     if (type === 'toggle-mute') s.muted = Boolean(data);
     if (type === 'mute-voice' && s.voices.includes(data.id)) {
         if (data.muted) {
