@@ -1,5 +1,6 @@
 """Local Com-Mute filter. One process per selection. No files or network for audio."""
 import base64
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
@@ -18,6 +19,8 @@ OVERLAP = WINDOW - HOP
 TAPS = 61
 # Two linear-phase filters and the separator each delay the returned estimate.
 LAG_48K = TAPS - 1 + 3 * OVERLAP
+STEP_BLOCKS = 8  # One identity decision per 320 ms
+FUTURE_BLOCKS = 2 * STEP_BLOCKS
 
 
 def lowpass():
@@ -91,6 +94,9 @@ class VoiceFilter:
                 self.pending = self.models.checker.submit(self.models.identity, self.recent.copy())
             else:
                 self.confidence = 1.0
+        self.apply_gain(voice)
+
+    def apply_gain(self, voice):
         relative_rms = np.sqrt(np.mean(voice ** 2) / self.reference_power)
         gain = self.confidence * np.clip((relative_rms - 0.07) / 0.24, 0.14, 1)
         ramp = np.linspace(self.gain, gain, 128, dtype='f')
@@ -129,6 +135,47 @@ class VoiceFilter:
         return estimate
 
 
+class LookaheadFilter(VoiceFilter):
+    """Keep 640 ms of estimates before applying the speaker check."""
+
+    def __init__(self, models, reference):
+        super().__init__(models, reference)
+        self.history = deque(maxlen=3 * STEP_BLOCKS)
+        self.waiting = deque()
+
+    def check_identity(self, segment):
+        if np.mean(segment ** 2) < 1e-9:
+            return 0.2
+        similarity = self.models.identity(segment) @ self.target
+        return float(np.clip((similarity - 0.03) / 0.12, 0.2, 1.0))
+
+    def protect_other_sounds(self, voice):
+        # The identity window ends 640 ms after the decision interval starts.
+        # It includes up to 320 ms before that interval. Keep raw history
+        # separate from the amplitude ramp applied to the delayed output.
+        raw = voice.copy()
+        self.history.append(raw)
+        self.waiting.append(raw)
+        self.blocks += 1
+        if len(self.waiting) > FUTURE_BLOCKS:
+            if self.pending is not None:
+                # A slow identity check must not stall separation. Keep a
+                # conservative gain until this interval's score is ready.
+                if self.pending.done():
+                    self.confidence = self.pending.result()
+                    self.pending = None
+                else:
+                    self.confidence = 0.2
+            voice[:] = self.waiting.popleft()
+            self.apply_gain(voice)
+        else:
+            voice.fill(0)
+        if self.blocks >= FUTURE_BLOCKS and self.blocks % STEP_BLOCKS == 0:
+            if self.pending is not None:
+                self.pending.cancel()
+            self.pending = self.models.checker.submit(self.check_identity, np.concatenate(self.history))
+
+
 def send(message):
     data = json.dumps(message, separators=(',', ':')).encode()
     sys.stdout.buffer.write(struct.pack('=I', len(data)) + data)
@@ -152,8 +199,10 @@ def serve():
     while (message := receive()) is not None:
         pcm = np.frombuffer(base64.b64decode(message['pcm'], validate=True), dtype='<f4')
         if processor is None and message['type'] == 'enroll':
-            processor = VoiceFilter(Models(), pcm)
-            send({'type': 'ready', 'lag': LAG_48K})
+            ahead = message.get('lookahead') is True
+            processor = (LookaheadFilter if ahead else VoiceFilter)(Models(), pcm)
+            lag = LAG_48K + (FUTURE_BLOCKS * 3 * BLOCK if ahead else 0)
+            send({'type': 'ready', 'lag': lag, 'lookahead': ahead})
         elif processor and message['type'] == 'audio' and message['seq'] == expected:
             estimate = processor.estimate(pcm)
             payload = base64.b64encode(estimate.astype('<f4').tobytes()).decode('ascii')
