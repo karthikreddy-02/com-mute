@@ -1,6 +1,7 @@
 # Com-Mute for Brave
 
-Com-Mute can reduce **one voice** in a playing tab, even when two people speak together.
+Select **Mute** once next to a voice. Com-Mute keeps that choice through pauses and swipes in YouTube Shorts.
+It reduces **one voice** in a playing tab, even when two people speak together.
 The experimental filter also affects some of the crowd and other voices.
 It can leave words audible. It does not generate replacement speech.
 
@@ -30,31 +31,35 @@ It registers only the extension ID for this checkout. Reinstall after moving the
 `~/Library/Application Support/Google/Chrome/NativeMessagingHosts`. You do not need Google Chrome.
 Run `./scripts/install-brave.sh --remove` to remove the registration. This leaves downloaded files in place.
 
-For voice detection and **Mute turn** alone, run `./scripts/setup-model.sh` and follow steps 2 through 4.
+For browser matching alone, run `./scripts/setup-model.sh` and follow steps 2 through 4.
+Without the helper, a match silences the whole tab while that person speaks.
 The older Python prototype in `main.py` and `engine.py` runs separately.
 
 ## Select a voice
 
 1. Wait for the commentator to speak alone for about three seconds. Look for the highlighted voice number.
 2. For the optional delayed mode, check **Lookahead**. Leave it off for regular playback.
-3. Select **Filter** next to the voice number. Close the popup to continue watching.
-4. Select **Restore** to hear the original audio and discover new voices. **Clear voices** starts identification again.
+3. Select **Mute** next to the voice number. You can close the popup.
+4. Select **Unmute** to hear that voice again or choose another person.
+
+On YouTube Shorts, the same person stays selected when you swipe away and back.
+Other Shorts can have different speakers. Com-Mute keeps the original voice sample across swipes.
+**Mute all** and **Unmute all** leave your voice choice in place.
+Leaving Shorts or selecting **Stop listening** clears the choice and the samples.
 
 Numbers apply to the current session. A short sample or overlapping voices can cause an incorrect match.
-If the wrong person gets quieter, select **Clear voices** and wait for a clearer sample.
+If the wrong person gets quieter, select **Unmute**, then **Clear voices**. Wait for a clearer sample.
 The detector can group similar voices or give one person several numbers. It stores up to eight numbers.
-While the filter runs, the list stays fixed. You can select another existing number.
+While the helper filters the audio, the list stays fixed.
 
 | Control | Effect |
 | --- | --- |
-| **Filter** | Reduces one selected voice. Regular mode adds 128 ms of audio buffering. Requires the Mac helper. |
+| **Mute** | Keeps reducing one voice until you select **Unmute** or end the session. |
 | **Lookahead** | Delays the picture and sound by about 0.77 seconds while filtering. Starts off for each session. |
-| **Mute turn** | Silences the whole tab when a selected person speaks. Also cuts other voices and background sound. |
 | **Mute all** | Silences the whole tab until you release it. Preserves the other settings. |
 | **Toggle player captions** | Switches existing YouTube captions or an HTML subtitle track on or off. |
 | **Stop listening** | Ends capture, closes the helper and clears temporary voice data. |
 
-Filter and Mute turn clear each other. Mute turn can miss the first words or short turns.
 The player controls caption availability and language. Com-Mute does not transcribe or separate captions by speaker.
 Protected content can block audio capture. Some embedded players hide caption controls.
 
@@ -68,42 +73,78 @@ The audio mixer allows 128 ms for processing on top of the 640 ms delay.
 Com-Mute keeps the original video playing. It displays delayed frames over the largest playing video in the main page.
 It holds at most 26 queued frames in the tab, up to 1280 × 720 and about 30 frames per second.
 The frames never go to the helper. The extension does not save them or upload them.
-Restore and Stop remove the delayed picture. Switching modes can repeat or skip a short interval.
+**Unmute** and **Stop listening** remove the delayed picture. Switching modes can repeat or skip a short interval.
 This extra work can increase battery use. We have not measured it.
 
 Lookahead needs a visible video. Use regular mode for audio-only tabs, embedded frames or picture-in-picture.
 Native video fullscreen, protected players and some page layouts can block the delayed picture.
-When the delayed video is unavailable, Com-Mute restores the original audio.
+When the delayed video is unavailable, Com-Mute switches to regular mode and keeps the same voice selected.
 It draws visible native WebVTT subtitles on the delayed frames with basic styling.
 Player menus and custom captions, including YouTube's, can appear ahead of the delayed picture.
 
 ## Playback and privacy
 
 Com-Mute requests one tab through Brave. It never requests the microphone.
-It sends the original stereo signal to the speakers while recognition and the filter start.
+It sends the original stereo signal to the speakers while recognition starts.
 If the tab sends no audio for six seconds at startup, Com-Mute releases the tab.
-Start again while the video plays with sound. Closing the tab or loading another page also ends capture.
+Start again while the video plays with sound. Closing the tab or leaving the feed ends capture.
 
 Silero checks speech every 32 ms. ReDimNet compares temporary voice profiles using 16 kHz mono samples.
 It checks familiar speakers after 800 ms and uses 1.408-second windows every 512 ms for longer speech.
 Two matching windows can create a new number. The worker keeps up to three seconds of matching speech per number.
 If a sample is short, the extension repeats it to fill three seconds.
-A gap of 160 ms releases a turn mute. The detector retains context across pauses shorter than 384 ms.
-A turn mute expires after 850 ms unless another match renews it.
-
-**Filter** starts the local helper. It receives the selected sample and 40 ms blocks of mono tab audio.
+**Mute** starts the local helper. It receives the selected sample and 40 ms blocks of mono tab audio.
 VoxLock estimates the selected speaker. A second voice check limits subtraction when the estimate resembles another speaker.
+The helper clears its recent audio history after 320 ms of silence or a swipe. It keeps the selected sample.
 The extension aligns the estimate and subtracts it from both original channels. Stereo differences remain.
-It plays the original sound for late blocks. It restores direct playback if the helper fails or repeatedly falls behind.
+If the estimate accounts for almost all the center audio, Com-Mute fades out the small remainder.
+It plays the original sound for late blocks.
 The cutoff is 15 late estimates within two seconds or eight outstanding blocks.
-If the popup was closed, reopen it to see the error.
 In regular mode, the 128 ms buffer delays sound relative to video. Your device can add more delay.
+
+If Lookahead loses the picture, Com-Mute tries regular mode. If regular mode fails, it tries again twice.
+While the helper starts or recovers, the browser silences the whole tab when it recognizes the selected speaker.
+This backup can miss the first words and cut other voices during overlap.
+If recognition stalls, the browser restores volume after 850 ms. Your voice choice stays active.
+Open the popup to check for a warning.
 
 The extension and helper keep audio in memory. They never upload or save it.
 Only the explicit developer comparison below saves the public test output.
 Filtering uses the CPU. We did not measure battery drain. Select **Stop listening** when finished.
 
 ## What the tests show
+
+### One click across Shorts
+
+We opened a [public NBA on ESPN Short](https://www.youtube.com/shorts/1qxxV-Okf4w) in a temporary, signed-out Brave profile.
+We selected Voice 1, closed the popup, swiped to another Short and returned.
+Com-Mute kept Voice 1 selected and the helper kept running. One of 496 blocks arrived late.
+We measured changes to the whole soundtrack during three 4.2-second intervals on the original Short.
+The level fell by 1.44 and 1.40 dB before the swipe and 20.85 dB after returning to the beginning.
+These intervals contained different audio. They cannot tell us how much of one speaker remained.
+We saved no YouTube audio or video.
+
+On [another NBA highlight](https://www.youtube.com/shorts/we24DmRJPos), Com-Mute offered no voice within 15 seconds.
+If it cannot recognize a voice, you cannot select that person.
+
+For a controlled test, a local page simulated the Shorts feed using public LibriSpeech recordings.
+We selected reader 2277 once. The page played two other clips from that reader and repeated the first clip.
+We also changed the video element, played another reader and switched **Mute all** on and off.
+We measured total output energy relative to input energy for each separate clip.
+
+| Playback | First run | Second run |
+| --- | ---: | ---: |
+| Selected reader, clip A | −32.68 dB | −30.99 dB |
+| Another reader | −0.01 dB | −0.01 dB |
+| Selected reader, clip B | −32.25 dB | −33.45 dB |
+| Selected reader, clip A again | −32.89 dB | −33.59 dB |
+| Clip A after **Unmute** | 0.00 dB | 0.00 dB |
+
+This test measures speech with one person at a time. A mixed soundtrack is harder.
+The [Shorts test](tests/shorts.cjs) checks for at least 15 dB of reduction on each return.
+It allows the other reader to lose up to 1 dB.
+
+### Four voices and crowd noise
 
 Four LibriSpeech readers spoke separately first. We selected Voice 3 in the popup.
 For the next 13 seconds, the extension received one combined track with stadium noise.
@@ -112,25 +153,27 @@ The browser test recorded the signal after the extension volume control, before 
 
 | Source | [Regular](docs/results/regular.json) | [Lookahead](docs/results/lookahead.json) |
 | --- | ---: | ---: |
-| Voice 1 | −0.58 dB | −0.23 dB |
-| Voice 2 | −2.25 dB | −6.30 dB |
-| **Voice 3** | **−15.91 dB** | **−21.03 dB** |
-| Voice 4 | −0.54 dB | −0.64 dB |
-| Crowd | −3.45 dB | −3.37 dB |
+| Voice 1 | −0.24 dB | −0.17 dB |
+| Voice 2 | −2.60 dB | −4.59 dB |
+| **Voice 3** | **−15.42 dB** | **−25.59 dB** |
+| Voice 4 | −0.59 dB | −0.61 dB |
+| Crowd | −3.49 dB | −3.71 dB |
 
 Lookahead reduced Voice 3 more in this comparison. It also reduced Voice 2 more.
 We fitted the five original waveforms to each aligned recording by least squares.
 The table shows 20 log10 of each absolute coefficient. These numbers do not measure intelligibility.
-The regular filter reduced waveform error against the ideal mix by 6.93 dB. Lookahead reduced it by 6.13 dB.
+The regular filter reduced waveform error against the ideal mix by 6.35 dB. Lookahead reduced it by 6.76 dB.
 Each run learned the voices again. Timing and the chosen reference affect results.
 An [earlier Lookahead run](docs/results/lookahead-first.json) reduced Voice 3 by 24.89 dB and Voice 2 by 3.83 dB.
 A later attempt timed out and restored the original audio. We then made the extra speaker check nonblocking.
 
-The final test processed 1,766 blocks over 70.6 seconds. Twelve estimates arrived late.
+In both modes we forced the helper to stop while the popup was closed.
+Com-Mute restarted the helper with the same selection. When we hid the video, Lookahead switched to regular mode.
+In this Lookahead run the flash preceded the tone by 25 ms. We also checked the delayed subtitles.
+
+An earlier Lookahead test processed 1,766 blocks over 70.6 seconds. Twelve estimates arrived late.
 A synthetic flash appeared 27 ms before the tone at the start and 21 ms before it near the end.
 These checks compare the displayed canvas with the browser audio signal. Hardware can add more delay.
-The test also checked native captions, closing the popup, Restore, a forced helper failure and an unavailable video.
-The original audio returned after failure. The extension removed the delayed picture.
 See [earlier regular filter tests](docs/results/brave.json) for comparison.
 
 In four additional two-speaker tests, the helper reduced the target by 8.75 to 28.77 dB during overlap.
@@ -143,7 +186,7 @@ See the [helper measurements](docs/results/scores.json) and [additional pairs](d
 
 We also tried a [public SportsCenter video](https://www.youtube.com/watch?v=0jVnDR31FTs) in temporary, signed-out Brave profiles.
 During an 18-second Lookahead check, the video played with sound and the overlay matched the player dimensions.
-Restore removed the overlay and playback continued. This check preceded the nonblocking update and WebVTT rendering.
+Turning off the filter removed the overlay and playback continued. This check preceded the nonblocking update and WebVTT rendering.
 In an earlier regular filter test, playback reached 43.8 seconds with the popup closed.
 The next check showed a YouTube player error. The same player error occurred after 42 seconds without the extension.
 In a separate run alongside another browser test, the filter stopped early and original audio continued.
@@ -161,13 +204,13 @@ They check playback, captions, popup state, recovery, restart and navigation.
 ```sh
 node --test tests/*.test.cjs
 node tests/brave.cjs
-# Four synthetic speakers, turn mute, macOS say and ffmpeg
+# Four synthetic speakers, backup matching, macOS say and ffmpeg
 node tests/brave.cjs --voices
 ```
 
 For the overlap comparison, install the helper first. Install ffmpeg and run these commands from the repository root.
 The preparation script downloads about 53 MB of public test data. It verifies both hashes.
-The browser test also checks Restore and automatic recovery after a forced helper error.
+The browser test also checks Unmute and automatic recovery after a forced helper error.
 
 ```sh
 python="$HOME/Library/Application Support/Com-Mute/venv/bin/python"
@@ -175,6 +218,7 @@ python="$HOME/Library/Application Support/Com-Mute/venv/bin/python"
 "$python" demo/prepare.py
 "$python" demo/compare.py demo/output/sources
 "$python" demo/check_pairs.py demo/output/sources
+node tests/brave.cjs --shorts
 node tests/brave.cjs --filter
 "$python" demo/score_brave.py
 node tests/brave.cjs --filter --lookahead --soak
