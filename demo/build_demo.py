@@ -9,13 +9,25 @@ here = Path(__file__).resolve().parent
 out = here / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 options = parser.add_mutually_exclusive_group()
+options.add_argument('--neural', action='store_true', help='Compare the offline neural masks')
 options.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
 options.add_argument('--lookahead', action='store_true', help='Include the Brave lookahead recording')
 options.add_argument('--one-second', action='store_true', help='Compare both Brave playback delays')
 args = parser.parse_args()
 experiment = args.cancel
 folder = out / 'cancel' if experiment else out
-if experiment:
+if args.neural:
+    folder = out / 'neural'
+    scores = json.loads((folder / 'report.json').read_text())['demo']
+    modes = {
+        'regular': ('Regular', 'The Mac helper subtracts the selected voice estimate.'),
+        'direct': ('Direct', 'The network uses the mixed audio and the selected voice profile.'),
+        'guided': ('Guided', 'A second network also uses the VoxLock voice estimate.'),
+    }
+    method = ('We trained both networks on eight other readers. We ran all three filters offline. '
+              'The results do not measure browser latency.')
+    result = 'Compare Direct and Guided with Regular. Listen for Voice 3 and changes to the other speakers.'
+elif experiment:
     scores = json.loads((folder / 'report.json').read_text())['demo']
     modes = {
         'current': ('Current', 'The current Mac helper estimates Voice 3 and subtracts that estimate.'),
@@ -56,8 +68,8 @@ modes = {
     'ideal': ('Ideal', 'We left Voice 3 out of this mix. This is the goal for the filter.'),
 }
 tracks = np.load(out / 'stems.npy')
-if experiment:
-    with np.load(folder / 'demo.npz') as demo:
+if experiment or args.neural:
+    with np.load(out / 'cancel' / 'demo.npz') as demo:
         if not np.array_equal(tracks, demo['parts']):
             raise ValueError('The listening test and the experiment used different mixtures.')
 levels = {name: scores[name]['gain_db_voices_1_2_3_4_crowd'] for name in modes if name in scores}
@@ -76,4 +88,6 @@ page = page.replace('__LEVELS__', json.dumps(levels))
 page = page.replace('__METHOD__', method).replace('__RESULT__', result)
 page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
 filename = 'cancellation.html' if experiment else 'listen.html'
+if args.neural:
+    filename = 'neural.html'
 (here.parent / 'docs' / filename).write_text(page)

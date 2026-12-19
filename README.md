@@ -17,6 +17,9 @@ The page contains the real extension output and works offline. The ideal mix use
 Try **Lookahead** and **Trained** during the first overlap. [Read the results](demo/CANCELLATION.md).
 Brave now offers Lookahead. The separately trained filter remains an offline experiment.
 
+**[Listen to the neural mask experiment](docs/neural.html)**. Compare Regular, Direct and Guided on the same recording.
+[Read the offline results](demo/NEURAL_MASK.md).
+
 ![The Brave test shows four voices with the filter on Voice 3](docs/brave-lookahead.png)
 
 ## Install on macOS

@@ -1,0 +1,1090 @@
+{
+  "seed": 17,
+  "training_readers": [
+    "1320",
+    "2094",
+    "260",
+    "3575",
+    "5639",
+    "6930",
+    "7127",
+    "7729"
+  ],
+  "test_readers": [
+    "1988",
+    "2035",
+    "2086",
+    "2277",
+    "777",
+    "7976",
+    "84"
+  ],
+  "medians": {
+    "original": {
+      "target_reduction_db": 0.0,
+      "other_voice_loss_db": 0.0,
+      "relative_error_db": -1.42,
+      "absent_error_db": -160.0,
+      "passes_of_12": 0
+    },
+    "regular": {
+      "target_reduction_db": 11.48,
+      "other_voice_loss_db": 2.47,
+      "relative_error_db": -4.22,
+      "absent_error_db": -8.76,
+      "passes_of_12": 4
+    },
+    "projection": {
+      "target_reduction_db": 16.7,
+      "other_voice_loss_db": 3.77,
+      "relative_error_db": -5.29,
+      "absent_error_db": -3.55,
+      "passes_of_12": 4
+    },
+    "direct": {
+      "target_reduction_db": 0.48,
+      "other_voice_loss_db": 0.35,
+      "relative_error_db": -2.04,
+      "absent_error_db": -10.14,
+      "passes_of_12": 0
+    },
+    "guided": {
+      "target_reduction_db": 7.53,
+      "other_voice_loss_db": 0.77,
+      "relative_error_db": -5.42,
+      "absent_error_db": -5.29,
+      "passes_of_12": 1
+    },
+    "direct_wrong_voice": {
+      "target_reduction_db": 0.45,
+      "other_voice_loss_db": 0.43,
+      "relative_error_db": -2.62,
+      "absent_error_db": -19.34,
+      "passes_of_12": 0
+    }
+  },
+  "cases": [
+    {
+      "role": "two",
+      "scores": {
+        "original": {
+          "relative_error_db": -0.72,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -3.93,
+          "target_gain_db": -13.45,
+          "others_gain_db": [
+            -4.33
+          ],
+          "crowd_gain_db": -3.96
+        },
+        "projection": {
+          "relative_error_db": -4.1,
+          "target_gain_db": -18.0,
+          "others_gain_db": [
+            -5.12
+          ],
+          "crowd_gain_db": -5.19
+        },
+        "direct": {
+          "relative_error_db": -1.53,
+          "target_gain_db": -0.91,
+          "others_gain_db": [
+            -0.62
+          ],
+          "crowd_gain_db": -0.46
+        },
+        "guided": {
+          "relative_error_db": -4.87,
+          "target_gain_db": -10.7,
+          "others_gain_db": [
+            -2.78
+          ],
+          "crowd_gain_db": -1.34
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -0.96,
+          "target_gain_db": -0.27,
+          "others_gain_db": [
+            -0.18
+          ],
+          "crowd_gain_db": -0.06
+        }
+      }
+    },
+    {
+      "role": "three",
+      "scores": {
+        "original": {
+          "relative_error_db": 1.2,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -1.8,
+          "target_gain_db": -9.53,
+          "others_gain_db": [
+            -0.82,
+            -7.35
+          ],
+          "crowd_gain_db": -1.99
+        },
+        "projection": {
+          "relative_error_db": -2.05,
+          "target_gain_db": -13.06,
+          "others_gain_db": [
+            -1.95,
+            -10.47
+          ],
+          "crowd_gain_db": -4.08
+        },
+        "direct": {
+          "relative_error_db": 0.89,
+          "target_gain_db": -0.32,
+          "others_gain_db": [
+            -0.3,
+            -0.11
+          ],
+          "crowd_gain_db": -0.06
+        },
+        "guided": {
+          "relative_error_db": -2.36,
+          "target_gain_db": -6.61,
+          "others_gain_db": [
+            -0.41,
+            -3.93
+          ],
+          "crowd_gain_db": -1.02
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -2.21,
+          "target_gain_db": -5.66,
+          "others_gain_db": [
+            -5.4,
+            -3.83
+          ],
+          "crowd_gain_db": -5.15
+        }
+      }
+    },
+    {
+      "role": "four",
+      "scores": {
+        "original": {
+          "relative_error_db": -4.81,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -11.52,
+          "target_gain_db": -15.97,
+          "others_gain_db": [
+            -2.47,
+            -0.41,
+            -0.26
+          ],
+          "crowd_gain_db": -2.31
+        },
+        "projection": {
+          "relative_error_db": -11.68,
+          "target_gain_db": -17.98,
+          "others_gain_db": [
+            -3.18,
+            -0.72,
+            -0.55
+          ],
+          "crowd_gain_db": -3.43
+        },
+        "direct": {
+          "relative_error_db": -5.08,
+          "target_gain_db": -0.34,
+          "others_gain_db": [
+            -0.22,
+            -0.25,
+            -0.23
+          ],
+          "crowd_gain_db": -0.08
+        },
+        "guided": {
+          "relative_error_db": -9.12,
+          "target_gain_db": -5.37,
+          "others_gain_db": [
+            -0.75,
+            -0.14,
+            -0.06
+          ],
+          "crowd_gain_db": -0.53
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -5.05,
+          "target_gain_db": -0.25,
+          "others_gain_db": [
+            -0.14,
+            -0.12,
+            -0.14
+          ],
+          "crowd_gain_db": -0.04
+        }
+      }
+    },
+    {
+      "role": "late_entry",
+      "scores": {
+        "original": {
+          "relative_error_db": 1.97,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -6.45,
+          "target_gain_db": -17.29,
+          "others_gain_db": [
+            -0.65
+          ],
+          "crowd_gain_db": -2.14
+        },
+        "projection": {
+          "relative_error_db": -10.18,
+          "target_gain_db": -30.69,
+          "others_gain_db": [
+            -1.16
+          ],
+          "crowd_gain_db": -3.02
+        },
+        "direct": {
+          "relative_error_db": 1.33,
+          "target_gain_db": -0.85,
+          "others_gain_db": [
+            -1.28
+          ],
+          "crowd_gain_db": -1.05
+        },
+        "guided": {
+          "relative_error_db": -10.83,
+          "target_gain_db": -18.59,
+          "others_gain_db": [
+            -0.6
+          ],
+          "crowd_gain_db": -1.7
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 1.66,
+          "target_gain_db": -0.35,
+          "others_gain_db": [
+            -0.74
+          ],
+          "crowd_gain_db": -0.36
+        }
+      }
+    },
+    {
+      "role": "absent",
+      "scores": {
+        "original": {
+          "relative_error_db": -160.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -8.19,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -1.88,
+            -4.69
+          ],
+          "crowd_gain_db": -2.11
+        },
+        "projection": {
+          "relative_error_db": -3.55,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -4.6,
+            -12.35
+          ],
+          "crowd_gain_db": -5.71
+        },
+        "direct": {
+          "relative_error_db": -6.93,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -5.06,
+            -4.58
+          ],
+          "crowd_gain_db": -5.69
+        },
+        "guided": {
+          "relative_error_db": -5.29,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -2.82,
+            -8.25
+          ],
+          "crowd_gain_db": -3.15
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -19.34,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -1.01,
+            -0.43
+          ],
+          "crowd_gain_db": -0.7
+        }
+      }
+    },
+    {
+      "role": "alone",
+      "scores": {
+        "original": {
+          "relative_error_db": 13.37,
+          "target_gain_db": 0.0,
+          "others_gain_db": [],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": 0.43,
+          "target_gain_db": -25.69,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.92
+        },
+        "projection": {
+          "relative_error_db": -6.38,
+          "target_gain_db": -42.99,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.81
+        },
+        "direct": {
+          "relative_error_db": 13.21,
+          "target_gain_db": -0.16,
+          "others_gain_db": [],
+          "crowd_gain_db": -0.08
+        },
+        "guided": {
+          "relative_error_db": 1.03,
+          "target_gain_db": -15.34,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.13
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 12.19,
+          "target_gain_db": -1.21,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.19
+        }
+      }
+    },
+    {
+      "role": "two",
+      "scores": {
+        "original": {
+          "relative_error_db": 4.22,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -2.66,
+          "target_gain_db": -12.85,
+          "others_gain_db": [
+            -1.25
+          ],
+          "crowd_gain_db": -2.43
+        },
+        "projection": {
+          "relative_error_db": -6.37,
+          "target_gain_db": -22.19,
+          "others_gain_db": [
+            -1.82
+          ],
+          "crowd_gain_db": -4.17
+        },
+        "direct": {
+          "relative_error_db": 3.98,
+          "target_gain_db": -0.25,
+          "others_gain_db": [
+            -0.18
+          ],
+          "crowd_gain_db": -0.13
+        },
+        "guided": {
+          "relative_error_db": -3.88,
+          "target_gain_db": -10.93,
+          "others_gain_db": [
+            -0.26
+          ],
+          "crowd_gain_db": -1.13
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 3.62,
+          "target_gain_db": -0.63,
+          "others_gain_db": [
+            -0.6
+          ],
+          "crowd_gain_db": -0.47
+        }
+      }
+    },
+    {
+      "role": "three",
+      "scores": {
+        "original": {
+          "relative_error_db": 0.12,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -2.29,
+          "target_gain_db": -5.92,
+          "others_gain_db": [
+            -2.31,
+            -5.05
+          ],
+          "crowd_gain_db": -1.66
+        },
+        "projection": {
+          "relative_error_db": -3.17,
+          "target_gain_db": -10.9,
+          "others_gain_db": [
+            -3.77,
+            -8.72
+          ],
+          "crowd_gain_db": -5.2
+        },
+        "direct": {
+          "relative_error_db": -0.5,
+          "target_gain_db": -0.66,
+          "others_gain_db": [
+            -0.35,
+            -0.3
+          ],
+          "crowd_gain_db": -0.13
+        },
+        "guided": {
+          "relative_error_db": -2.67,
+          "target_gain_db": -4.29,
+          "others_gain_db": [
+            -0.77,
+            -2.78
+          ],
+          "crowd_gain_db": -0.97
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -0.67,
+          "target_gain_db": -0.84,
+          "others_gain_db": [
+            -0.56,
+            -0.43
+          ],
+          "crowd_gain_db": -0.26
+        }
+      }
+    },
+    {
+      "role": "four",
+      "scores": {
+        "original": {
+          "relative_error_db": -5.53,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -5.53,
+          "target_gain_db": -4.16,
+          "others_gain_db": [
+            -3.03,
+            -7.35,
+            -0.82
+          ],
+          "crowd_gain_db": -2.44
+        },
+        "projection": {
+          "relative_error_db": -5.55,
+          "target_gain_db": -11.55,
+          "others_gain_db": [
+            -4.37,
+            -11.35,
+            -1.33
+          ],
+          "crowd_gain_db": -4.27
+        },
+        "direct": {
+          "relative_error_db": -5.99,
+          "target_gain_db": -0.62,
+          "others_gain_db": [
+            -0.49,
+            -0.64,
+            -0.79
+          ],
+          "crowd_gain_db": -0.41
+        },
+        "guided": {
+          "relative_error_db": -6.76,
+          "target_gain_db": -5.48,
+          "others_gain_db": [
+            -2.11,
+            -6.19,
+            -0.33
+          ],
+          "crowd_gain_db": -0.99
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -5.8,
+          "target_gain_db": -0.3,
+          "others_gain_db": [
+            -0.17,
+            -0.32,
+            -0.29
+          ],
+          "crowd_gain_db": -0.05
+        }
+      }
+    },
+    {
+      "role": "late_entry",
+      "scores": {
+        "original": {
+          "relative_error_db": -2.77,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -11.23,
+          "target_gain_db": -15.99,
+          "others_gain_db": [
+            -0.13
+          ],
+          "crowd_gain_db": -0.85
+        },
+        "projection": {
+          "relative_error_db": -15.21,
+          "target_gain_db": -26.98,
+          "others_gain_db": [
+            -0.35
+          ],
+          "crowd_gain_db": -1.8
+        },
+        "direct": {
+          "relative_error_db": -2.79,
+          "target_gain_db": -0.05,
+          "others_gain_db": [
+            -0.37
+          ],
+          "crowd_gain_db": -0.02
+        },
+        "guided": {
+          "relative_error_db": -9.67,
+          "target_gain_db": -7.97,
+          "others_gain_db": [
+            -0.07
+          ],
+          "crowd_gain_db": -0.33
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -3.03,
+          "target_gain_db": -0.45,
+          "others_gain_db": [
+            -1.11
+          ],
+          "crowd_gain_db": -0.52
+        }
+      }
+    },
+    {
+      "role": "absent",
+      "scores": {
+        "original": {
+          "relative_error_db": -160.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -12.17,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -2.33,
+            -1.52
+          ],
+          "crowd_gain_db": -1.26
+        },
+        "projection": {
+          "relative_error_db": -2.24,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -7.63,
+            -11.49
+          ],
+          "crowd_gain_db": -6.57
+        },
+        "direct": {
+          "relative_error_db": -10.14,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -4.69,
+            -1.74
+          ],
+          "crowd_gain_db": -2.77
+        },
+        "guided": {
+          "relative_error_db": -3.51,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -5.04,
+            -8.27
+          ],
+          "crowd_gain_db": -3.69
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -14.5,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -2.36,
+            -1.08
+          ],
+          "crowd_gain_db": -1.62
+        }
+      }
+    },
+    {
+      "role": "alone",
+      "scores": {
+        "original": {
+          "relative_error_db": 12.75,
+          "target_gain_db": 0.0,
+          "others_gain_db": [],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -5.9,
+          "target_gain_db": -43.7,
+          "others_gain_db": [],
+          "crowd_gain_db": -3.0
+        },
+        "projection": {
+          "relative_error_db": -5.04,
+          "target_gain_db": -50.52,
+          "others_gain_db": [],
+          "crowd_gain_db": -4.3
+        },
+        "direct": {
+          "relative_error_db": 12.23,
+          "target_gain_db": -0.54,
+          "others_gain_db": [],
+          "crowd_gain_db": -0.09
+        },
+        "guided": {
+          "relative_error_db": -4.97,
+          "target_gain_db": -23.51,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.34
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 11.16,
+          "target_gain_db": -1.68,
+          "others_gain_db": [],
+          "crowd_gain_db": -0.98
+        }
+      }
+    },
+    {
+      "role": "two",
+      "scores": {
+        "original": {
+          "relative_error_db": -0.09,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -3.42,
+          "target_gain_db": -10.11,
+          "others_gain_db": [
+            -5.47
+          ],
+          "crowd_gain_db": -3.61
+        },
+        "projection": {
+          "relative_error_db": -3.69,
+          "target_gain_db": -13.89,
+          "others_gain_db": [
+            -6.44
+          ],
+          "crowd_gain_db": -4.85
+        },
+        "direct": {
+          "relative_error_db": -0.33,
+          "target_gain_db": -0.29,
+          "others_gain_db": [
+            -0.63
+          ],
+          "crowd_gain_db": -0.27
+        },
+        "guided": {
+          "relative_error_db": -3.95,
+          "target_gain_db": -7.08,
+          "others_gain_db": [
+            -2.45
+          ],
+          "crowd_gain_db": -1.56
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -0.46,
+          "target_gain_db": -0.44,
+          "others_gain_db": [
+            -0.87
+          ],
+          "crowd_gain_db": -0.44
+        }
+      }
+    },
+    {
+      "role": "three",
+      "scores": {
+        "original": {
+          "relative_error_db": -2.99,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -4.52,
+          "target_gain_db": -7.86,
+          "others_gain_db": [
+            -8.01,
+            -0.74
+          ],
+          "crowd_gain_db": -3.23
+        },
+        "projection": {
+          "relative_error_db": -5.02,
+          "target_gain_db": -15.43,
+          "others_gain_db": [
+            -11.11,
+            -1.37
+          ],
+          "crowd_gain_db": -4.52
+        },
+        "direct": {
+          "relative_error_db": -3.1,
+          "target_gain_db": -0.99,
+          "others_gain_db": [
+            -2.27,
+            -1.94
+          ],
+          "crowd_gain_db": -0.41
+        },
+        "guided": {
+          "relative_error_db": -5.97,
+          "target_gain_db": -8.01,
+          "others_gain_db": [
+            -5.69,
+            -0.37
+          ],
+          "crowd_gain_db": -1.19
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -3.14,
+          "target_gain_db": -0.16,
+          "others_gain_db": [
+            -0.41,
+            -0.21
+          ],
+          "crowd_gain_db": -0.05
+        }
+      }
+    },
+    {
+      "role": "four",
+      "scores": {
+        "original": {
+          "relative_error_db": -5.37,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -3.62,
+          "target_gain_db": -4.3,
+          "others_gain_db": [
+            -3.0,
+            -4.85,
+            -6.2
+          ],
+          "crowd_gain_db": -1.53
+        },
+        "projection": {
+          "relative_error_db": -2.66,
+          "target_gain_db": -8.0,
+          "others_gain_db": [
+            -5.67,
+            -6.81,
+            -11.24
+          ],
+          "crowd_gain_db": -2.34
+        },
+        "direct": {
+          "relative_error_db": -5.65,
+          "target_gain_db": -0.32,
+          "others_gain_db": [
+            -0.3,
+            -0.22,
+            -0.31
+          ],
+          "crowd_gain_db": -0.24
+        },
+        "guided": {
+          "relative_error_db": -4.4,
+          "target_gain_db": -2.56,
+          "others_gain_db": [
+            -2.29,
+            -1.99,
+            -4.46
+          ],
+          "crowd_gain_db": -0.47
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -5.76,
+          "target_gain_db": -0.49,
+          "others_gain_db": [
+            -0.48,
+            -0.41,
+            -0.49
+          ],
+          "crowd_gain_db": -0.58
+        }
+      }
+    },
+    {
+      "role": "late_entry",
+      "scores": {
+        "original": {
+          "relative_error_db": -2.11,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -13.57,
+          "target_gain_db": -39.85,
+          "others_gain_db": [
+            -0.64
+          ],
+          "crowd_gain_db": -2.92
+        },
+        "projection": {
+          "relative_error_db": -12.69,
+          "target_gain_db": -32.01,
+          "others_gain_db": [
+            -1.1
+          ],
+          "crowd_gain_db": -3.85
+        },
+        "direct": {
+          "relative_error_db": -2.54,
+          "target_gain_db": -0.66,
+          "others_gain_db": [
+            -1.13
+          ],
+          "crowd_gain_db": -0.37
+        },
+        "guided": {
+          "relative_error_db": -12.45,
+          "target_gain_db": -13.12,
+          "others_gain_db": [
+            -0.2
+          ],
+          "crowd_gain_db": -0.96
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -3.34,
+          "target_gain_db": -5.91,
+          "others_gain_db": [
+            -6.28
+          ],
+          "crowd_gain_db": -5.64
+        }
+      }
+    },
+    {
+      "role": "absent",
+      "scores": {
+        "original": {
+          "relative_error_db": -160.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -8.76,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.15,
+            -4.18
+          ],
+          "crowd_gain_db": -1.54
+        },
+        "projection": {
+          "relative_error_db": -3.71,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.72,
+            -18.31
+          ],
+          "crowd_gain_db": -5.14
+        },
+        "direct": {
+          "relative_error_db": -14.86,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -1.67,
+            -1.1
+          ],
+          "crowd_gain_db": -1.32
+        },
+        "guided": {
+          "relative_error_db": -5.61,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.22,
+            -10.16
+          ],
+          "crowd_gain_db": -1.99
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -27.6,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.33,
+            -0.16
+          ],
+          "crowd_gain_db": -0.13
+        }
+      }
+    },
+    {
+      "role": "alone",
+      "scores": {
+        "original": {
+          "relative_error_db": 11.2,
+          "target_gain_db": 0.0,
+          "others_gain_db": [],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -0.52,
+          "target_gain_db": -18.28,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.46
+        },
+        "projection": {
+          "relative_error_db": -4.82,
+          "target_gain_db": -47.46,
+          "others_gain_db": [],
+          "crowd_gain_db": -4.75
+        },
+        "direct": {
+          "relative_error_db": 11.12,
+          "target_gain_db": -0.08,
+          "others_gain_db": [],
+          "crowd_gain_db": -0.13
+        },
+        "guided": {
+          "relative_error_db": -3.61,
+          "target_gain_db": -18.22,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.38
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 10.72,
+          "target_gain_db": -0.49,
+          "others_gain_db": [],
+          "crowd_gain_db": -0.61
+        }
+      }
+    }
+  ],
+  "demo": {
+    "regular": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.13,
+        -4.05,
+        -15.09,
+        -0.46,
+        -2.96
+      ],
+      "error_improvement_db": 5.51
+    },
+    "direct": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.37,
+        -0.1,
+        -0.06,
+        -0.27,
+        -0.06
+      ],
+      "error_improvement_db": 0.05
+    },
+    "guided": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.06,
+        -3.86,
+        -9.51,
+        -0.31,
+        -1.73
+      ],
+      "error_improvement_db": 5.26
+    }
+  }
+}
