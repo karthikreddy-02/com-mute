@@ -1,0 +1,2018 @@
+{
+  "seed": 17,
+  "updates": 72,
+  "training_readers": [
+    "1320",
+    "2094",
+    "260",
+    "3575",
+    "5639",
+    "6930",
+    "7127",
+    "7729"
+  ],
+  "test_readers": [
+    "1988",
+    "2035",
+    "2086",
+    "2277",
+    "777",
+    "7976",
+    "84"
+  ],
+  "medians": {
+    "original": {
+      "target_reduction_db": 0.0,
+      "other_voice_loss_db": 0.0,
+      "relative_error_db": -1.42,
+      "absent_error_db": -160.0,
+      "passes_of_12": 0
+    },
+    "regular": {
+      "target_reduction_db": 11.48,
+      "other_voice_loss_db": 2.47,
+      "relative_error_db": -4.22,
+      "absent_error_db": -8.76,
+      "passes_of_12": 4
+    },
+    "projection": {
+      "target_reduction_db": 16.7,
+      "other_voice_loss_db": 3.77,
+      "relative_error_db": -5.29,
+      "absent_error_db": -3.55,
+      "passes_of_12": 4
+    },
+    "control": {
+      "target_reduction_db": 9.79,
+      "other_voice_loss_db": 1.96,
+      "relative_error_db": -5.62,
+      "absent_error_db": -3.86,
+      "passes_of_12": 3
+    },
+    "loss_only": {
+      "target_reduction_db": 13.93,
+      "other_voice_loss_db": 4.52,
+      "relative_error_db": -4.42,
+      "absent_error_db": -2.0,
+      "passes_of_12": 1
+    },
+    "data_only": {
+      "target_reduction_db": 8.78,
+      "other_voice_loss_db": 1.25,
+      "relative_error_db": -5.08,
+      "absent_error_db": -4.8,
+      "passes_of_12": 2
+    },
+    "guided": {
+      "target_reduction_db": 11.17,
+      "other_voice_loss_db": 2.64,
+      "relative_error_db": -4.42,
+      "absent_error_db": -4.16,
+      "passes_of_12": 2
+    },
+    "direct": {
+      "target_reduction_db": 5.19,
+      "other_voice_loss_db": 7.49,
+      "relative_error_db": -0.91,
+      "absent_error_db": -3.87,
+      "passes_of_12": 0
+    },
+    "direct_wrong_voice": {
+      "target_reduction_db": 6.29,
+      "other_voice_loss_db": 5.85,
+      "relative_error_db": -1.01,
+      "absent_error_db": -3.02,
+      "passes_of_12": 0
+    }
+  },
+  "cases": [
+    {
+      "role": "two",
+      "scores": {
+        "original": {
+          "relative_error_db": -0.72,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -3.93,
+          "target_gain_db": -13.45,
+          "others_gain_db": [
+            -4.33
+          ],
+          "crowd_gain_db": -3.96
+        },
+        "projection": {
+          "relative_error_db": -4.1,
+          "target_gain_db": -18.0,
+          "others_gain_db": [
+            -5.12
+          ],
+          "crowd_gain_db": -5.19
+        },
+        "control": {
+          "relative_error_db": -4.6,
+          "target_gain_db": -15.15,
+          "others_gain_db": [
+            -4.09
+          ],
+          "crowd_gain_db": -2.62
+        },
+        "loss_only": {
+          "relative_error_db": -3.03,
+          "target_gain_db": -22.17,
+          "others_gain_db": [
+            -7.89
+          ],
+          "crowd_gain_db": -6.87
+        },
+        "data_only": {
+          "relative_error_db": -4.33,
+          "target_gain_db": -15.48,
+          "others_gain_db": [
+            -4.38
+          ],
+          "crowd_gain_db": -3.32
+        },
+        "guided": {
+          "relative_error_db": -3.79,
+          "target_gain_db": -18.4,
+          "others_gain_db": [
+            -5.64
+          ],
+          "crowd_gain_db": -3.57
+        },
+        "direct": {
+          "relative_error_db": -2.09,
+          "target_gain_db": -7.93,
+          "others_gain_db": [
+            -4.36
+          ],
+          "crowd_gain_db": -1.76
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -2.33,
+          "target_gain_db": -9.31,
+          "others_gain_db": [
+            -3.82
+          ],
+          "crowd_gain_db": -1.14
+        }
+      }
+    },
+    {
+      "role": "three",
+      "scores": {
+        "original": {
+          "relative_error_db": 1.2,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -1.8,
+          "target_gain_db": -9.53,
+          "others_gain_db": [
+            -0.82,
+            -7.35
+          ],
+          "crowd_gain_db": -1.99
+        },
+        "projection": {
+          "relative_error_db": -2.05,
+          "target_gain_db": -13.06,
+          "others_gain_db": [
+            -1.95,
+            -10.47
+          ],
+          "crowd_gain_db": -4.08
+        },
+        "control": {
+          "relative_error_db": -1.84,
+          "target_gain_db": -8.82,
+          "others_gain_db": [
+            -1.05,
+            -6.98
+          ],
+          "crowd_gain_db": -1.84
+        },
+        "loss_only": {
+          "relative_error_db": -0.98,
+          "target_gain_db": -12.32,
+          "others_gain_db": [
+            -3.64,
+            -14.57
+          ],
+          "crowd_gain_db": -4.1
+        },
+        "data_only": {
+          "relative_error_db": -2.58,
+          "target_gain_db": -7.63,
+          "others_gain_db": [
+            -0.51,
+            -4.43
+          ],
+          "crowd_gain_db": -1.17
+        },
+        "guided": {
+          "relative_error_db": -2.47,
+          "target_gain_db": -11.09,
+          "others_gain_db": [
+            -1.3,
+            -6.75
+          ],
+          "crowd_gain_db": -1.88
+        },
+        "direct": {
+          "relative_error_db": -1.7,
+          "target_gain_db": -11.55,
+          "others_gain_db": [
+            -8.4,
+            -3.24
+          ],
+          "crowd_gain_db": -1.12
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -1.76,
+          "target_gain_db": -10.01,
+          "others_gain_db": [
+            -7.21,
+            -3.26
+          ],
+          "crowd_gain_db": -1.14
+        }
+      }
+    },
+    {
+      "role": "four",
+      "scores": {
+        "original": {
+          "relative_error_db": -4.81,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -11.52,
+          "target_gain_db": -15.97,
+          "others_gain_db": [
+            -2.47,
+            -0.41,
+            -0.26
+          ],
+          "crowd_gain_db": -2.31
+        },
+        "projection": {
+          "relative_error_db": -11.68,
+          "target_gain_db": -17.98,
+          "others_gain_db": [
+            -3.18,
+            -0.72,
+            -0.55
+          ],
+          "crowd_gain_db": -3.43
+        },
+        "control": {
+          "relative_error_db": -11.12,
+          "target_gain_db": -9.08,
+          "others_gain_db": [
+            -1.28,
+            -0.23,
+            -0.15
+          ],
+          "crowd_gain_db": -0.99
+        },
+        "loss_only": {
+          "relative_error_db": -8.95,
+          "target_gain_db": -14.44,
+          "others_gain_db": [
+            -3.89,
+            -1.2,
+            -1.66
+          ],
+          "crowd_gain_db": -2.38
+        },
+        "data_only": {
+          "relative_error_db": -10.94,
+          "target_gain_db": -8.69,
+          "others_gain_db": [
+            -1.25,
+            -0.23,
+            -0.11
+          ],
+          "crowd_gain_db": -1.04
+        },
+        "guided": {
+          "relative_error_db": -11.41,
+          "target_gain_db": -13.32,
+          "others_gain_db": [
+            -2.41,
+            -0.55,
+            -0.47
+          ],
+          "crowd_gain_db": -1.21
+        },
+        "direct": {
+          "relative_error_db": -1.05,
+          "target_gain_db": -6.24,
+          "others_gain_db": [
+            -11.85,
+            -15.75,
+            -10.17
+          ],
+          "crowd_gain_db": -5.59
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -3.62,
+          "target_gain_db": -8.11,
+          "others_gain_db": [
+            -3.45,
+            -2.11,
+            -5.07
+          ],
+          "crowd_gain_db": -1.79
+        }
+      }
+    },
+    {
+      "role": "late_entry",
+      "scores": {
+        "original": {
+          "relative_error_db": 1.97,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -6.45,
+          "target_gain_db": -17.29,
+          "others_gain_db": [
+            -0.65
+          ],
+          "crowd_gain_db": -2.14
+        },
+        "projection": {
+          "relative_error_db": -10.18,
+          "target_gain_db": -30.69,
+          "others_gain_db": [
+            -1.16
+          ],
+          "crowd_gain_db": -3.02
+        },
+        "control": {
+          "relative_error_db": -10.7,
+          "target_gain_db": -23.28,
+          "others_gain_db": [
+            -0.89
+          ],
+          "crowd_gain_db": -2.44
+        },
+        "loss_only": {
+          "relative_error_db": -7.62,
+          "target_gain_db": -34.77,
+          "others_gain_db": [
+            -2.41
+          ],
+          "crowd_gain_db": -3.9
+        },
+        "data_only": {
+          "relative_error_db": -10.32,
+          "target_gain_db": -16.9,
+          "others_gain_db": [
+            -0.44
+          ],
+          "crowd_gain_db": -1.37
+        },
+        "guided": {
+          "relative_error_db": -10.74,
+          "target_gain_db": -24.19,
+          "others_gain_db": [
+            -0.88
+          ],
+          "crowd_gain_db": -1.85
+        },
+        "direct": {
+          "relative_error_db": 1.84,
+          "target_gain_db": -2.52,
+          "others_gain_db": [
+            -6.56
+          ],
+          "crowd_gain_db": -2.38
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 1.55,
+          "target_gain_db": -4.0,
+          "others_gain_db": [
+            -10.57
+          ],
+          "crowd_gain_db": -2.68
+        }
+      }
+    },
+    {
+      "role": "absent",
+      "scores": {
+        "original": {
+          "relative_error_db": -160.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -8.19,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -1.88,
+            -4.69
+          ],
+          "crowd_gain_db": -2.11
+        },
+        "projection": {
+          "relative_error_db": -3.55,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -4.6,
+            -12.35
+          ],
+          "crowd_gain_db": -5.71
+        },
+        "control": {
+          "relative_error_db": -3.86,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -4.31,
+            -11.04
+          ],
+          "crowd_gain_db": -5.05
+        },
+        "loss_only": {
+          "relative_error_db": -2.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -8.02,
+            -16.98
+          ],
+          "crowd_gain_db": -8.59
+        },
+        "data_only": {
+          "relative_error_db": -7.08,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -1.73,
+            -5.66
+          ],
+          "crowd_gain_db": -1.83
+        },
+        "guided": {
+          "relative_error_db": -5.54,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -2.94,
+            -7.14
+          ],
+          "crowd_gain_db": -2.65
+        },
+        "direct": {
+          "relative_error_db": -4.64,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -6.49,
+            -3.04
+          ],
+          "crowd_gain_db": -4.0
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -3.48,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -10.24,
+            -4.09
+          ],
+          "crowd_gain_db": -5.17
+        }
+      }
+    },
+    {
+      "role": "alone",
+      "scores": {
+        "original": {
+          "relative_error_db": 13.37,
+          "target_gain_db": 0.0,
+          "others_gain_db": [],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": 0.43,
+          "target_gain_db": -25.69,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.92
+        },
+        "projection": {
+          "relative_error_db": -6.38,
+          "target_gain_db": -42.99,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.81
+        },
+        "control": {
+          "relative_error_db": -2.01,
+          "target_gain_db": -22.94,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.72
+        },
+        "loss_only": {
+          "relative_error_db": 2.84,
+          "target_gain_db": -15.66,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.56
+        },
+        "data_only": {
+          "relative_error_db": -0.31,
+          "target_gain_db": -17.59,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.31
+        },
+        "guided": {
+          "relative_error_db": 2.11,
+          "target_gain_db": -15.02,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.32
+        },
+        "direct": {
+          "relative_error_db": 10.73,
+          "target_gain_db": -4.89,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.7
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 10.77,
+          "target_gain_db": -4.97,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.65
+        }
+      }
+    },
+    {
+      "role": "two",
+      "scores": {
+        "original": {
+          "relative_error_db": 4.22,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -2.66,
+          "target_gain_db": -12.85,
+          "others_gain_db": [
+            -1.25
+          ],
+          "crowd_gain_db": -2.43
+        },
+        "projection": {
+          "relative_error_db": -6.37,
+          "target_gain_db": -22.19,
+          "others_gain_db": [
+            -1.82
+          ],
+          "crowd_gain_db": -4.17
+        },
+        "control": {
+          "relative_error_db": -5.41,
+          "target_gain_db": -15.59,
+          "others_gain_db": [
+            -0.66
+          ],
+          "crowd_gain_db": -1.94
+        },
+        "loss_only": {
+          "relative_error_db": -3.96,
+          "target_gain_db": -12.53,
+          "others_gain_db": [
+            -0.41
+          ],
+          "crowd_gain_db": -1.33
+        },
+        "data_only": {
+          "relative_error_db": -4.1,
+          "target_gain_db": -11.48,
+          "others_gain_db": [
+            -0.32
+          ],
+          "crowd_gain_db": -1.23
+        },
+        "guided": {
+          "relative_error_db": -3.44,
+          "target_gain_db": -11.25,
+          "others_gain_db": [
+            -0.66
+          ],
+          "crowd_gain_db": -1.4
+        },
+        "direct": {
+          "relative_error_db": 2.32,
+          "target_gain_db": -4.93,
+          "others_gain_db": [
+            -4.01
+          ],
+          "crowd_gain_db": -2.08
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 2.29,
+          "target_gain_db": -5.11,
+          "others_gain_db": [
+            -4.32
+          ],
+          "crowd_gain_db": -2.33
+        }
+      }
+    },
+    {
+      "role": "three",
+      "scores": {
+        "original": {
+          "relative_error_db": 0.12,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -2.29,
+          "target_gain_db": -5.92,
+          "others_gain_db": [
+            -2.31,
+            -5.05
+          ],
+          "crowd_gain_db": -1.66
+        },
+        "projection": {
+          "relative_error_db": -3.17,
+          "target_gain_db": -10.9,
+          "others_gain_db": [
+            -3.77,
+            -8.72
+          ],
+          "crowd_gain_db": -5.2
+        },
+        "control": {
+          "relative_error_db": -3.04,
+          "target_gain_db": -6.41,
+          "others_gain_db": [
+            -1.96,
+            -5.31
+          ],
+          "crowd_gain_db": -2.13
+        },
+        "loss_only": {
+          "relative_error_db": -2.62,
+          "target_gain_db": -14.21,
+          "others_gain_db": [
+            -6.2,
+            -11.29
+          ],
+          "crowd_gain_db": -6.51
+        },
+        "data_only": {
+          "relative_error_db": -2.98,
+          "target_gain_db": -5.18,
+          "others_gain_db": [
+            -1.11,
+            -3.12
+          ],
+          "crowd_gain_db": -1.07
+        },
+        "guided": {
+          "relative_error_db": -3.88,
+          "target_gain_db": -10.13,
+          "others_gain_db": [
+            -2.64,
+            -6.66
+          ],
+          "crowd_gain_db": -2.08
+        },
+        "direct": {
+          "relative_error_db": -1.31,
+          "target_gain_db": -11.58,
+          "others_gain_db": [
+            -7.49,
+            -3.62
+          ],
+          "crowd_gain_db": -2.7
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -1.47,
+          "target_gain_db": -12.14,
+          "others_gain_db": [
+            -7.84,
+            -3.9
+          ],
+          "crowd_gain_db": -3.33
+        }
+      }
+    },
+    {
+      "role": "four",
+      "scores": {
+        "original": {
+          "relative_error_db": -5.53,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -5.53,
+          "target_gain_db": -4.16,
+          "others_gain_db": [
+            -3.03,
+            -7.35,
+            -0.82
+          ],
+          "crowd_gain_db": -2.44
+        },
+        "projection": {
+          "relative_error_db": -5.55,
+          "target_gain_db": -11.55,
+          "others_gain_db": [
+            -4.37,
+            -11.35,
+            -1.33
+          ],
+          "crowd_gain_db": -4.27
+        },
+        "control": {
+          "relative_error_db": -6.37,
+          "target_gain_db": -7.18,
+          "others_gain_db": [
+            -2.85,
+            -7.83,
+            -0.49
+          ],
+          "crowd_gain_db": -1.55
+        },
+        "loss_only": {
+          "relative_error_db": -5.16,
+          "target_gain_db": -8.23,
+          "others_gain_db": [
+            -4.52,
+            -7.78,
+            -1.65
+          ],
+          "crowd_gain_db": -2.71
+        },
+        "data_only": {
+          "relative_error_db": -6.44,
+          "target_gain_db": -7.09,
+          "others_gain_db": [
+            -2.78,
+            -7.63,
+            -0.49
+          ],
+          "crowd_gain_db": -1.51
+        },
+        "guided": {
+          "relative_error_db": -5.23,
+          "target_gain_db": -10.53,
+          "others_gain_db": [
+            -4.75,
+            -11.28,
+            -1.55
+          ],
+          "crowd_gain_db": -2.78
+        },
+        "direct": {
+          "relative_error_db": -2.13,
+          "target_gain_db": -6.77,
+          "others_gain_db": [
+            -7.74,
+            -6.37,
+            -12.86
+          ],
+          "crowd_gain_db": -5.5
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -1.7,
+          "target_gain_db": -7.36,
+          "others_gain_db": [
+            -4.31,
+            -9.94,
+            -11.98
+          ],
+          "crowd_gain_db": -0.7
+        }
+      }
+    },
+    {
+      "role": "late_entry",
+      "scores": {
+        "original": {
+          "relative_error_db": -2.77,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -11.23,
+          "target_gain_db": -15.99,
+          "others_gain_db": [
+            -0.13
+          ],
+          "crowd_gain_db": -0.85
+        },
+        "projection": {
+          "relative_error_db": -15.21,
+          "target_gain_db": -26.98,
+          "others_gain_db": [
+            -0.35
+          ],
+          "crowd_gain_db": -1.8
+        },
+        "control": {
+          "relative_error_db": -10.64,
+          "target_gain_db": -9.41,
+          "others_gain_db": [
+            -0.08
+          ],
+          "crowd_gain_db": -0.38
+        },
+        "loss_only": {
+          "relative_error_db": -8.91,
+          "target_gain_db": -8.28,
+          "others_gain_db": [
+            -0.13
+          ],
+          "crowd_gain_db": -0.28
+        },
+        "data_only": {
+          "relative_error_db": -10.64,
+          "target_gain_db": -9.08,
+          "others_gain_db": [
+            -0.09
+          ],
+          "crowd_gain_db": -0.41
+        },
+        "guided": {
+          "relative_error_db": -12.75,
+          "target_gain_db": -13.03,
+          "others_gain_db": [
+            -0.24
+          ],
+          "crowd_gain_db": -0.48
+        },
+        "direct": {
+          "relative_error_db": 0.2,
+          "target_gain_db": -2.12,
+          "others_gain_db": [
+            -11.23
+          ],
+          "crowd_gain_db": -0.46
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -0.44,
+          "target_gain_db": -3.0,
+          "others_gain_db": [
+            -9.92
+          ],
+          "crowd_gain_db": -0.67
+        }
+      }
+    },
+    {
+      "role": "absent",
+      "scores": {
+        "original": {
+          "relative_error_db": -160.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -12.17,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -2.33,
+            -1.52
+          ],
+          "crowd_gain_db": -1.26
+        },
+        "projection": {
+          "relative_error_db": -2.24,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -7.63,
+            -11.49
+          ],
+          "crowd_gain_db": -6.57
+        },
+        "control": {
+          "relative_error_db": -2.79,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -6.52,
+            -9.7
+          ],
+          "crowd_gain_db": -5.0
+        },
+        "loss_only": {
+          "relative_error_db": -1.61,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -10.91,
+            -13.82
+          ],
+          "crowd_gain_db": -8.64
+        },
+        "data_only": {
+          "relative_error_db": -3.98,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -3.94,
+            -7.51
+          ],
+          "crowd_gain_db": -2.75
+        },
+        "guided": {
+          "relative_error_db": -3.3,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -6.7,
+            -7.86
+          ],
+          "crowd_gain_db": -3.24
+        },
+        "direct": {
+          "relative_error_db": -3.87,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -14.02,
+            -3.08
+          ],
+          "crowd_gain_db": -4.19
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -3.02,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -19.85,
+            -4.29
+          ],
+          "crowd_gain_db": -4.9
+        }
+      }
+    },
+    {
+      "role": "alone",
+      "scores": {
+        "original": {
+          "relative_error_db": 12.75,
+          "target_gain_db": 0.0,
+          "others_gain_db": [],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -5.9,
+          "target_gain_db": -43.7,
+          "others_gain_db": [],
+          "crowd_gain_db": -3.0
+        },
+        "projection": {
+          "relative_error_db": -5.04,
+          "target_gain_db": -50.52,
+          "others_gain_db": [],
+          "crowd_gain_db": -4.3
+        },
+        "control": {
+          "relative_error_db": -5.31,
+          "target_gain_db": -31.26,
+          "others_gain_db": [],
+          "crowd_gain_db": -3.57
+        },
+        "loss_only": {
+          "relative_error_db": -4.18,
+          "target_gain_db": -28.05,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.81
+        },
+        "data_only": {
+          "relative_error_db": -4.93,
+          "target_gain_db": -23.9,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.39
+        },
+        "guided": {
+          "relative_error_db": -2.35,
+          "target_gain_db": -20.71,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.93
+        },
+        "direct": {
+          "relative_error_db": 7.99,
+          "target_gain_db": -9.2,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.53
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 7.33,
+          "target_gain_db": -9.51,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.91
+        }
+      }
+    },
+    {
+      "role": "two",
+      "scores": {
+        "original": {
+          "relative_error_db": -0.09,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -3.42,
+          "target_gain_db": -10.11,
+          "others_gain_db": [
+            -5.47
+          ],
+          "crowd_gain_db": -3.61
+        },
+        "projection": {
+          "relative_error_db": -3.69,
+          "target_gain_db": -13.89,
+          "others_gain_db": [
+            -6.44
+          ],
+          "crowd_gain_db": -4.85
+        },
+        "control": {
+          "relative_error_db": -4.43,
+          "target_gain_db": -10.18,
+          "others_gain_db": [
+            -3.64
+          ],
+          "crowd_gain_db": -2.89
+        },
+        "loss_only": {
+          "relative_error_db": -3.49,
+          "target_gain_db": -16.97,
+          "others_gain_db": [
+            -6.89
+          ],
+          "crowd_gain_db": -4.52
+        },
+        "data_only": {
+          "relative_error_db": -3.79,
+          "target_gain_db": -6.62,
+          "others_gain_db": [
+            -2.4
+          ],
+          "crowd_gain_db": -1.39
+        },
+        "guided": {
+          "relative_error_db": -3.47,
+          "target_gain_db": -8.9,
+          "others_gain_db": [
+            -4.77
+          ],
+          "crowd_gain_db": -2.04
+        },
+        "direct": {
+          "relative_error_db": 0.97,
+          "target_gain_db": -3.38,
+          "others_gain_db": [
+            -10.72
+          ],
+          "crowd_gain_db": -3.16
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 0.89,
+          "target_gain_db": -4.15,
+          "others_gain_db": [
+            -12.48
+          ],
+          "crowd_gain_db": -3.43
+        }
+      }
+    },
+    {
+      "role": "three",
+      "scores": {
+        "original": {
+          "relative_error_db": -2.99,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -4.52,
+          "target_gain_db": -7.86,
+          "others_gain_db": [
+            -8.01,
+            -0.74
+          ],
+          "crowd_gain_db": -3.23
+        },
+        "projection": {
+          "relative_error_db": -5.02,
+          "target_gain_db": -15.43,
+          "others_gain_db": [
+            -11.11,
+            -1.37
+          ],
+          "crowd_gain_db": -4.52
+        },
+        "control": {
+          "relative_error_db": -5.84,
+          "target_gain_db": -11.3,
+          "others_gain_db": [
+            -7.58,
+            -0.8
+          ],
+          "crowd_gain_db": -2.04
+        },
+        "loss_only": {
+          "relative_error_db": -4.87,
+          "target_gain_db": -14.96,
+          "others_gain_db": [
+            -10.65,
+            -1.82
+          ],
+          "crowd_gain_db": -2.87
+        },
+        "data_only": {
+          "relative_error_db": -5.82,
+          "target_gain_db": -8.87,
+          "others_gain_db": [
+            -6.43,
+            -0.45
+          ],
+          "crowd_gain_db": -1.22
+        },
+        "guided": {
+          "relative_error_db": -4.95,
+          "target_gain_db": -10.4,
+          "others_gain_db": [
+            -9.65,
+            -1.0
+          ],
+          "crowd_gain_db": -1.54
+        },
+        "direct": {
+          "relative_error_db": -0.48,
+          "target_gain_db": -3.37,
+          "others_gain_db": [
+            -14.34,
+            -6.59
+          ],
+          "crowd_gain_db": -0.92
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -0.55,
+          "target_gain_db": -4.16,
+          "others_gain_db": [
+            -20.09,
+            -5.92
+          ],
+          "crowd_gain_db": -1.13
+        }
+      }
+    },
+    {
+      "role": "four",
+      "scores": {
+        "original": {
+          "relative_error_db": -5.37,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -3.62,
+          "target_gain_db": -4.3,
+          "others_gain_db": [
+            -3.0,
+            -4.85,
+            -6.2
+          ],
+          "crowd_gain_db": -1.53
+        },
+        "projection": {
+          "relative_error_db": -2.66,
+          "target_gain_db": -8.0,
+          "others_gain_db": [
+            -5.67,
+            -6.81,
+            -11.24
+          ],
+          "crowd_gain_db": -2.34
+        },
+        "control": {
+          "relative_error_db": -3.61,
+          "target_gain_db": -4.86,
+          "others_gain_db": [
+            -3.87,
+            -3.68,
+            -7.02
+          ],
+          "crowd_gain_db": -1.03
+        },
+        "loss_only": {
+          "relative_error_db": -2.43,
+          "target_gain_db": -8.55,
+          "others_gain_db": [
+            -6.04,
+            -6.53,
+            -12.79
+          ],
+          "crowd_gain_db": -1.78
+        },
+        "data_only": {
+          "relative_error_db": -4.14,
+          "target_gain_db": -3.07,
+          "others_gain_db": [
+            -2.8,
+            -2.41,
+            -5.08
+          ],
+          "crowd_gain_db": -0.62
+        },
+        "guided": {
+          "relative_error_db": -3.45,
+          "target_gain_db": -3.9,
+          "others_gain_db": [
+            -3.96,
+            -3.29,
+            -6.83
+          ],
+          "crowd_gain_db": -0.9
+        },
+        "direct": {
+          "relative_error_db": -3.04,
+          "target_gain_db": -4.92,
+          "others_gain_db": [
+            -3.74,
+            -3.31,
+            -5.14
+          ],
+          "crowd_gain_db": -1.69
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -2.96,
+          "target_gain_db": -5.22,
+          "others_gain_db": [
+            -3.87,
+            -4.07,
+            -5.85
+          ],
+          "crowd_gain_db": -2.17
+        }
+      }
+    },
+    {
+      "role": "late_entry",
+      "scores": {
+        "original": {
+          "relative_error_db": -2.11,
+          "target_gain_db": 0.0,
+          "others_gain_db": [
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -13.57,
+          "target_gain_db": -39.85,
+          "others_gain_db": [
+            -0.64
+          ],
+          "crowd_gain_db": -2.92
+        },
+        "projection": {
+          "relative_error_db": -12.69,
+          "target_gain_db": -32.01,
+          "others_gain_db": [
+            -1.1
+          ],
+          "crowd_gain_db": -3.85
+        },
+        "control": {
+          "relative_error_db": -14.22,
+          "target_gain_db": -18.64,
+          "others_gain_db": [
+            -0.23
+          ],
+          "crowd_gain_db": -1.42
+        },
+        "loss_only": {
+          "relative_error_db": -9.42,
+          "target_gain_db": -13.64,
+          "others_gain_db": [
+            -0.41
+          ],
+          "crowd_gain_db": -2.33
+        },
+        "data_only": {
+          "relative_error_db": -14.38,
+          "target_gain_db": -20.95,
+          "others_gain_db": [
+            -0.38
+          ],
+          "crowd_gain_db": -1.76
+        },
+        "guided": {
+          "relative_error_db": -13.06,
+          "target_gain_db": -25.93,
+          "others_gain_db": [
+            -0.92
+          ],
+          "crowd_gain_db": -2.62
+        },
+        "direct": {
+          "relative_error_db": -0.76,
+          "target_gain_db": -5.45,
+          "others_gain_db": [
+            -9.94
+          ],
+          "crowd_gain_db": -15.78
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -0.52,
+          "target_gain_db": -7.95,
+          "others_gain_db": [
+            -13.64
+          ],
+          "crowd_gain_db": -1.34
+        }
+      }
+    },
+    {
+      "role": "absent",
+      "scores": {
+        "original": {
+          "relative_error_db": -160.0,
+          "target_gain_db": null,
+          "others_gain_db": [
+            0.0,
+            0.0
+          ],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -8.76,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.15,
+            -4.18
+          ],
+          "crowd_gain_db": -1.54
+        },
+        "projection": {
+          "relative_error_db": -3.71,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.72,
+            -18.31
+          ],
+          "crowd_gain_db": -5.14
+        },
+        "control": {
+          "relative_error_db": -4.47,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.42,
+            -13.84
+          ],
+          "crowd_gain_db": -2.94
+        },
+        "loss_only": {
+          "relative_error_db": -3.88,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.92,
+            -15.52
+          ],
+          "crowd_gain_db": -3.82
+        },
+        "data_only": {
+          "relative_error_db": -4.8,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.32,
+            -12.49
+          ],
+          "crowd_gain_db": -2.54
+        },
+        "guided": {
+          "relative_error_db": -4.16,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -0.78,
+            -15.18
+          ],
+          "crowd_gain_db": -2.99
+        },
+        "direct": {
+          "relative_error_db": -2.95,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -8.77,
+            -8.15
+          ],
+          "crowd_gain_db": -10.6
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": -2.94,
+          "target_gain_db": null,
+          "others_gain_db": [
+            -12.01,
+            -4.02
+          ],
+          "crowd_gain_db": -2.2
+        }
+      }
+    },
+    {
+      "role": "alone",
+      "scores": {
+        "original": {
+          "relative_error_db": 11.2,
+          "target_gain_db": 0.0,
+          "others_gain_db": [],
+          "crowd_gain_db": 0.0
+        },
+        "regular": {
+          "relative_error_db": -0.52,
+          "target_gain_db": -18.28,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.46
+        },
+        "projection": {
+          "relative_error_db": -4.82,
+          "target_gain_db": -47.46,
+          "others_gain_db": [],
+          "crowd_gain_db": -4.75
+        },
+        "control": {
+          "relative_error_db": -5.13,
+          "target_gain_db": -25.45,
+          "others_gain_db": [],
+          "crowd_gain_db": -3.38
+        },
+        "loss_only": {
+          "relative_error_db": -4.76,
+          "target_gain_db": -29.79,
+          "others_gain_db": [],
+          "crowd_gain_db": -3.35
+        },
+        "data_only": {
+          "relative_error_db": -1.39,
+          "target_gain_db": -14.36,
+          "others_gain_db": [],
+          "crowd_gain_db": -1.95
+        },
+        "guided": {
+          "relative_error_db": -1.98,
+          "target_gain_db": -17.34,
+          "others_gain_db": [],
+          "crowd_gain_db": -2.28
+        },
+        "direct": {
+          "relative_error_db": 6.42,
+          "target_gain_db": -6.94,
+          "others_gain_db": [],
+          "crowd_gain_db": -4.59
+        },
+        "direct_wrong_voice": {
+          "relative_error_db": 8.6,
+          "target_gain_db": -4.35,
+          "others_gain_db": [],
+          "crowd_gain_db": -3.77
+        }
+      }
+    }
+  ],
+  "selection": {
+    "original": {
+      "both_directions_above_3db": 0,
+      "gaps_db": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "regular": {
+      "both_directions_above_3db": 4,
+      "gaps_db": [
+        [
+          9.12,
+          24.55
+        ],
+        [
+          8.71,
+          6.37
+        ],
+        [
+          13.5,
+          2.08
+        ],
+        [
+          16.64,
+          -2.17
+        ],
+        [
+          11.6,
+          0.18
+        ],
+        [
+          3.61,
+          1.02
+        ],
+        [
+          1.13,
+          7.7
+        ],
+        [
+          15.86,
+          22.41
+        ],
+        [
+          4.64,
+          1.52
+        ],
+        [
+          -0.15,
+          4.36
+        ],
+        [
+          1.3,
+          0.28
+        ],
+        [
+          39.21,
+          31.75
+        ]
+      ]
+    },
+    "projection": {
+      "both_directions_above_3db": 7,
+      "gaps_db": [
+        [
+          12.88,
+          21.71
+        ],
+        [
+          11.11,
+          10.58
+        ],
+        [
+          14.8,
+          6.27
+        ],
+        [
+          29.53,
+          -17.99
+        ],
+        [
+          20.37,
+          -10.01
+        ],
+        [
+          7.13,
+          0.18
+        ],
+        [
+          7.18,
+          12.72
+        ],
+        [
+          26.63,
+          30.16
+        ],
+        [
+          7.45,
+          2.22
+        ],
+        [
+          4.32,
+          4.47
+        ],
+        [
+          2.33,
+          -0.44
+        ],
+        [
+          30.91,
+          27.01
+        ]
+      ]
+    },
+    "control": {
+      "both_directions_above_3db": 6,
+      "gaps_db": [
+        [
+          11.06,
+          19.83
+        ],
+        [
+          7.77,
+          4.89
+        ],
+        [
+          7.8,
+          5.99
+        ],
+        [
+          22.39,
+          -15.99
+        ],
+        [
+          14.93,
+          -4.67
+        ],
+        [
+          4.45,
+          0.52
+        ],
+        [
+          4.33,
+          12.1
+        ],
+        [
+          9.33,
+          25.43
+        ],
+        [
+          6.54,
+          1.39
+        ],
+        [
+          3.72,
+          2.16
+        ],
+        [
+          0.99,
+          -0.67
+        ],
+        [
+          18.41,
+          18.02
+        ]
+      ]
+    },
+    "loss_only": {
+      "both_directions_above_3db": 7,
+      "gaps_db": [
+        [
+          14.28,
+          26.11
+        ],
+        [
+          8.68,
+          4.68
+        ],
+        [
+          10.55,
+          7.28
+        ],
+        [
+          32.36,
+          -15.92
+        ],
+        [
+          12.12,
+          -4.75
+        ],
+        [
+          8.01,
+          -1.72
+        ],
+        [
+          3.71,
+          16.7
+        ],
+        [
+          8.15,
+          34.11
+        ],
+        [
+          10.08,
+          -2.07
+        ],
+        [
+          4.31,
+          3.68
+        ],
+        [
+          2.51,
+          -2.67
+        ],
+        [
+          13.23,
+          24.14
+        ]
+      ]
+    },
+    "data_only": {
+      "both_directions_above_3db": 6,
+      "gaps_db": [
+        [
+          11.1,
+          16.42
+        ],
+        [
+          7.12,
+          5.5
+        ],
+        [
+          7.44,
+          4.63
+        ],
+        [
+          16.46,
+          -10.61
+        ],
+        [
+          11.16,
+          -4.83
+        ],
+        [
+          4.07,
+          0.66
+        ],
+        [
+          4.31,
+          9.69
+        ],
+        [
+          8.99,
+          18.52
+        ],
+        [
+          4.22,
+          1.92
+        ],
+        [
+          2.44,
+          3.43
+        ],
+        [
+          0.27,
+          -0.03
+        ],
+        [
+          20.57,
+          17.14
+        ]
+      ]
+    },
+    "guided": {
+      "both_directions_above_3db": 6,
+      "gaps_db": [
+        [
+          12.76,
+          19.73
+        ],
+        [
+          9.79,
+          8.48
+        ],
+        [
+          10.91,
+          4.78
+        ],
+        [
+          23.31,
+          -13.66
+        ],
+        [
+          10.59,
+          -5.91
+        ],
+        [
+          7.49,
+          -2.06
+        ],
+        [
+          5.78,
+          11.28
+        ],
+        [
+          12.79,
+          22.28
+        ],
+        [
+          4.13,
+          1.04
+        ],
+        [
+          0.75,
+          5.87
+        ],
+        [
+          -0.06,
+          0.1
+        ],
+        [
+          25.01,
+          21.0
+        ]
+      ]
+    },
+    "direct": {
+      "both_directions_above_3db": 0,
+      "gaps_db": [
+        [
+          3.57,
+          -5.29
+        ],
+        [
+          3.15,
+          -1.65
+        ],
+        [
+          -5.61,
+          -4.23
+        ],
+        [
+          -4.04,
+          5.79
+        ],
+        [
+          0.92,
+          1.79
+        ],
+        [
+          4.09,
+          -4.39
+        ],
+        [
+          -0.97,
+          -4.13
+        ],
+        [
+          -9.11,
+          9.71
+        ],
+        [
+          -7.34,
+          8.93
+        ],
+        [
+          -10.97,
+          12.96
+        ],
+        [
+          1.18,
+          -1.79
+        ],
+        [
+          -4.49,
+          7.4
+        ]
+      ]
+    }
+  },
+  "demo": {
+    "regular": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.13,
+        -4.05,
+        -15.09,
+        -0.46,
+        -2.96
+      ],
+      "error_improvement_db": 5.51
+    },
+    "control": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.07,
+        -4.21,
+        -11.37,
+        -0.38,
+        -1.96
+      ],
+      "error_improvement_db": 5.57
+    },
+    "loss_only": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.24,
+        -5.34,
+        -16.42,
+        -0.67,
+        -2.22
+      ],
+      "error_improvement_db": 5.48
+    },
+    "data_only": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.1,
+        -4.03,
+        -10.24,
+        -0.34,
+        -1.8
+      ],
+      "error_improvement_db": 5.4
+    },
+    "guided": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.26,
+        -4.58,
+        -12.01,
+        -0.5,
+        -2.28
+      ],
+      "error_improvement_db": 5.26
+    },
+    "direct": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -10.96,
+        -6.41,
+        -4.06,
+        -7.18,
+        -3.94
+      ],
+      "error_improvement_db": -0.86
+    }
+  }
+}

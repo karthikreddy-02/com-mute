@@ -17,7 +17,7 @@ LIMIT = 64 * 1024 * 1024
 LENGTH = RATE * 3
 
 
-def readers():
+def readers(limit=10):
     # A custom training split for this experiment. No LibriSpeech benchmark claims.
     source = CACHE / 'readers.part'
     fetch(source, URL, SHA256, '--range', f'0-{LIMIT - 1}', '--max-filesize', str(LIMIT))
@@ -29,7 +29,7 @@ def readers():
                 if not item.isfile() or name.suffix != '.flac':
                     continue
                 person = name.stem.split('-')[0]
-                if len(audio[person]) == 10:
+                if len(audio[person]) == limit:
                     continue
                 data = archive.extractfile(item).read()
                 convert(data, CACHE / 'reader.wav')
@@ -40,7 +40,7 @@ def readers():
             # Only the verified prefix is downloaded. Discard any partial final entry.
             pass
     (CACHE / 'reader.wav').unlink(missing_ok=True)
-    return {k: v for k, v in audio.items() if len(v) == 10}
+    return {k: v for k, v in audio.items() if len(v) >= 10}
 
 
 class FrozenFilter(VoiceFilter):

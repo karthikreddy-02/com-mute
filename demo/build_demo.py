@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 out = here / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 options = parser.add_mutually_exclusive_group()
+options.add_argument('--paired', action='store_true', help='Compare the paired training experiment')
 options.add_argument('--neural', action='store_true', help='Compare the offline neural masks')
 options.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
 options.add_argument('--lookahead', action='store_true', help='Include the Brave lookahead recording')
@@ -16,7 +17,18 @@ options.add_argument('--one-second', action='store_true', help='Compare both Bra
 args = parser.parse_args()
 experiment = args.cancel
 folder = out / 'cancel' if experiment else out
-if args.neural:
+if args.paired:
+    folder = out / 'paired'
+    scores = json.loads((folder / 'report.json').read_text())['demo']
+    modes = {
+        'regular': ('Regular', 'The Mac helper uses its regular voice checks.'),
+        'control': ('Control', 'The guided network uses the original training data and objective.'),
+        'guided': ('Paired', 'The guided network uses more training examples and the new objective.'),
+    }
+    method = ('Both guided networks use VoxLock. We trained each network for 72 updates. '
+              'We ran all three filters offline with a separate sample of Voice 3.')
+    result = 'Switch between Control and Paired. Listen for changes to Voice 3 and overlapping voices.'
+elif args.neural:
     folder = out / 'neural'
     scores = json.loads((folder / 'report.json').read_text())['demo']
     modes = {
@@ -68,7 +80,7 @@ modes = {
     'ideal': ('Ideal', 'We left Voice 3 out of this mix. This is the goal for the filter.'),
 }
 tracks = np.load(out / 'stems.npy')
-if experiment or args.neural:
+if experiment or args.neural or args.paired:
     with np.load(out / 'cancel' / 'demo.npz') as demo:
         if not np.array_equal(tracks, demo['parts']):
             raise ValueError('The listening test and the experiment used different mixtures.')
@@ -88,6 +100,8 @@ page = page.replace('__LEVELS__', json.dumps(levels))
 page = page.replace('__METHOD__', method).replace('__RESULT__', result)
 page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
 filename = 'cancellation.html' if experiment else 'listen.html'
-if args.neural:
+if args.paired:
+    filename = 'paired.html'
+elif args.neural:
     filename = 'neural.html'
 (here.parent / 'docs' / filename).write_text(page)

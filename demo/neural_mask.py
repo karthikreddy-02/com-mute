@@ -52,14 +52,35 @@ def inputs(data, models):
             torch.from_numpy(spectrum(data['raw'])))
 
 
-def train(network, batch):
+def suppression_loss(mask, mix, wanted):
+    """Measure residual target and damage to wanted audio independently per clip."""
+    error = mask * mix - wanted
+    target = mix - wanted
+    dims = (1, 2)
+
+    def projection(source):
+        power = source.abs().square().sum(dims).clamp_min(1e-6)
+        return (error * source.conj()).real.sum(dims) / power
+
+    # A missing target has exactly zero projection. Increase the cost of edits then.
+    absent = target.abs().sum(dims) == 0
+    distortion = error.abs().sum(dims) / mix.abs().sum(dims).clamp_min(1e-6)
+    leak = projection(target).abs()
+    damage = projection(wanted).abs()
+    return ((1 + 2 * absent) * distortion + 2 * leak + damage).mean()
+
+
+def train(network, batch, selective=False, epochs=12):
     mix, speaker, raw, wanted = batch
     optimizer = torch.optim.Adam(network.parameters(), lr=0.002)
-    for epoch in range(12):
+    for epoch in range(epochs):
         for idx in torch.randperm(len(mix)).split(8):
             mask = network(mix[idx], speaker[idx], raw[idx] if network.guided else None)
             # Complex error includes phase. Quiet bins cannot dominate the loss.
-            loss = (mask * mix[idx] - wanted[idx]).abs().mean()
+            if selective:
+                loss = suppression_loss(mask, mix[idx], wanted[idx])
+            else:
+                loss = (mask * mix[idx] - wanted[idx]).abs().mean()
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -67,7 +88,7 @@ def train(network, batch):
 
 
 @torch.no_grad()
-def evaluate(data, models, networks, listen=False, absent_voice=None):
+def evaluate(data, models, networks, listen=False, absent_voice=None, out=OUT):
     mix, voice, raw = (x[None] for x in inputs(data, models))
     masks = {'projection': prior(mix, raw)}
     for name, network in networks.items():
@@ -82,8 +103,8 @@ def evaluate(data, models, networks, listen=False, absent_voice=None):
     if listen:
         outputs['ideal'] = parts[[0, 1, 3, 4]].sum(axis=0)
         for name, samples in outputs.items():
-            write_pcm(OUT / (name + '.wav'), samples)
-        return {key: measure(parts, outputs[key]) for key in ('regular', 'direct', 'guided')}
+            write_pcm(out / (name + '.wav'), samples)
+        return {key: measure(parts, outputs[key]) for key in ('regular', *networks)}
     return {key: score(parts, samples) for key, samples in outputs.items()}
 
 
