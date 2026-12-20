@@ -72,6 +72,12 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     }
     assert.equal(await audio('state().lookaheadMs'), 0);
     if (ahead) await selectDelay();
+    const wide = process.argv.includes('--wide');
+    assert.equal(await audio('state().wide'), false);
+    if (wide) {
+        await click('#wide');
+        await until(() => audio('state().wide'), 'Cannot enable wider filter');
+    }
     if (strictCC) {
         await click('#voice-cc');
         await until(() => audio('state().voiceCC'), 'Cannot enable CC');
@@ -86,6 +92,7 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
         console.log(await audio('state()'));
         throw e;
     }
+    assert.equal(await audio('session.filter.wide'), wide, 'Helper chose the wrong converter');
     if (ahead) {
         await until(overlay, 'Missing delayed video');
         assert.equal(await page.locator('canvas[data-com-mute-delay]').getAttribute('data-com-mute-delay'), String(delayMs));
@@ -142,6 +149,16 @@ module.exports = async function testFilter({ page, audio, popup, click, until, s
     })()`);
     const name = strictCC ? 'strict.f32' : delayMs === 1000 ? 'one_second.f32' : ahead ? 'lookahead.f32' : 'brave.f32';
     fs.writeFileSync(path.join(folder, name), Buffer.from(data, 'base64'));
+    if (wide) {
+        for (const enabled of [false, true]) {
+            await click('#wide');
+            await until(() => audio('state().filtering && state().wide === ' + enabled +
+                ' && session.filter.wide === ' + enabled), 'Converter switch failed', 10000);
+            assert.equal(await audio('state().muteId'), 3);
+            assert.equal(await audio('state().lookaheadMs'), delayMs);
+        }
+        console.log('PASS: switching converters kept Voice 3 selected');
+    }
     if (process.argv.includes('--soak')) {
         // Exercise a sustained stream with the popup closed. Do not record these repeats.
         await closePopup();

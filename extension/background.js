@@ -86,6 +86,7 @@ async function handle({ type, data }) {
         case 'toggle-mute':
         case 'set-lookahead':
         case 'set-strict':
+        case 'set-wide':
         case 'set-voice-cc':
         case 'mute-voice':
         case 'reset-voices':

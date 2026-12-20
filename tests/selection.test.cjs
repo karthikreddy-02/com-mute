@@ -56,11 +56,18 @@ test('Never silently replace a selection or reapply it after explicit Unmute', a
         }}
     }`, env);
     const voice = (id, muted) => env.command({ type: 'mute-voice', data: { id, muted } });
+    assert.equal(env.state().wide, false);
+    const wider = await env.command({ type: 'set-wide', data: true });
+    assert.equal(wider.wide, true);
+    assert.equal(wider.filterId, null);
     const delay = data => env.command({ type: 'set-lookahead', data });
     await assert.rejects(delay(1234), /Unsupported playback delay/);
     for (const ms of [768, 1000, 0]) assert.equal((await delay(ms)).lookaheadMs, ms);
     const initial = await voice(1, true);
     assert.ok(initial.voices[0].muted && initial.filterError);
+    const standard = await env.command({ type: 'set-wide', data: false });
+    assert.equal(standard.wide, false);
+    assert.equal(standard.muteId, 1);
     assert.equal(timers.size, 1);
     const retry = [...timers][0];
     await assert.rejects(voice(2, true), /Unmute Voice 1/);

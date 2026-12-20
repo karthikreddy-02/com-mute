@@ -21,17 +21,52 @@ BLOCK = 640  # 40 ms at 16 kHz. The browser sends 3x this at 48 kHz.
 HOP = 128
 WINDOW = 512
 OVERLAP = WINDOW - HOP
-TAPS = 61
-# Two linear-phase filters and the separator each delay the returned estimate.
-LAG_48K = TAPS - 1 + 3 * OVERLAP
 STEP_BLOCKS = 8  # One identity decision per 320 ms
 FUTURE_BLOCKS = 2 * STEP_BLOCKS
 
 
-def lowpass():
-    cutoff = 7400 / 48000
-    kernel = np.sinc(2 * cutoff * (np.arange(TAPS) - (TAPS - 1) / 2)) * np.hanning(TAPS)
+def lowpass(wide=False):
+    if wide:
+        # Keep speech through 7.6 kHz. One hop of delay in each direction
+        # puts the separator and converters together at exactly 40 ms.
+        half = 3 * HOP
+        window = np.kaiser(2 * half + 1, 8.6)
+        cutoff = 7800
+    else:
+        # Preserve the original response and timing for existing sessions.
+        half, window, cutoff = 30, np.hanning(61), 7400
+    kernel = np.sinc(2 * cutoff / 48000 * np.arange(-half, half + 1)) * window
     return (kernel / kernel.sum()).astype('f')
+
+
+class AudioConverter:
+    """Keep each direction on the browser clock, including across block boundaries."""
+
+    def __init__(self, wide=False):
+        self.kernel = lowpass(wide)
+        self.down = np.zeros(len(self.kernel) - 1, 'f')
+        self.up = np.zeros_like(self.down)
+        # Each symmetric filter delays audio by half its order at 48 kHz.
+        self.lag = len(self.kernel) - 1
+
+    def to_model(self, mono):
+        if mono.shape != (BLOCK * 3,) or not np.isfinite(mono).all():
+            raise ValueError('Invalid input block')
+        full = np.concatenate((self.down, mono))
+        self.down[:] = full[-self.lag:]
+        return np.convolve(full, self.kernel, mode='valid')[::3]
+
+    def to_browser(self, selected):
+        if selected.shape != (BLOCK,):
+            raise ValueError('Invalid voice block')
+        expanded = np.zeros(BLOCK * 3, 'f')
+        expanded[::3] = selected * 3
+        full = np.concatenate((self.up, expanded))
+        self.up[:] = full[-self.lag:]
+        estimate = np.convolve(full, self.kernel, mode='valid')
+        if not np.isfinite(estimate).all():
+            raise ValueError('Invalid model output')
+        return estimate
 
 
 class Models:
@@ -59,7 +94,9 @@ class Models:
 class VoiceFilter:
     """Estimate one voice from a mixture with only past and current samples."""
 
-    def __init__(self, models, reference):
+    delay_blocks = 0
+
+    def __init__(self, models, reference, *, wide=False):
         if reference.shape != (3 * RATE,) or not np.isfinite(reference).all():
             raise ValueError('Expected three seconds of mono speech')
         if np.mean(reference ** 2) < 1e-9:
@@ -79,10 +116,12 @@ class VoiceFilter:
         self.c = np.zeros_like(self.h)
         self.previous = np.zeros(OVERLAP, 'f')
         self.tail = np.zeros(OVERLAP, 'f')
-        self.kernel = lowpass()
-        self.down = np.zeros(TAPS - 1, 'f')
-        self.up = np.zeros(TAPS - 1, 'f')
+        self.converter = AudioConverter(wide)
         self.quiet_blocks = 0
+
+    @property
+    def lag_48k(self):
+        return self.converter.lag + 3 * OVERLAP + self.delay_blocks * 3 * BLOCK
 
     def reset_context(self):
         # Drop the previous scene's speaker dynamics, not the enrolled voice.
@@ -131,11 +170,13 @@ class VoiceFilter:
         voice[128:] *= gain
 
     def estimate(self, mono):
-        if mono.shape != (BLOCK * 3,) or not np.isfinite(mono).all():
-            raise ValueError('Invalid input block')
-        full = np.concatenate((self.down, mono))
-        self.down = full[-(TAPS - 1):]
-        audio = np.convolve(full, self.kernel, mode='valid')[::3]
+        audio = self.converter.to_model(mono)
+        return self.converter.to_browser(self.separate(audio))
+
+    def separate(self, audio):
+        """Process one 16 kHz block. The browser subtracts the returned voice."""
+        if audio.shape != (BLOCK,) or not np.isfinite(audio).all():
+            raise ValueError('Invalid model input')
         self.quiet_blocks = self.quiet_blocks + 1 if np.mean(audio ** 2) < 1e-8 else 0
         if self.quiet_blocks == STEP_BLOCKS:
             self.reset_context()
@@ -159,14 +200,7 @@ class VoiceFilter:
         # the captioner nor the strict mute needs the original soundtrack.
         self.selected = voice[:BLOCK]
         self.detected = bool(np.mean(self.selected ** 2) > self.reference_power * 0.012)
-        upsampled = np.zeros_like(mono)
-        upsampled[::3] = voice[:BLOCK] * 3
-        stream = np.concatenate((self.up, upsampled))
-        self.up = stream[-(TAPS - 1):]
-        estimate = np.convolve(stream, self.kernel, mode='valid')
-        if not np.isfinite(estimate).all():
-            raise ValueError('Invalid model output')
-        return estimate
+        return self.selected
 
 
 class LookaheadFilter(VoiceFilter):
@@ -176,8 +210,8 @@ class LookaheadFilter(VoiceFilter):
     future_blocks = FUTURE_BLOCKS
     check_step = STEP_BLOCKS
 
-    def __init__(self, models, reference):
-        super().__init__(models, reference)
+    def __init__(self, models, reference, *, wide=False):
+        super().__init__(models, reference, wide=wide)
         self.history = deque(maxlen=STEP_BLOCKS + self.future_blocks)
         self.waiting = deque()
 
@@ -236,8 +270,8 @@ class OneSecondFilter(LookaheadFilter):
     future_blocks = 20
     check_step = 2
 
-    def __init__(self, models, reference):
-        super().__init__(models, reference)
+    def __init__(self, models, reference, *, wide=False):
+        super().__init__(models, reference, wide=wide)
         self.cuts = deque()
 
     def reset_checks(self):
@@ -294,15 +328,14 @@ def serve():
         if processor is None and message['type'] == 'enroll':
             ahead = message.get('lookahead') is True
             delayed = OneSecondFilter if message.get('lookaheadMs') == 1000 else LookaheadFilter
-            processor = (delayed if ahead else VoiceFilter)(Models(), pcm)
-            delay_blocks = processor.delay_blocks if ahead else 0
-            lag = LAG_48K + delay_blocks * 3 * BLOCK
-            send({'type': 'ready', 'lag': lag, 'lookahead': ahead,
-                  'voiceCC': cc_available, 'strict': True})
+            wide = message.get('wide') is True
+            processor = (delayed if ahead else VoiceFilter)(Models(), pcm, wide=wide)
+            send({'type': 'ready', 'lag': processor.lag_48k, 'lookahead': ahead,
+                  'voiceCC': cc_available, 'strict': True, 'wide': wide})
         elif processor and message['type'] == 'audio' and message['seq'] == expected:
             if message.get('newClip') is True:
                 processor.reset_context()
-                skip_cc = delay_blocks + 1
+                skip_cc = processor.delay_blocks + 1
             estimate = processor.estimate(pcm)
             payload = base64.b64encode(estimate.astype('<f4').tobytes()).decode('ascii')
             reply = {'type': 'estimate', 'seq': expected, 'pcm': payload,

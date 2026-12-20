@@ -183,6 +183,7 @@ function startPicture(s, f, attempt = 0) {
 async function routeFilter(s, f, message) {
     f.supportsCC = !!message.voiceCC;
     f.supportsStrict = !!message.strict;
+    f.wide = !!message.wide;
     const lag = message.lag;
     const extra = f.delayBlocks * 1920;
     if (!!message.lookahead !== !!f.lookaheadMs || !Number.isInteger(lag) ||

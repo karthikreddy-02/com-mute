@@ -57,6 +57,12 @@ test('Align stereo samples after ring wrap in regular mode', () => verifyStereo(
 test('Align stereo samples after ring wrap in lookahead mode', () => verifyStereo(31932, 36864));
 test('Align stereo samples after ring wrap with a one-second delay', () => verifyStereo(41532, 48000));
 
+test('Align the full-block converter delay in every playback mode', () => {
+    verifyStereo(1920, 6144);
+    verifyStereo(32640, 36864);
+    verifyStereo(42240, 48000);
+});
+
 test('Strict mute zeros both channels only near detected speech and releases after gaps', () => {
     const { messages, send, tick } = processor(0);
     send({ strict: true });

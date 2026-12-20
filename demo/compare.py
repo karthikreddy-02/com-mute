@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'native'))
-from host import Models, VoiceFilter, BLOCK, LAG_48K, lowpass
+from host import Models, VoiceFilter, BLOCK, lowpass
 
 RATE = 16000
 TARGET = '2277-149896-0005'
@@ -57,10 +57,10 @@ def make_scene(directory):
     return stems, reference
 
 
-def upsample(mono):
+def upsample(mono, kernel=None):
     raw = np.zeros(len(mono) * 3, 'f')
     raw[::3] = mono * 3
-    return np.convolve(raw, lowpass(), mode='same')
+    return np.convolve(raw, lowpass() if kernel is None else kernel, mode='same')
 
 
 def render(models, reference, mixture):
@@ -72,12 +72,13 @@ def render_filter(processor, mixture):
     predictions = []
     times = []
     size = BLOCK * 3
-    padded = np.pad(x, (0, size * 2))
-    for i in range(0, len(x) + LAG_48K, size):
+    lag = processor.lag_48k
+    padded = np.pad(x, (0, lag + size))
+    for i in range(0, len(x) + lag, size):
         before = time.perf_counter()
         predictions.append(processor.estimate(padded[i:i + size]))
         times.append(1000 * (time.perf_counter() - before))
-    estimate = np.concatenate(predictions)[LAG_48K:LAG_48K + len(x)]
+    estimate = np.concatenate(predictions)[lag:lag + len(x)]
     return (x - 0.94 * estimate)[::3], times
 
 

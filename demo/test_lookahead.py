@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 from compare import RATE
-from host import BLOCK, FUTURE_BLOCKS, LAG_48K, STEP_BLOCKS, LookaheadFilter, OneSecondFilter, VoiceFilter
+from host import BLOCK, FUTURE_BLOCKS, STEP_BLOCKS, LookaheadFilter, OneSecondFilter, VoiceFilter
 
 
 class Inline:
@@ -41,7 +41,7 @@ class LookaheadTests(unittest.TestCase):
             np.testing.assert_array_equal(voice, max(0, i - 21))
             self.assertLessEqual(len(processor.waiting), 21)
             self.assertLessEqual(len(processor.history), 28)
-        self.assertEqual(processor.delay_blocks * 3 * BLOCK + LAG_48K, 41532)
+        self.assertEqual(processor.lag_48k, 41532)
         self.assertEqual(len(models.windows), 31)
         for i, window in enumerate(models.windows):
             end = 20 + 2 * i
@@ -126,7 +126,7 @@ class LookaheadTests(unittest.TestCase):
             last = 16 + index * 8
             expected = np.repeat(np.arange(max(1, last - 23), last + 1), BLOCK)
             np.testing.assert_array_equal(window, expected)
-        self.assertEqual(FUTURE_BLOCKS * 3 * BLOCK + LAG_48K, 31932)
+        self.assertEqual(processor.lag_48k, 31932)
 
     def test_silence_is_safe_and_missing_match_preserves_other_speaker(self):
         models = FakeModels()

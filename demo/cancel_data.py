@@ -5,7 +5,7 @@ import tarfile
 
 import numpy as np
 
-from compare import (ROOT, RATE, LAG_48K, Models, VoiceFilter, make_scene, normalize,
+from compare import (ROOT, RATE, Models, VoiceFilter, make_scene, normalize,
                      read_pcm, render_filter, upsample)
 from prepare import convert, fetch
 
@@ -60,8 +60,9 @@ def cache_example(models, name, ref, parts, ids):
     processor = FrozenFilter(models, ref)
     baseline, _ = render_filter(processor, original)
     # compare.upsample uses a centered filter. Undo only the remaining group delay.
-    lag = LAG_48K - (len(processor.kernel) - 1) // 2
-    raw = upsample(np.concatenate(processor.blocks_raw))[lag:lag + len(original) * 3:3]
+    lag = processor.lag_48k - processor.converter.lag // 2
+    raw = upsample(np.concatenate(processor.blocks_raw), processor.converter.kernel)
+    raw = raw[lag:lag + len(original) * 3:3]
     np.savez(CACHE / (name + '.npz'), parts=parts, baseline=baseline, raw=raw, ids=ids,
              reference=ref)
 

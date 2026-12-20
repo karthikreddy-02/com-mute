@@ -7,10 +7,10 @@ import numpy as np
 
 from cancel_data import LENGTH, SOURCES, examples
 from check_pairs import PAIRS
-from compare import (BLOCK, LAG_48K, RATE, ROOT, Models, VoiceFilter, db,
+from compare import (BLOCK, RATE, ROOT, Models, VoiceFilter, db,
                      make_scene, normalize, read_pcm, upsample)
 from evaluate_cancel import score
-from host import LookaheadFilter, OneSecondFilter, TAPS
+from host import LookaheadFilter, OneSecondFilter, STEP_BLOCKS
 
 MODES = {'regular': VoiceFilter, 'lookahead': LookaheadFilter, 'one_second': OneSecondFilter}
 TURN = 30 * BLOCK  # 1.2 seconds
@@ -58,29 +58,32 @@ def scenes():
     yield 'demo', ref[:LENGTH], parts, ['2277', '2086', '2035', '777']
 
 
-def compare(models, ref, parts):
+def compare(models, ref, parts, *, wide=False):
     mixture = parts.sum(axis=0)
-    processors = {key: cls(models, ref) for key, cls in MODES.items()}
+    processors = {key: cls(models, ref, wide=wide) for key, cls in MODES.items()}
     outputs = {key: [] for key in MODES}
     # Share a single frozen separator pass. Each mode gets its own copy of
     # every pre-gain block and can see only the samples in its own queue.
     def process(block):
         for key, processor in processors.items():
+            # The live helper resets identity history on silence, including
+            # silence while flushing the last queued estimates of a clip.
+            processor.quiet_blocks = source.quiet_blocks
+            if processor.quiet_blocks == STEP_BLOCKS:
+                processor.reset_checks()
             voice = block.copy()
             processor.protect_other_sounds(voice)
-            outputs[key].append(voice)
+            outputs[key].append(processor.converter.to_browser(voice))
 
-    source = VoiceFilter(models, ref)
+    source = VoiceFilter(models, ref, wide=wide)
     source.protect_other_sounds = process
     pad = (OneSecondFilter.delay_blocks + 2) * BLOCK * 3
     audio = np.pad(upsample(mixture), (0, pad))
     for block in audio.reshape(-1, 3 * BLOCK):
-        source.estimate(block)
+        source.separate(source.converter.to_model(block))
     for key, processor in processors.items():
-        # upsample() centers its filter, so only the input filter and
-        # separator lag remain after removing the intentional delay.
-        start = LAG_48K - (TAPS - 1) // 2 + getattr(processor, 'delay_blocks', 0) * 3 * BLOCK
-        selected = upsample(np.concatenate(outputs[key]))[start:start + len(mixture) * 3:3]
+        start = processor.lag_48k
+        selected = np.concatenate(outputs[key])[start:start + len(mixture) * 3:3]
         yield key, mixture - 0.94 * selected
 
 

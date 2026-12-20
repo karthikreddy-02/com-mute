@@ -6,8 +6,10 @@ function state() {
     return { running: true, tabId, muted, analysis, speaking, current,
         muteId, shortsOrigin,
         lookaheadMs: session.lookaheadMs || 0,
-        strict: !!session.strict, voiceCC: !!session.voiceCC,
+        strict: !!session.strict, wide: !!session.wide, voiceCC: !!session.voiceCC,
         optionError: session.filter?.ccError ||
+            (session.wide && session.filter?.active && !session.filter.wide
+                ? 'Update the Mac helper to use the wider filter.' : null) ||
             (session.strict && session.filter?.active && !session.filter.supportsStrict
                 ? 'Update the Mac helper to use strict mute.' : null),
         filterId: session.filter?.id || null, filtering: !!session.filter?.active,
@@ -176,7 +178,7 @@ async function startAnalysis(s) {
             if (!s.filter || s.filter.id !== data.id) return;
             if (!data.reference) return filterFailed(s, s.filter, 'Wait for more speech and retry.');
             try {
-                s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference),
+                s.filter.port.postMessage({ type: 'enroll', pcm: encodePcm(data.reference), wide: !!s.wide,
                     lookahead: !!s.filter.lookaheadMs, lookaheadMs: s.filter.lookaheadMs });
             } catch {
                 filterFailed(s, s.filter, 'Helper disconnected.');
@@ -249,6 +251,12 @@ async function command({ type, data }) {
     if (type === 'set-strict') {
         s.strict = Boolean(data);
         s.filter?.node?.port.postMessage({ strict: s.strict });
+    }
+    if (type === 'set-wide' && !!s.wide !== Boolean(data)) {
+        // Conversion changes the sample delay. Start a new helper and mixer
+        // for the same voice so queued estimates keep their own clock.
+        s.wide = Boolean(data);
+        if (s.muteId) selectVoice(s, s.muteId);
     }
     if (type === 'set-voice-cc') {
         s.voiceCC = Boolean(data);
