@@ -1,0 +1,2864 @@
+{
+  "training": {
+    "parameters": 527364,
+    "epoch": 8,
+    "train_ids": [
+      "1487",
+      "4054",
+      "5304",
+      "5746"
+    ],
+    "valid_ids": [
+      "5935",
+      "8459"
+    ],
+    "history": [
+      {
+        "epoch": 0,
+        "validation_loss": -6.142662167549133
+      },
+      {
+        "epoch": 1,
+        "training_loss": -3.1288668562968573,
+        "validation_loss": -6.276601076126099
+      },
+      {
+        "epoch": 2,
+        "training_loss": -3.3570422430833182,
+        "validation_loss": -6.488406181335449
+      },
+      {
+        "epoch": 3,
+        "training_loss": -3.5352590580781302,
+        "validation_loss": -6.562471032142639
+      },
+      {
+        "epoch": 4,
+        "training_loss": -3.627150744199753,
+        "validation_loss": -6.612069010734558
+      },
+      {
+        "epoch": 5,
+        "training_loss": -3.70602052907149,
+        "validation_loss": -6.639281630516052
+      },
+      {
+        "epoch": 6,
+        "training_loss": -3.757437606652578,
+        "validation_loss": -6.65840470790863
+      },
+      {
+        "epoch": 7,
+        "training_loss": -3.7900956819454827,
+        "validation_loss": -6.662575960159302
+      },
+      {
+        "epoch": 8,
+        "training_loss": -3.8092760195334754,
+        "validation_loss": -6.669244885444641
+      }
+    ]
+  },
+  "test_readers": [
+    "1320",
+    "2094",
+    "260",
+    "3575",
+    "5639",
+    "6930",
+    "7127",
+    "7729"
+  ],
+  "max_pretrained_difference": 2.0135194063186646e-05,
+  "overlap_seconds": 67.78,
+  "simultaneous": {
+    "input": {
+      "mean_sdr": -0.594,
+      "mean_sdr_improvement": 0.0,
+      "mean_si_sdr": -0.617,
+      "median_other_loss": 0.0,
+      "median_target_reduction": 0.0,
+      "passes": 0
+    },
+    "pretrained": {
+      "mean_sdr": 7.227,
+      "mean_sdr_improvement": 7.82,
+      "mean_si_sdr": 5.541,
+      "median_other_loss": 0.993,
+      "median_target_reduction": 25.043,
+      "passes": 22,
+      "two_way_selection": 28
+    },
+    "tuned": {
+      "mean_sdr": 7.752,
+      "mean_sdr_improvement": 8.346,
+      "mean_si_sdr": 6.367,
+      "median_other_loss": 1.384,
+      "median_target_reduction": 20.031,
+      "passes": 19,
+      "two_way_selection": 28
+    }
+  },
+  "whole_clips": {
+    "F": {
+      "input": {
+        "mean_sdr": -0.654,
+        "mean_sdr_improvement": 0.0,
+        "mean_si_sdr": -0.673,
+        "median_other_loss": 0.0,
+        "median_target_reduction": 0.0,
+        "passes": 0
+      },
+      "pretrained": {
+        "mean_sdr": 7.045,
+        "mean_sdr_improvement": 7.699,
+        "mean_si_sdr": 5.292,
+        "median_other_loss": 0.971,
+        "median_target_reduction": 25.033,
+        "passes": 23
+      },
+      "tuned": {
+        "mean_sdr": 7.609,
+        "mean_sdr_improvement": 8.263,
+        "mean_si_sdr": 6.18,
+        "median_other_loss": 1.36,
+        "median_target_reduction": 20.304,
+        "passes": 22
+      }
+    },
+    "D": {
+      "input": {
+        "mean_sdr": 5.873,
+        "mean_sdr_improvement": 0.0,
+        "mean_si_sdr": 5.884,
+        "median_other_loss": 0.0
+      },
+      "pretrained": {
+        "mean_sdr": 5.755,
+        "mean_sdr_improvement": -0.118,
+        "mean_si_sdr": 4.068,
+        "median_other_loss": 0.439
+      },
+      "tuned": {
+        "mean_sdr": 7.142,
+        "mean_sdr_improvement": 1.268,
+        "mean_si_sdr": 5.522,
+        "median_other_loss": 1.249
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "F00",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 2.7079825840268974,
+          "si_sdr": 2.6729682101061054,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.668177374550487,
+          "si_sdr": 2.920638917066442,
+          "target_reduction": 25.268302078818206,
+          "other_loss": 2.9808204788675163
+        },
+        "tuned": {
+          "sdr": 5.861133066877125,
+          "si_sdr": 4.589152823162714,
+          "target_reduction": 20.98862388311893,
+          "other_loss": 2.9748865185898654
+        }
+      },
+      "seconds": 2.06,
+      "both": {
+        "input": {
+          "sdr": 3.3226798092624894,
+          "si_sdr": 3.288046745921547,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.800641291686539,
+          "si_sdr": 3.0776827781387865,
+          "target_reduction": 25.68954095858297,
+          "other_loss": 3.1185296838758116
+        },
+        "tuned": {
+          "sdr": 5.813911612958176,
+          "si_sdr": 4.540689721654782,
+          "target_reduction": 20.804908363372206,
+          "other_loss": 3.0885443886859045
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -4.2376671663707075,
+          "si_sdr": -4.342173311981627,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.658999027431333,
+          "si_sdr": 6.0090679732286745,
+          "target_reduction": 29.19136609198329,
+          "other_loss": 0.8072355835341861
+        },
+        "tuned": {
+          "sdr": 8.032346451115384,
+          "si_sdr": 7.336968935357026,
+          "target_reduction": 27.3274142555444,
+          "other_loss": 1.1051591933485267
+        }
+      }
+    },
+    {
+      "case": "F01",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -4.873018345977143,
+          "si_sdr": -4.827884855471875,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.584136483857906,
+          "si_sdr": 3.5082171105891065,
+          "target_reduction": 27.133303784026776,
+          "other_loss": 1.3553699367700023
+        },
+        "tuned": {
+          "sdr": 5.732666759880574,
+          "si_sdr": 4.623365177379224,
+          "target_reduction": 19.046817845987007,
+          "other_loss": 1.6040078216614206
+        }
+      },
+      "seconds": 2.1,
+      "both": {
+        "input": {
+          "sdr": -3.0542115104553673,
+          "si_sdr": -3.0004130802516986,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.028751310866677,
+          "si_sdr": 3.9680653712251646,
+          "target_reduction": 20.1989629880959,
+          "other_loss": 1.3873096972369068
+        },
+        "tuned": {
+          "sdr": 6.007469287970688,
+          "si_sdr": 4.924765819304901,
+          "target_reduction": 16.34018505165318,
+          "other_loss": 1.6276973382737878
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 1.7253868453867536,
+          "si_sdr": 1.612863979334211,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.026496389871549,
+          "si_sdr": 6.266687699943033,
+          "target_reduction": 21.939278833637147,
+          "other_loss": 0.9514529261235588
+        },
+        "tuned": {
+          "sdr": 7.769354114324447,
+          "si_sdr": 6.976902752893284,
+          "target_reduction": 16.971663175894086,
+          "other_loss": 1.5813478754984136
+        }
+      }
+    },
+    {
+      "case": "F02",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -0.0796158735226548,
+          "si_sdr": 0.11390977426776554,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.650833154514852,
+          "si_sdr": 3.1820028036876606,
+          "target_reduction": 9.26829358588227,
+          "other_loss": 2.1788311210391744
+        },
+        "tuned": {
+          "sdr": 5.108767520422022,
+          "si_sdr": 3.533140258338653,
+          "target_reduction": 9.827995708256,
+          "other_loss": 2.9109184876283956
+        }
+      },
+      "seconds": 2.34,
+      "both": {
+        "input": {
+          "sdr": 0.34785377957903263,
+          "si_sdr": 0.540716229455353,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.051783341712063,
+          "si_sdr": 3.6513232728129013,
+          "target_reduction": 9.257972309912976,
+          "other_loss": 2.170087122544941
+        },
+        "tuned": {
+          "sdr": 5.405740141218185,
+          "si_sdr": 3.933978202752908,
+          "target_reduction": 9.824005616306405,
+          "other_loss": 2.903199309607787
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -1.5199088020865246,
+          "si_sdr": -1.2671962451573089,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.039927065775838,
+          "si_sdr": 4.384271880542058,
+          "target_reduction": 15.485860501451914,
+          "other_loss": 0.8074361396497555
+        },
+        "tuned": {
+          "sdr": 5.683468895615066,
+          "si_sdr": 4.814927777515994,
+          "target_reduction": 14.384932486099181,
+          "other_loss": 1.1659448485930295
+        }
+      }
+    },
+    {
+      "case": "F03",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 2.330002768705019,
+          "si_sdr": 2.4075945613818783,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.449487230963474,
+          "si_sdr": 7.782343776111426,
+          "target_reduction": 18.059007610397487,
+          "other_loss": 1.2704625866765222
+        },
+        "tuned": {
+          "sdr": 8.45496116957736,
+          "si_sdr": 7.875072759965354,
+          "target_reduction": 15.6130106990842,
+          "other_loss": 1.8084811833475611
+        }
+      },
+      "seconds": 1.84,
+      "both": {
+        "input": {
+          "sdr": 1.7542869866577484,
+          "si_sdr": 1.864377870772049,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.392736518954159,
+          "si_sdr": 6.53008533127191,
+          "target_reduction": 16.12814997507757,
+          "other_loss": 1.5810596896964138
+        },
+        "tuned": {
+          "sdr": 7.531081424839306,
+          "si_sdr": 6.724530915328342,
+          "target_reduction": 14.61208766438003,
+          "other_loss": 2.0460569323072013
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -2.5112443663127335,
+          "si_sdr": -2.36889937511243,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.685608159506327,
+          "si_sdr": 4.318838622416296,
+          "target_reduction": 32.59664210984072,
+          "other_loss": 2.680325518960312
+        },
+        "tuned": {
+          "sdr": 5.961063587830066,
+          "si_sdr": 4.740598043281608,
+          "target_reduction": 20.726216762004917,
+          "other_loss": 2.9903196031165273
+        }
+      }
+    },
+    {
+      "case": "F04",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 2.6075139346485106,
+          "si_sdr": 2.663892949864291,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 12.42963501825158,
+          "si_sdr": 12.194850769820293,
+          "target_reduction": 19.448771740820284,
+          "other_loss": 0.36960130582938483
+        },
+        "tuned": {
+          "sdr": 13.528190017207812,
+          "si_sdr": 13.45486734752277,
+          "target_reduction": 25.394000037622504,
+          "other_loss": 0.6963218097377624
+        }
+      },
+      "seconds": 1.76,
+      "both": {
+        "input": {
+          "sdr": 2.3215768963603787,
+          "si_sdr": 2.4136918757616845,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.87234790799689,
+          "si_sdr": 11.598666425091608,
+          "target_reduction": 16.880580475369797,
+          "other_loss": 0.45926277984651254
+        },
+        "tuned": {
+          "sdr": 13.025877156743665,
+          "si_sdr": 12.930941794244688,
+          "target_reduction": 23.772040724496627,
+          "other_loss": 0.7786772484175077
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -2.649476672785107,
+          "si_sdr": -2.442328889638126,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.040879652771537,
+          "si_sdr": 10.698975824470542,
+          "target_reduction": 27.7835969565681,
+          "other_loss": 0.6080947384736486
+        },
+        "tuned": {
+          "sdr": 10.377370964326351,
+          "si_sdr": 10.510417300386038,
+          "target_reduction": 27.69529920129309,
+          "other_loss": 1.7461078541841055
+        }
+      }
+    },
+    {
+      "case": "F05",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 0.5984904880476389,
+          "si_sdr": 0.46169105894546103,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": -1.8781502291628815,
+          "si_sdr": -27.155566019291513,
+          "target_reduction": 3.0050476722002113,
+          "other_loss": 26.862229592943507
+        },
+        "tuned": {
+          "sdr": -1.159972562535903,
+          "si_sdr": -17.754382900643012,
+          "target_reduction": 3.886982384694424,
+          "other_loss": 20.05423036300276
+        }
+      },
+      "seconds": 1.74,
+      "both": {
+        "input": {
+          "sdr": 1.0515505805306635,
+          "si_sdr": 0.9015583824346158,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": -1.7743869095881226,
+          "si_sdr": -25.463981797390126,
+          "target_reduction": 2.5654902757127496,
+          "other_loss": 25.426643172895893
+        },
+        "tuned": {
+          "sdr": -1.0629202749522402,
+          "si_sdr": -17.07295912735709,
+          "target_reduction": 3.523354140964691,
+          "other_loss": 19.488228797942373
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -1.4880835555911598,
+          "si_sdr": -1.7105766299765923,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.991122780201355,
+          "si_sdr": 4.732386549069536,
+          "target_reduction": 29.540520290145338,
+          "other_loss": 2.433814603249255
+        },
+        "tuned": {
+          "sdr": 5.5917583004449085,
+          "si_sdr": 4.409585677442449,
+          "target_reduction": 20.8400790560152,
+          "other_loss": 3.7145635961280017
+        }
+      }
+    },
+    {
+      "case": "F06",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -4.8807583896337405,
+          "si_sdr": -5.061326163483334,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": -1.0870358058677507,
+          "si_sdr": -1.714926298186779,
+          "target_reduction": 7.7271799979394356,
+          "other_loss": 0.5880296084860268
+        },
+        "tuned": {
+          "sdr": 0.2948789195711233,
+          "si_sdr": -0.9785327775521103,
+          "target_reduction": 8.409420349126433,
+          "other_loss": 1.306589882580119
+        }
+      },
+      "seconds": 2.06,
+      "both": {
+        "input": {
+          "sdr": -3.500696701857675,
+          "si_sdr": -3.7121704398428323,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 0.2485207223461509,
+          "si_sdr": -0.37622476889028966,
+          "target_reduction": 8.241014965079897,
+          "other_loss": 0.5811468901021034
+        },
+        "tuned": {
+          "sdr": 1.593885352557217,
+          "si_sdr": 0.393564280421449,
+          "target_reduction": 8.931314281480919,
+          "other_loss": 1.253259808021644
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 1.9809458359164098,
+          "si_sdr": 1.8965953248725893,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.07412849320149,
+          "si_sdr": 8.751147885772173,
+          "target_reduction": 20.701885796805037,
+          "other_loss": 0.41071773413582474
+        },
+        "tuned": {
+          "sdr": 9.757299854019113,
+          "si_sdr": 9.273785789112683,
+          "target_reduction": 18.057864928607955,
+          "other_loss": 1.0348859372253425
+        }
+      }
+    },
+    {
+      "case": "F07",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -3.7843199801372505,
+          "si_sdr": -3.9381731468561205,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.022454181014632,
+          "si_sdr": 3.399610898376346,
+          "target_reduction": 20.674090244804418,
+          "other_loss": 2.9538560039175805
+        },
+        "tuned": {
+          "sdr": 5.113088317617076,
+          "si_sdr": 3.514209681745098,
+          "target_reduction": 16.526306209069684,
+          "other_loss": 3.113235122704379
+        }
+      },
+      "seconds": 2.48,
+      "both": {
+        "input": {
+          "sdr": -3.30863429422347,
+          "si_sdr": -3.4622930668107426,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.085381646872681,
+          "si_sdr": 3.486070580034601,
+          "target_reduction": 20.02313193056265,
+          "other_loss": 2.947065252909227
+        },
+        "tuned": {
+          "sdr": 5.201728918821531,
+          "si_sdr": 3.6410771212024997,
+          "target_reduction": 16.23395046636726,
+          "other_loss": 3.106106201913781
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 3.120906393400378,
+          "si_sdr": 3.020756300527396,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.179381119660952,
+          "si_sdr": 9.746981446949807,
+          "target_reduction": 16.7130937192577,
+          "other_loss": 0.9441227148130973
+        },
+        "tuned": {
+          "sdr": 10.054007369565863,
+          "si_sdr": 9.753657580676036,
+          "target_reduction": 14.455230685075707,
+          "other_loss": 1.3622017385188592
+        }
+      }
+    },
+    {
+      "case": "F08",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 3.41161515356057,
+          "si_sdr": 3.4389865839840015,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.130871914320615,
+          "si_sdr": 9.710015254634625,
+          "target_reduction": 14.735658962775378,
+          "other_loss": 0.6987655748774113
+        },
+        "tuned": {
+          "sdr": 10.396443272746067,
+          "si_sdr": 10.066597954567637,
+          "target_reduction": 13.647057332019767,
+          "other_loss": 1.1990931248931815
+        }
+      },
+      "seconds": 1.66,
+      "both": {
+        "input": {
+          "sdr": 3.9261651139167824,
+          "si_sdr": 3.959133978439699,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.87677688910897,
+          "si_sdr": 9.420618527787036,
+          "target_reduction": 11.69305155484733,
+          "other_loss": 0.7874515975705526
+        },
+        "tuned": {
+          "sdr": 9.97945461746374,
+          "si_sdr": 9.61046707935165,
+          "target_reduction": 11.55355981319885,
+          "other_loss": 1.318248394479631
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -4.30223271471723,
+          "si_sdr": -4.226709460440569,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.978947573091485,
+          "si_sdr": 2.1724436901163138,
+          "target_reduction": 23.616386172094757,
+          "other_loss": 2.6110534020191762
+        },
+        "tuned": {
+          "sdr": 4.693337103187218,
+          "si_sdr": 2.9474976026160244,
+          "target_reduction": 18.011165555204677,
+          "other_loss": 3.0301498179627204
+        }
+      }
+    },
+    {
+      "case": "F09",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -0.5772090881531132,
+          "si_sdr": -0.6263641860889948,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.070282610798829,
+          "si_sdr": 6.285789188281816,
+          "target_reduction": 15.570436474063136,
+          "other_loss": 1.1154941419258504
+        },
+        "tuned": {
+          "sdr": 8.16034404010177,
+          "si_sdr": 7.459041569065005,
+          "target_reduction": 16.415067359630275,
+          "other_loss": 1.651518637927798
+        }
+      },
+      "seconds": 2.48,
+      "both": {
+        "input": {
+          "sdr": -0.47351868192663765,
+          "si_sdr": -0.5248061774424442,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.178664334746036,
+          "si_sdr": 6.390558269984007,
+          "target_reduction": 15.412873099879148,
+          "other_loss": 1.1456579114010392
+        },
+        "tuned": {
+          "sdr": 8.23125584937523,
+          "si_sdr": 7.552570166205709,
+          "target_reduction": 16.36359260691642,
+          "other_loss": 1.6740154710840838
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 0.2823883030338674,
+          "si_sdr": 0.24076852168051882,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.906959963366649,
+          "si_sdr": 6.084811397067648,
+          "target_reduction": 23.379253559290397,
+          "other_loss": 2.7140011604560286
+        },
+        "tuned": {
+          "sdr": 6.069577201977533,
+          "si_sdr": 5.193850937009515,
+          "target_reduction": 19.045549140214234,
+          "other_loss": 3.5996573283120394
+        }
+      }
+    },
+    {
+      "case": "F10",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -4.294021668424885,
+          "si_sdr": -4.357540968865588,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.250661461405449,
+          "si_sdr": 2.554566644663343,
+          "target_reduction": 30.14147822176062,
+          "other_loss": 2.491376567673571
+        },
+        "tuned": {
+          "sdr": 5.200269510290822,
+          "si_sdr": 3.6524320639384404,
+          "target_reduction": 28.691804588369383,
+          "other_loss": 2.8644050334343065
+        }
+      },
+      "seconds": 2.26,
+      "both": {
+        "input": {
+          "sdr": -4.125508257486124,
+          "si_sdr": -4.151568916583362,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.793551068738939,
+          "si_sdr": 3.274972926564913,
+          "target_reduction": 30.218208861449476,
+          "other_loss": 2.337775734150233
+        },
+        "tuned": {
+          "sdr": 5.703601661894375,
+          "si_sdr": 4.344168405669093,
+          "target_reduction": 28.592643788713602,
+          "other_loss": 2.6906672214174954
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 2.955342374938446,
+          "si_sdr": 2.910907762928801,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.502193051126556,
+          "si_sdr": 8.040245277252826,
+          "target_reduction": 9.578137694682209,
+          "other_loss": 0.5843768633635871
+        },
+        "tuned": {
+          "sdr": 9.258538382020783,
+          "si_sdr": 8.72869082371309,
+          "target_reduction": 10.240685983290787,
+          "other_loss": 0.8832578985989376
+        }
+      }
+    },
+    {
+      "case": "F11",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -4.032127301104663,
+          "si_sdr": -4.243880249094353,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.984150078279364,
+          "si_sdr": 6.423405301655745,
+          "target_reduction": 28.049304885500362,
+          "other_loss": 0.6584903374340257
+        },
+        "tuned": {
+          "sdr": 7.728115074243361,
+          "si_sdr": 6.987554561868935,
+          "target_reduction": 28.087039064472936,
+          "other_loss": 1.128546432721972
+        }
+      },
+      "seconds": 1.2,
+      "both": {
+        "input": {
+          "sdr": -5.318738414937181,
+          "si_sdr": -5.687045860194695,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.146205882542205,
+          "si_sdr": 6.386899838175685,
+          "target_reduction": 28.913043322995694,
+          "other_loss": 1.0546296468647922
+        },
+        "tuned": {
+          "sdr": 7.839799839496084,
+          "si_sdr": 7.069745529763405,
+          "target_reduction": 27.95375002749156,
+          "other_loss": 1.343022163507373
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 4.734970680882849,
+          "si_sdr": 4.662100143994389,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 13.17240315419808,
+          "si_sdr": 12.959393502360053,
+          "target_reduction": 27.149531479043056,
+          "other_loss": 0.4047323016295298
+        },
+        "tuned": {
+          "sdr": 13.295796155854413,
+          "si_sdr": 13.136280835765529,
+          "target_reduction": 22.640798926810135,
+          "other_loss": 0.6175704800330866
+        }
+      }
+    },
+    {
+      "case": "F12",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -3.204846449187524,
+          "si_sdr": -3.466464052645233,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.169112842757795,
+          "si_sdr": 0.6122231499121904,
+          "target_reduction": 23.367149788079253,
+          "other_loss": 4.003156869156993
+        },
+        "tuned": {
+          "sdr": 3.8460842923129803,
+          "si_sdr": 1.5486856368189632,
+          "target_reduction": 19.72588466923303,
+          "other_loss": 4.299146587108488
+        }
+      },
+      "seconds": 2.7,
+      "both": {
+        "input": {
+          "sdr": -3.2140270964654913,
+          "si_sdr": -3.493623293253454,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.5783719077824427,
+          "si_sdr": 1.3343908837361589,
+          "target_reduction": 22.963631525197272,
+          "other_loss": 3.495835244628433
+        },
+        "tuned": {
+          "sdr": 4.236214890683289,
+          "si_sdr": 2.188897114114738,
+          "target_reduction": 19.575118519549214,
+          "other_loss": 3.8571919310305187
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 2.809206576108881,
+          "si_sdr": 2.664371095585082,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.030493419450108,
+          "si_sdr": 1.870224189407021,
+          "target_reduction": 13.018529101345397,
+          "other_loss": 4.723089474709215
+        },
+        "tuned": {
+          "sdr": 4.18306252676535,
+          "si_sdr": 2.3643072366523397,
+          "target_reduction": 13.320587027937815,
+          "other_loss": 5.348959277242287
+        }
+      }
+    },
+    {
+      "case": "F13",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 0.973609958569912,
+          "si_sdr": 0.9830927736650114,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 12.6422316503598,
+          "si_sdr": 12.436750838820487,
+          "target_reduction": 24.99798228850613,
+          "other_loss": 0.2894383579606941
+        },
+        "tuned": {
+          "sdr": 13.77368214210116,
+          "si_sdr": 13.605677544329515,
+          "target_reduction": 34.491094340097675,
+          "other_loss": 0.4822984038169106
+        }
+      },
+      "seconds": 2.24,
+      "both": {
+        "input": {
+          "sdr": 0.2916698348747298,
+          "si_sdr": 0.3054025911424244,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 12.046950020103628,
+          "si_sdr": 11.799614096426446,
+          "target_reduction": 25.20268862729968,
+          "other_loss": 0.36274423933200217
+        },
+        "tuned": {
+          "sdr": 13.061793077602697,
+          "si_sdr": 12.858290081407542,
+          "target_reduction": 34.30651210709071,
+          "other_loss": 0.5544148297218205
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -0.6217094283106752,
+          "si_sdr": -0.5927214076499951,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 12.331517347282759,
+          "si_sdr": 12.09864449250146,
+          "target_reduction": 27.107861493184487,
+          "other_loss": 0.35356550000309456
+        },
+        "tuned": {
+          "sdr": 13.26704617901407,
+          "si_sdr": 13.120056576498204,
+          "target_reduction": 27.41668991672173,
+          "other_loss": 0.6461485616497314
+        }
+      }
+    },
+    {
+      "case": "F14",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -3.198021906898252,
+          "si_sdr": -3.149824321971815,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.198066114908947,
+          "si_sdr": 7.763130825734419,
+          "target_reduction": 37.26215459658214,
+          "other_loss": 0.5359840953162865
+        },
+        "tuned": {
+          "sdr": 9.771867724402506,
+          "si_sdr": 9.319622037948239,
+          "target_reduction": 23.68451099138975,
+          "other_loss": 0.7240868556469687
+        }
+      },
+      "seconds": 2.68,
+      "both": {
+        "input": {
+          "sdr": -3.202683163381514,
+          "si_sdr": -3.147544785646803,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.359670076710847,
+          "si_sdr": 7.922894437687898,
+          "target_reduction": 44.223577935239604,
+          "other_loss": 0.5463555988539601
+        },
+        "tuned": {
+          "sdr": 9.905812182790768,
+          "si_sdr": 9.4609379566287,
+          "target_reduction": 24.396550311592136,
+          "other_loss": 0.731222366932992
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 2.796756722742331,
+          "si_sdr": 2.8539744359836194,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.884449788256326,
+          "si_sdr": 9.674992607073147,
+          "target_reduction": 16.323221405695044,
+          "other_loss": 0.2654863275458633
+        },
+        "tuned": {
+          "sdr": 9.701956058718945,
+          "si_sdr": 9.27586530454617,
+          "target_reduction": 13.946979472702438,
+          "other_loss": 0.6523144670009482
+        }
+      }
+    },
+    {
+      "case": "F15",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 3.6901766852531797,
+          "si_sdr": 3.6330959361900343,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.121969853922652,
+          "si_sdr": 8.610957785402329,
+          "target_reduction": 17.752105234306107,
+          "other_loss": 1.4577315136429
+        },
+        "tuned": {
+          "sdr": 8.549072691147005,
+          "si_sdr": 8.300205570031514,
+          "target_reduction": 16.008275899203497,
+          "other_loss": 2.2088186059537014
+        }
+      },
+      "seconds": 2.18,
+      "both": {
+        "input": {
+          "sdr": 4.09711097417649,
+          "si_sdr": 4.040315024064782,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.022670518428647,
+          "si_sdr": 9.624224208746604,
+          "target_reduction": 17.740574468392957,
+          "other_loss": 1.2075514086530004
+        },
+        "tuned": {
+          "sdr": 9.409884414138402,
+          "si_sdr": 9.320666835485804,
+          "target_reduction": 16.250321058300642,
+          "other_loss": 1.912450734373195
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -4.616125064977695,
+          "si_sdr": -4.772189979170825,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.98025522451863,
+          "si_sdr": 8.623464977138566,
+          "target_reduction": 25.845889821371095,
+          "other_loss": 0.45250257524490545
+        },
+        "tuned": {
+          "sdr": 9.52371756324176,
+          "si_sdr": 9.066168058611703,
+          "target_reduction": 34.53061544004723,
+          "other_loss": 0.6904917529381409
+        }
+      }
+    },
+    {
+      "case": "F16",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 0.10272193619235323,
+          "si_sdr": 0.00646291862167607,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.83322463624057,
+          "si_sdr": 11.542374737722163,
+          "target_reduction": 35.69846595465036,
+          "other_loss": 0.5463589068389028
+        },
+        "tuned": {
+          "sdr": 11.075510192867483,
+          "si_sdr": 10.969106939366181,
+          "target_reduction": 28.581388408920226,
+          "other_loss": 1.2711931191219037
+        }
+      },
+      "seconds": 2.1,
+      "both": {
+        "input": {
+          "sdr": -0.13486779574855035,
+          "si_sdr": -0.2622277263899408,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.507239073575127,
+          "si_sdr": 11.189585382437135,
+          "target_reduction": 39.820042972393374,
+          "other_loss": 0.6243085650161952
+        },
+        "tuned": {
+          "sdr": 10.613672608797993,
+          "si_sdr": 10.51052887652823,
+          "target_reduction": 28.264548344163998,
+          "other_loss": 1.424253029642101
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -0.021139202230149257,
+          "si_sdr": -0.1896498584197087,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": -0.5961255453115287,
+          "si_sdr": -8.45865701768997,
+          "target_reduction": 3.5362439779475743,
+          "other_loss": 9.844819489789641
+        },
+        "tuned": {
+          "sdr": 0.11395309541191943,
+          "si_sdr": -7.3317485375114835,
+          "target_reduction": 5.19838534525019,
+          "other_loss": 10.207616599593965
+        }
+      }
+    },
+    {
+      "case": "F17",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -0.35363936355258646,
+          "si_sdr": -0.3244147487280638,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.142885023858277,
+          "si_sdr": 10.93680387382941,
+          "target_reduction": 26.437511846199108,
+          "other_loss": 0.2547387547144489
+        },
+        "tuned": {
+          "sdr": 11.587920622036556,
+          "si_sdr": 11.308838528691155,
+          "target_reduction": 31.082172612879337,
+          "other_loss": 0.42616727327235426
+        }
+      },
+      "seconds": 2.28,
+      "both": {
+        "input": {
+          "sdr": -0.7759182741964634,
+          "si_sdr": -0.7416406549626253,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.141630498316156,
+          "si_sdr": 10.918167161531043,
+          "target_reduction": 26.564619011169107,
+          "other_loss": 0.2825747308940311
+        },
+        "tuned": {
+          "sdr": 11.523356809069472,
+          "si_sdr": 11.233420355254058,
+          "target_reduction": 30.722454092873946,
+          "other_loss": 0.45382419339401836
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 0.150074539404351,
+          "si_sdr": 0.18374012412711282,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.737285194762743,
+          "si_sdr": 11.553861349719455,
+          "target_reduction": 29.21394708330341,
+          "other_loss": 0.23039084423844283
+        },
+        "tuned": {
+          "sdr": 11.794310482946166,
+          "si_sdr": 11.502248038669116,
+          "target_reduction": 28.790467020924872,
+          "other_loss": 0.6766598419490416
+        }
+      }
+    },
+    {
+      "case": "F18",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -4.144068721310251,
+          "si_sdr": -4.09050732046342,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.097345542235715,
+          "si_sdr": 6.373941335916941,
+          "target_reduction": 33.55774699500108,
+          "other_loss": 1.0031626537251999
+        },
+        "tuned": {
+          "sdr": 7.583274891800421,
+          "si_sdr": 6.8185430981743425,
+          "target_reduction": 25.53870518219492,
+          "other_loss": 1.2166158583069329
+        }
+      },
+      "seconds": 2.18,
+      "both": {
+        "input": {
+          "sdr": -5.324063317968521,
+          "si_sdr": -5.259157056192096,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.928861865964238,
+          "si_sdr": 6.13983662267632,
+          "target_reduction": 30.980934094725065,
+          "other_loss": 1.1190362800813436
+        },
+        "tuned": {
+          "sdr": 7.365992697557174,
+          "si_sdr": 6.545687906353534,
+          "target_reduction": 26.420690390157404,
+          "other_loss": 1.3293873947705102
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 4.321177921411746,
+          "si_sdr": 4.334679245658857,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 12.272868000193345,
+          "si_sdr": 12.059505216337554,
+          "target_reduction": 27.746557156208134,
+          "other_loss": 0.2972775933612306
+        },
+        "tuned": {
+          "sdr": 12.848457706209274,
+          "si_sdr": 12.624327218502408,
+          "target_reduction": 21.20045654355429,
+          "other_loss": 0.544793819345109
+        }
+      }
+    },
+    {
+      "case": "F19",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -2.771151424355169,
+          "si_sdr": -2.9027985568040853,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.940128564019114,
+          "si_sdr": 7.182494227375596,
+          "target_reduction": 27.70243328591373,
+          "other_loss": 1.620329768177379
+        },
+        "tuned": {
+          "sdr": 8.378943089033688,
+          "si_sdr": 7.80472804133769,
+          "target_reduction": 28.7940687110447,
+          "other_loss": 1.8592262246314475
+        }
+      },
+      "seconds": 2.02,
+      "both": {
+        "input": {
+          "sdr": -1.362687952679835,
+          "si_sdr": -1.5319153854587948,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.223377211227852,
+          "si_sdr": 9.810903774136323,
+          "target_reduction": 31.080477162834267,
+          "other_loss": 1.0446727733141479
+        },
+        "tuned": {
+          "sdr": 10.16461351387294,
+          "si_sdr": 9.876768335465641,
+          "target_reduction": 28.72905994907249,
+          "other_loss": 1.3493586436315557
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 1.1126164225291615,
+          "si_sdr": 1.0367925454855222,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 1.0640136397093212,
+          "si_sdr": -4.069491492361965,
+          "target_reduction": 7.916093052459931,
+          "other_loss": 7.547685020903568
+        },
+        "tuned": {
+          "sdr": 1.343959851029122,
+          "si_sdr": -3.761197806794317,
+          "target_reduction": 7.8115055271702545,
+          "other_loss": 8.084766100709826
+        }
+      }
+    },
+    {
+      "case": "F20",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 2.0227947842844265,
+          "si_sdr": 2.009150947005782,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 14.072167210773499,
+          "si_sdr": 13.900336675596419,
+          "target_reduction": 33.02581013492271,
+          "other_loss": 0.37285785079260136
+        },
+        "tuned": {
+          "sdr": 12.148213896692127,
+          "si_sdr": 11.957306440723164,
+          "target_reduction": 20.531961398583768,
+          "other_loss": 0.8282543754233679
+        }
+      },
+      "seconds": 1.94,
+      "both": {
+        "input": {
+          "sdr": 1.0959084144168636,
+          "si_sdr": 1.0717022559320633,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 13.292238551442283,
+          "si_sdr": 13.095513093863927,
+          "target_reduction": 28.678151625061528,
+          "other_loss": 0.5017617579928393
+        },
+        "tuned": {
+          "sdr": 11.052078850291231,
+          "si_sdr": 10.794362617661601,
+          "target_reduction": 19.567372569704187,
+          "other_loss": 1.0523460879832074
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -1.2232496024684356,
+          "si_sdr": -1.2273895144570357,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.914067039932955,
+          "si_sdr": 6.518910770021693,
+          "target_reduction": 37.68321493432383,
+          "other_loss": 3.2767832341909635
+        },
+        "tuned": {
+          "sdr": 6.580937082661364,
+          "si_sdr": 6.632235200120579,
+          "target_reduction": 23.009265433657266,
+          "other_loss": 3.9140305153326254
+        }
+      }
+    },
+    {
+      "case": "F21",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -0.6171438348003275,
+          "si_sdr": -0.5900436288496944,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.640916361748529,
+          "si_sdr": 8.081408841891912,
+          "target_reduction": 28.154652965034217,
+          "other_loss": 0.8611498458805806
+        },
+        "tuned": {
+          "sdr": 9.700142825937606,
+          "si_sdr": 9.209128144978791,
+          "target_reduction": 34.37960322455058,
+          "other_loss": 1.0506427230993136
+        }
+      },
+      "seconds": 2.3,
+      "both": {
+        "input": {
+          "sdr": -1.6199555694916754,
+          "si_sdr": -1.5864262818692407,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.495833369794186,
+          "si_sdr": 10.291242522605025,
+          "target_reduction": 27.812095844336543,
+          "other_loss": 0.2730961377136373
+        },
+        "tuned": {
+          "sdr": 11.774287748849584,
+          "si_sdr": 11.486929303395941,
+          "target_reduction": 34.91576310086475,
+          "other_loss": 0.5053360190753273
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 1.0284643478794937,
+          "si_sdr": 0.99396514100145,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.081612352490865,
+          "si_sdr": 9.633660196853018,
+          "target_reduction": 46.23438820845873,
+          "other_loss": 0.906964154506138
+        },
+        "tuned": {
+          "sdr": 10.43793463017435,
+          "si_sdr": 10.224983819500986,
+          "target_reduction": 23.034927885673365,
+          "other_loss": 1.341210086364757
+        }
+      }
+    },
+    {
+      "case": "F22",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 3.7287225638008787,
+          "si_sdr": 3.641019586392846,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.160518033399223,
+          "si_sdr": 4.550228047491702,
+          "target_reduction": 2.0648884805246417,
+          "other_loss": 0.6228344924594321
+        },
+        "tuned": {
+          "sdr": 6.692670069762334,
+          "si_sdr": 5.814297000015354,
+          "target_reduction": 4.259812131488033,
+          "other_loss": 1.2143345692225505
+        }
+      },
+      "seconds": 1.84,
+      "both": {
+        "input": {
+          "sdr": 2.152415527355835,
+          "si_sdr": 2.0227454138620398,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.4796762443457716,
+          "si_sdr": 2.6192367822701703,
+          "target_reduction": 1.849084345629708,
+          "other_loss": 0.8618593279461562
+        },
+        "tuned": {
+          "sdr": 5.04622105775697,
+          "si_sdr": 3.8079502722467944,
+          "target_reduction": 4.05185826734607,
+          "other_loss": 1.6208532311255086
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -3.051442035712631,
+          "si_sdr": -2.928743060439447,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": -0.8905527588307732,
+          "si_sdr": -1.8058357880575944,
+          "target_reduction": 2.97606423494497,
+          "other_loss": 1.048635343450467
+        },
+        "tuned": {
+          "sdr": 0.11040653385619263,
+          "si_sdr": -1.870370719546732,
+          "target_reduction": 4.078514727573895,
+          "other_loss": 2.295475769126744
+        }
+      }
+    },
+    {
+      "case": "F23",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 0.5275578194597679,
+          "si_sdr": 0.4683827840731594,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.3143467000584965,
+          "si_sdr": 0.6195371773993424,
+          "target_reduction": 13.214307837151061,
+          "other_loss": 4.934057962639521
+        },
+        "tuned": {
+          "sdr": 3.7761990446787976,
+          "si_sdr": 1.4746061038262237,
+          "target_reduction": 12.881248942221287,
+          "other_loss": 5.332836874800181
+        }
+      },
+      "seconds": 2.34,
+      "both": {
+        "input": {
+          "sdr": 0.2811497916327261,
+          "si_sdr": 0.20674972073060716,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.3793401821425455,
+          "si_sdr": 0.7284595464357525,
+          "target_reduction": 13.231344134295114,
+          "other_loss": 4.923548702528743
+        },
+        "tuned": {
+          "sdr": 3.8607072494600425,
+          "si_sdr": 1.6385996315564912,
+          "target_reduction": 12.893623953515544,
+          "other_loss": 5.2856302663224355
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -1.1556832212533714,
+          "si_sdr": -1.2965771874009868,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.684481281311616,
+          "si_sdr": 3.485326119779972,
+          "target_reduction": 15.765480316499254,
+          "other_loss": 1.5084991554247085
+        },
+        "tuned": {
+          "sdr": 5.211593866499117,
+          "si_sdr": 3.866203503353471,
+          "target_reduction": 15.16123160712163,
+          "other_loss": 1.9613743676991051
+        }
+      }
+    },
+    {
+      "case": "F24",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -1.0924823039943319,
+          "si_sdr": -1.1532771538198978,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.159422322632894,
+          "si_sdr": 9.738683977087042,
+          "target_reduction": 25.067884582935214,
+          "other_loss": 0.6988115843963452
+        },
+        "tuned": {
+          "sdr": 10.690516591652276,
+          "si_sdr": 10.316275098732003,
+          "target_reduction": 42.565481319674525,
+          "other_loss": 0.9090229806283445
+        }
+      },
+      "seconds": 2.14,
+      "both": {
+        "input": {
+          "sdr": -0.37363750231353354,
+          "si_sdr": -0.4457205136820117,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.230612803595193,
+          "si_sdr": 9.805474974319981,
+          "target_reduction": 26.231054728981263,
+          "other_loss": 0.7536205954159847
+        },
+        "tuned": {
+          "sdr": 10.669947464893871,
+          "si_sdr": 10.303718563371167,
+          "target_reduction": 45.972633430417,
+          "other_loss": 0.9576811029130967
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -0.15280246946484832,
+          "si_sdr": -0.19239378531376475,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.460562405214967,
+          "si_sdr": 7.8037862995106355,
+          "target_reduction": 22.425223656729557,
+          "other_loss": 1.1803885833196759
+        },
+        "tuned": {
+          "sdr": 7.990375597146688,
+          "si_sdr": 7.327183539422223,
+          "target_reduction": 18.455611975358707,
+          "other_loss": 1.9865886985138554
+        }
+      }
+    },
+    {
+      "case": "F25",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 4.127468599247903,
+          "si_sdr": 4.272204900250793,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.412217716627172,
+          "si_sdr": 10.002127387932294,
+          "target_reduction": 16.199926782273295,
+          "other_loss": 0.9380478615475535
+        },
+        "tuned": {
+          "sdr": 10.071764490085805,
+          "si_sdr": 9.767586006168512,
+          "target_reduction": 15.244024217850834,
+          "other_loss": 1.4130423456795755
+        }
+      },
+      "seconds": 2.14,
+      "both": {
+        "input": {
+          "sdr": 4.54380592359186,
+          "si_sdr": 4.690275749951645,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.578603394037442,
+          "si_sdr": 10.18938158741218,
+          "target_reduction": 15.3670233491152,
+          "other_loss": 0.9420359341774781
+        },
+        "tuned": {
+          "sdr": 10.144009583016398,
+          "si_sdr": 9.862019114774059,
+          "target_reduction": 14.636900967821067,
+          "other_loss": 1.417792821536493
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -4.899391921740155,
+          "si_sdr": -4.475438164096984,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.969516502140234,
+          "si_sdr": 7.2175007378822915,
+          "target_reduction": 25.349164974179637,
+          "other_loss": 1.4111845415593083
+        },
+        "tuned": {
+          "sdr": 8.87173895247215,
+          "si_sdr": 8.35826141837343,
+          "target_reduction": 29.240828519354515,
+          "other_loss": 1.6755115573238855
+        }
+      }
+    },
+    {
+      "case": "F26",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -1.6832495606948314,
+          "si_sdr": -1.7338713691658554,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 1.3125425818667251,
+          "si_sdr": -4.063747599444563,
+          "target_reduction": 28.309713749063874,
+          "other_loss": 8.905901285497972
+        },
+        "tuned": {
+          "sdr": 1.9053409212216266,
+          "si_sdr": -2.58836444131544,
+          "target_reduction": 20.07528709601573,
+          "other_loss": 8.817690753672748
+        }
+      },
+      "seconds": 2.58,
+      "both": {
+        "input": {
+          "sdr": -1.1182954778647793,
+          "si_sdr": -1.1660454987334803,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 1.3550361979818206,
+          "si_sdr": -3.970939190611521,
+          "target_reduction": 26.083614226084304,
+          "other_loss": 8.923355193568824
+        },
+        "tuned": {
+          "sdr": 1.9284353007951835,
+          "si_sdr": -2.5253653038157515,
+          "target_reduction": 19.346687774922255,
+          "other_loss": 8.818555950116997
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 0.5659625789872087,
+          "si_sdr": 0.49567104010185414,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 2.3337425162880865,
+          "si_sdr": -1.4594903494879778,
+          "target_reduction": 18.884875327591985,
+          "other_loss": 7.122882076512292
+        },
+        "tuned": {
+          "sdr": 3.0447480058694376,
+          "si_sdr": 0.21522342324421118,
+          "target_reduction": 17.046560470357832,
+          "other_loss": 6.959735616491486
+        }
+      }
+    },
+    {
+      "case": "F27",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -3.6932392891828454,
+          "si_sdr": -3.6191329138172383,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 0.958131294669406,
+          "si_sdr": -1.1166084206791878,
+          "target_reduction": 7.247798758497474,
+          "other_loss": 2.4258985721975295
+        },
+        "tuned": {
+          "sdr": 2.1480605698841844,
+          "si_sdr": -0.29004198061849296,
+          "target_reduction": 8.352072724560083,
+          "other_loss": 3.1861613731489022
+        }
+      },
+      "seconds": 2.3,
+      "both": {
+        "input": {
+          "sdr": -3.0484414031587344,
+          "si_sdr": -2.976753942067723,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 1.7891040206029871,
+          "si_sdr": -0.313827723919238,
+          "target_reduction": 8.073157901149568,
+          "other_loss": 2.55845767359359
+        },
+        "tuned": {
+          "sdr": 3.059069944761702,
+          "si_sdr": 0.7397869781555039,
+          "target_reduction": 9.350400545670944,
+          "other_loss": 3.318836665235278
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 1.6053494470019782,
+          "si_sdr": 1.6548353160062688,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.86310723134317,
+          "si_sdr": 5.95002634187606,
+          "target_reduction": 15.31944783913163,
+          "other_loss": 2.5327725087226893
+        },
+        "tuned": {
+          "sdr": 6.225369132545657,
+          "si_sdr": 5.569110207493486,
+          "target_reduction": 13.74033634085076,
+          "other_loss": 3.6946442542048166
+        }
+      }
+    },
+    {
+      "case": "F28",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": 0.672500537084222,
+          "si_sdr": 0.8253552047569868,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.909978744374065,
+          "si_sdr": 10.578248390809122,
+          "target_reduction": 30.92648952570036,
+          "other_loss": 0.5391548972391259
+        },
+        "tuned": {
+          "sdr": 11.569875864714312,
+          "si_sdr": 11.289511557144465,
+          "target_reduction": 22.304276437064182,
+          "other_loss": 0.8552932589073569
+        }
+      },
+      "seconds": 1.86,
+      "both": {
+        "input": {
+          "sdr": 1.598814827754905,
+          "si_sdr": 1.767564769657157,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.284223660439865,
+          "si_sdr": 10.972708400596156,
+          "target_reduction": 24.88367123520613,
+          "other_loss": 0.529828103528407
+        },
+        "tuned": {
+          "sdr": 11.810529586328302,
+          "si_sdr": 11.546061410911765,
+          "target_reduction": 20.485915307322372,
+          "other_loss": 0.8141935527503705
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": -1.850238591241513,
+          "si_sdr": -1.6390205041659491,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.153122480469785,
+          "si_sdr": 8.60861074023814,
+          "target_reduction": 40.63775593300611,
+          "other_loss": 1.3332381755137304
+        },
+        "tuned": {
+          "sdr": 8.755242894730802,
+          "si_sdr": 8.25539384789938,
+          "target_reduction": 20.171377548017926,
+          "other_loss": 1.7837613607889715
+        }
+      }
+    },
+    {
+      "case": "F29",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -1.1886248367148817,
+          "si_sdr": -1.126942435699914,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 6.020735671972699,
+          "si_sdr": 5.5586152350526765,
+          "target_reduction": 23.015581907306768,
+          "other_loss": 0.5265297853900852
+        },
+        "tuned": {
+          "sdr": 7.154029266722045,
+          "si_sdr": 6.492235926477122,
+          "target_reduction": 19.194968896512414,
+          "other_loss": 0.8808573657589704
+        }
+      },
+      "seconds": 1.84,
+      "both": {
+        "input": {
+          "sdr": -3.1617880068400623,
+          "si_sdr": -3.044180269924621,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.649024370988269,
+          "si_sdr": 4.937379529843352,
+          "target_reduction": 39.44968342935948,
+          "other_loss": 0.8592692270301614
+        },
+        "tuned": {
+          "sdr": 6.912254495780249,
+          "si_sdr": 6.097454213100489,
+          "target_reduction": 25.141910542204272,
+          "other_loss": 1.1745344770462474
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 2.373826481470084,
+          "si_sdr": 2.4465768973729065,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.372869894955688,
+          "si_sdr": 9.992630569294876,
+          "target_reduction": 19.85745638921587,
+          "other_loss": 0.6044640739090589
+        },
+        "tuned": {
+          "sdr": 11.035392685913878,
+          "si_sdr": 10.73328122531607,
+          "target_reduction": 17.865215248863684,
+          "other_loss": 0.9964628052026508
+        }
+      }
+    },
+    {
+      "case": "F30",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -2.9776498180790805,
+          "si_sdr": -3.0477536798375526,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.621782859006082,
+          "si_sdr": 7.980487429999579,
+          "target_reduction": 25.685535083878545,
+          "other_loss": 1.3176771777905771
+        },
+        "tuned": {
+          "sdr": 8.580124152960801,
+          "si_sdr": 8.006720952623967,
+          "target_reduction": 31.36224520101447,
+          "other_loss": 1.7083401887526626
+        }
+      },
+      "seconds": 2.04,
+      "both": {
+        "input": {
+          "sdr": -2.1434493027239703,
+          "si_sdr": -2.2272868433018935,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.658975049619098,
+          "si_sdr": 9.165276199072785,
+          "target_reduction": 28.699830129135556,
+          "other_loss": 0.9148399904605089
+        },
+        "tuned": {
+          "sdr": 9.82098624773692,
+          "si_sdr": 9.37990225966993,
+          "target_reduction": 28.84222166794327,
+          "other_loss": 1.2050678960285592
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 1.8133450632376948,
+          "si_sdr": 1.7963848858610016,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 11.736928303654054,
+          "si_sdr": 11.437239082327546,
+          "target_reduction": 27.57839207371379,
+          "other_loss": 0.5787531443406628
+        },
+        "tuned": {
+          "sdr": 11.66622995781763,
+          "si_sdr": 11.46255578199649,
+          "target_reduction": 23.368246486381004,
+          "other_loss": 0.968176473950247
+        }
+      }
+    },
+    {
+      "case": "F31",
+      "condition": "F",
+      "scores": {
+        "input": {
+          "sdr": -0.982593578033848,
+          "si_sdr": -0.8734147939360879,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.432250440253409,
+          "si_sdr": 8.965570623622982,
+          "target_reduction": 34.836869102713095,
+          "other_loss": 0.7067996123451568
+        },
+        "tuned": {
+          "sdr": 10.057534873277332,
+          "si_sdr": 9.621773392817527,
+          "target_reduction": 26.629365297168803,
+          "other_loss": 1.0730486373439883
+        }
+      },
+      "seconds": 2.1,
+      "both": {
+        "input": {
+          "sdr": -0.5241573358166192,
+          "si_sdr": -0.40313845745645427,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.551566704306824,
+          "si_sdr": 9.093771062158684,
+          "target_reduction": 26.535688827428096,
+          "other_loss": 0.6920765893019936
+        },
+        "tuned": {
+          "sdr": 10.425049313778223,
+          "si_sdr": 10.028606085690626,
+          "target_reduction": 35.001092631561534,
+          "other_loss": 0.9875810163455684
+        }
+      },
+      "swapped": {
+        "input": {
+          "sdr": 0.26761567212214793,
+          "si_sdr": 0.39019099462582946,
+          "target_reduction": -0.0,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.41797319170235,
+          "si_sdr": 10.005059243658499,
+          "target_reduction": 32.490047999134156,
+          "other_loss": 0.8681889170431667
+        },
+        "tuned": {
+          "sdr": 9.988606077755698,
+          "si_sdr": 9.881532712555542,
+          "target_reduction": 24.62094255107262,
+          "other_loss": 1.666159441722844
+        }
+      }
+    },
+    {
+      "case": "D00",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 2.357815603222051,
+          "si_sdr": 2.367786860211743,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": -0.6905852065758621,
+          "si_sdr": -10.329952718514031,
+          "target_reduction": null,
+          "other_loss": 12.707186719277194
+        },
+        "tuned": {
+          "sdr": 0.0004061690105352863,
+          "si_sdr": -9.554781539750707,
+          "target_reduction": null,
+          "other_loss": 14.036757434885011
+        }
+      }
+    },
+    {
+      "case": "D01",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 8.18216137856077,
+          "si_sdr": 8.172763282968805,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.239111658637288,
+          "si_sdr": 8.813558935417435,
+          "target_reduction": null,
+          "other_loss": 0.5723522165368242
+        },
+        "tuned": {
+          "sdr": 10.849089882584451,
+          "si_sdr": 10.624531038041322,
+          "target_reduction": null,
+          "other_loss": 1.1845197800652723
+        }
+      }
+    },
+    {
+      "case": "D02",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 7.876185111412149,
+          "si_sdr": 7.822705025080788,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.769196362630723,
+          "si_sdr": 8.557988229804996,
+          "target_reduction": null,
+          "other_loss": 0.18525021774495076
+        },
+        "tuned": {
+          "sdr": 10.689652770243034,
+          "si_sdr": 10.30475483164292,
+          "target_reduction": null,
+          "other_loss": 0.6768064751652202
+        }
+      }
+    },
+    {
+      "case": "D03",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 6.963326694354334,
+          "si_sdr": 6.94419639925708,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.740514420446594,
+          "si_sdr": 7.5477875459314046,
+          "target_reduction": null,
+          "other_loss": 0.18921243049503503
+        },
+        "tuned": {
+          "sdr": 9.965302557296617,
+          "si_sdr": 9.537540124002765,
+          "target_reduction": null,
+          "other_loss": 0.6635316548342036
+        }
+      }
+    },
+    {
+      "case": "D04",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 6.395222615111931,
+          "si_sdr": 6.356490288190743,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.220460720161541,
+          "si_sdr": 7.071905373858074,
+          "target_reduction": null,
+          "other_loss": 0.1199816103394126
+        },
+        "tuned": {
+          "sdr": 8.683636440352995,
+          "si_sdr": 8.354763245580477,
+          "target_reduction": null,
+          "other_loss": 0.3615556844960565
+        }
+      }
+    },
+    {
+      "case": "D05",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 3.2339449372912794,
+          "si_sdr": 3.353250420021292,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 3.8872079452578183,
+          "si_sdr": 3.5703237375266,
+          "target_reduction": null,
+          "other_loss": 0.44536396946944623
+        },
+        "tuned": {
+          "sdr": 5.182393065998952,
+          "si_sdr": 4.134116779387378,
+          "target_reduction": null,
+          "other_loss": 1.4621248215858693
+        }
+      }
+    },
+    {
+      "case": "D06",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 9.485834224375886,
+          "si_sdr": 9.490608588983227,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 10.573684490442453,
+          "si_sdr": 10.427835934888508,
+          "target_reduction": null,
+          "other_loss": 0.16719400473858365
+        },
+        "tuned": {
+          "sdr": 12.319194112306917,
+          "si_sdr": 12.057325265137514,
+          "target_reduction": null,
+          "other_loss": 0.5052290167666058
+        }
+      }
+    },
+    {
+      "case": "D07",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 5.054969695377215,
+          "si_sdr": 5.007662483973872,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.722412662146768,
+          "si_sdr": 5.371045517427449,
+          "target_reduction": null,
+          "other_loss": 0.33616155953499216
+        },
+        "tuned": {
+          "sdr": 7.0275816301129534,
+          "si_sdr": 6.171253237900121,
+          "target_reduction": null,
+          "other_loss": 1.2655404359182807
+        }
+      }
+    },
+    {
+      "case": "D08",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 8.072116658758233,
+          "si_sdr": 8.117559026205706,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 9.179728426218645,
+          "si_sdr": 8.622318287969378,
+          "target_reduction": null,
+          "other_loss": 1.0980629888089308
+        },
+        "tuned": {
+          "sdr": 9.831627153061595,
+          "si_sdr": 10.273780492641329,
+          "target_reduction": null,
+          "other_loss": 2.124518219484864
+        }
+      }
+    },
+    {
+      "case": "D09",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 2.1228269823236836,
+          "si_sdr": 2.1401607757134196,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 2.8937385402720626,
+          "si_sdr": 2.5742294170674307,
+          "target_reduction": null,
+          "other_loss": 0.3476731943861056
+        },
+        "tuned": {
+          "sdr": 5.020032983083916,
+          "si_sdr": 4.231205176776696,
+          "target_reduction": null,
+          "other_loss": 0.947597370323596
+        }
+      }
+    },
+    {
+      "case": "D10",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 4.43423770336688,
+          "si_sdr": 4.5275305663677665,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 5.076091027907253,
+          "si_sdr": 4.752982854863905,
+          "target_reduction": null,
+          "other_loss": 0.43283462910887865
+        },
+        "tuned": {
+          "sdr": 6.469045104462814,
+          "si_sdr": 5.623333341066398,
+          "target_reduction": null,
+          "other_loss": 1.2319656678607764
+        }
+      }
+    },
+    {
+      "case": "D11",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 5.186213917467616,
+          "si_sdr": 5.166086087179255,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 0.5816234486814806,
+          "si_sdr": -5.787352625463193,
+          "target_reduction": null,
+          "other_loss": 9.305959385989665
+        },
+        "tuned": {
+          "sdr": 1.4392197862654075,
+          "si_sdr": -3.7775584675994036,
+          "target_reduction": null,
+          "other_loss": 8.891845919157596
+        }
+      }
+    },
+    {
+      "case": "D12",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 4.642387181933805,
+          "si_sdr": 4.601406467541976,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 0.9196002583333475,
+          "si_sdr": -4.670887780931119,
+          "target_reduction": null,
+          "other_loss": 8.282598088726424
+        },
+        "tuned": {
+          "sdr": 1.8430102402366866,
+          "si_sdr": -2.7465666261249573,
+          "target_reduction": null,
+          "other_loss": 8.643795592454124
+        }
+      }
+    },
+    {
+      "case": "D13",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 3.7481190160539697,
+          "si_sdr": 3.7908385673329286,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 4.622017409747564,
+          "si_sdr": 2.9759736784454183,
+          "target_reduction": null,
+          "other_loss": 2.5880721380346605
+        },
+        "tuned": {
+          "sdr": 6.110067935894387,
+          "si_sdr": 4.928956086953536,
+          "target_reduction": null,
+          "other_loss": 2.8687036004445883
+        }
+      }
+    },
+    {
+      "case": "D14",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 9.051590721002324,
+          "si_sdr": 9.05561164654787,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 8.882196104317329,
+          "si_sdr": 8.302742644035545,
+          "target_reduction": null,
+          "other_loss": 0.9813267335960224
+        },
+        "tuned": {
+          "sdr": 9.311195105022524,
+          "si_sdr": 9.086369012542853,
+          "target_reduction": null,
+          "other_loss": 1.8400324194199034
+        }
+      }
+    },
+    {
+      "case": "D15",
+      "condition": "D",
+      "scores": {
+        "input": {
+          "sdr": 7.167516197895987,
+          "si_sdr": 7.224673274193756,
+          "target_reduction": null,
+          "other_loss": -0.0
+        },
+        "pretrained": {
+          "sdr": 7.467881226091244,
+          "si_sdr": 7.2909887538388745,
+          "target_reduction": null,
+          "other_loss": 0.24227038442348542
+        },
+        "tuned": {
+          "sdr": 9.526032008757275,
+          "si_sdr": 9.097082768500636,
+          "target_reduction": null,
+          "other_loss": 0.6566536431128329
+        }
+      }
+    }
+  ],
+  "helper": {
+    "pretrained": {
+      "demo": {
+        "gain_db_voices_1_2_3_4_crowd": [
+          -0.12,
+          -3.56,
+          -26.6,
+          -0.5,
+          -2.98
+        ],
+        "error_improvement_db": 8.02
+      },
+      "cases": [
+        {
+          "relative_error_db": -4.3,
+          "target_gain_db": -19.17,
+          "others_gain_db": [
+            -4.5
+          ],
+          "crowd_gain_db": -4.25
+        },
+        {
+          "relative_error_db": -1.86,
+          "target_gain_db": -5.06,
+          "others_gain_db": [
+            -0.52,
+            -2.5
+          ],
+          "crowd_gain_db": -1.66
+        },
+        {
+          "relative_error_db": -12.4,
+          "target_gain_db": -21.38,
+          "others_gain_db": [
+            -2.58,
+            -0.51,
+            -0.28
+          ],
+          "crowd_gain_db": -2.73
+        },
+        {
+          "relative_error_db": -11.03,
+          "target_gain_db": -38.63,
+          "others_gain_db": [
+            -0.72
+          ],
+          "crowd_gain_db": -2.52
+        },
+        {
+          "relative_error_db": -5.74,
+          "target_gain_db": -18.43,
+          "others_gain_db": [
+            -1.33
+          ],
+          "crowd_gain_db": -2.85
+        },
+        {
+          "relative_error_db": -2.95,
+          "target_gain_db": -7.58,
+          "others_gain_db": [
+            -1.86,
+            -4.46
+          ],
+          "crowd_gain_db": -3.91
+        },
+        {
+          "relative_error_db": -5.66,
+          "target_gain_db": -12.27,
+          "others_gain_db": [
+            -3.92,
+            -11.14,
+            -0.92
+          ],
+          "crowd_gain_db": -3.48
+        },
+        {
+          "relative_error_db": -16.15,
+          "target_gain_db": -30.43,
+          "others_gain_db": [
+            -0.13
+          ],
+          "crowd_gain_db": -0.81
+        },
+        {
+          "relative_error_db": -4.15,
+          "target_gain_db": -13.35,
+          "others_gain_db": [
+            -5.24
+          ],
+          "crowd_gain_db": -3.96
+        },
+        {
+          "relative_error_db": -5.02,
+          "target_gain_db": -15.67,
+          "others_gain_db": [
+            -11.19,
+            -0.8
+          ],
+          "crowd_gain_db": -3.73
+        },
+        {
+          "relative_error_db": -4.86,
+          "target_gain_db": -3.22,
+          "others_gain_db": [
+            -3.67,
+            -2.36,
+            -4.26
+          ],
+          "crowd_gain_db": -1.27
+        },
+        {
+          "relative_error_db": -13.84,
+          "target_gain_db": -39.86,
+          "others_gain_db": [
+            -0.54
+          ],
+          "crowd_gain_db": -2.82
+        }
+      ],
+      "median_target_reduction": 17.05,
+      "median_other_loss": 2.36,
+      "median_crowd_loss": 2.835,
+      "passes": 5
+    },
+    "tuned": {
+      "demo": {
+        "gain_db_voices_1_2_3_4_crowd": [
+          -0.22,
+          -3.83,
+          -20.51,
+          -0.9,
+          -3.36
+        ],
+        "error_improvement_db": 8.02
+      },
+      "cases": [
+        {
+          "relative_error_db": -4.57,
+          "target_gain_db": -15.43,
+          "others_gain_db": [
+            -4.73
+          ],
+          "crowd_gain_db": -4.74
+        },
+        {
+          "relative_error_db": -2.01,
+          "target_gain_db": -4.96,
+          "others_gain_db": [
+            -0.72,
+            -2.45
+          ],
+          "crowd_gain_db": -1.78
+        },
+        {
+          "relative_error_db": -11.77,
+          "target_gain_db": -16.02,
+          "others_gain_db": [
+            -2.96,
+            -0.79,
+            -0.52
+          ],
+          "crowd_gain_db": -2.81
+        },
+        {
+          "relative_error_db": -10.31,
+          "target_gain_db": -22.4,
+          "others_gain_db": [
+            -0.95
+          ],
+          "crowd_gain_db": -2.78
+        },
+        {
+          "relative_error_db": -4.92,
+          "target_gain_db": -14.34,
+          "others_gain_db": [
+            -1.75
+          ],
+          "crowd_gain_db": -3.44
+        },
+        {
+          "relative_error_db": -3.44,
+          "target_gain_db": -7.61,
+          "others_gain_db": [
+            -2.24,
+            -4.6
+          ],
+          "crowd_gain_db": -4.06
+        },
+        {
+          "relative_error_db": -5.99,
+          "target_gain_db": -11.42,
+          "others_gain_db": [
+            -4.14,
+            -10.13,
+            -1.16
+          ],
+          "crowd_gain_db": -3.93
+        },
+        {
+          "relative_error_db": -15.46,
+          "target_gain_db": -20.52,
+          "others_gain_db": [
+            -0.37
+          ],
+          "crowd_gain_db": -0.93
+        },
+        {
+          "relative_error_db": -3.9,
+          "target_gain_db": -12.61,
+          "others_gain_db": [
+            -5.91
+          ],
+          "crowd_gain_db": -4.32
+        },
+        {
+          "relative_error_db": -5.1,
+          "target_gain_db": -14.75,
+          "others_gain_db": [
+            -11.22,
+            -1.35
+          ],
+          "crowd_gain_db": -4.39
+        },
+        {
+          "relative_error_db": -4.38,
+          "target_gain_db": -4.34,
+          "others_gain_db": [
+            -4.33,
+            -3.15,
+            -6.64
+          ],
+          "crowd_gain_db": -1.85
+        },
+        {
+          "relative_error_db": -12.22,
+          "target_gain_db": -20.74,
+          "others_gain_db": [
+            -1.22
+          ],
+          "crowd_gain_db": -3.47
+        }
+      ],
+      "median_target_reduction": 14.545,
+      "median_other_loss": 2.45,
+      "median_crowd_loss": 3.455,
+      "passes": 4
+    }
+  }
+}

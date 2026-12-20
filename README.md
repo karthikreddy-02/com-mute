@@ -25,6 +25,8 @@ Brave now offers Lookahead. The separately trained filter remains an offline exp
 [Hear the own-voice cancellation pilot](docs/ovc.html) and [read the paper comparison](demo/OVC.md).
 This offline experiment tests which speaker gets quieter when two people talk together.
 
+[Compare VoxLock before and after fine-tuning](docs/transfer.html) and [see the overlap tests](demo/TRANSFER.md).
+
 ![The Brave test shows four voices with the filter on Voice 3](docs/brave-lookahead.png)
 
 ## Install on macOS

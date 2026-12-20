@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 out = here / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 options = parser.add_mutually_exclusive_group()
+options.add_argument('--transfer', action='store_true', help='Compare VoxLock before and after tuning')
 options.add_argument('--ovc', action='store_true', help='Compare the OVC pilot and the regular filter')
 options.add_argument('--paired', action='store_true', help='Compare the paired training experiment')
 options.add_argument('--neural', action='store_true', help='Compare the offline neural masks')
@@ -18,7 +19,18 @@ options.add_argument('--one-second', action='store_true', help='Compare both Bra
 args = parser.parse_args()
 experiment = args.cancel
 folder = out / 'cancel' if experiment else out
-if args.ovc:
+if args.transfer:
+    folder = out / 'transfer'
+    results = json.loads((folder / 'helper.json').read_text())
+    scores = {key: value['demo'] for key, value in results.items()}
+    modes = {
+        'pretrained': ('Pretrained', 'The original VoxLock model estimates Voice 3.'),
+        'tuned': ('Fine-tuned', 'The same model uses five updated mask projections.'),
+    }
+    method = ('We ran both models offline with the same three-second reference and one-second helper settings. '
+              'The fine-tuning objective also removes background noise. The ideal mix below keeps the crowd.')
+    result = 'Compare Pretrained and Fine-tuned when Voices 2 and 3 overlap. Listen for changes to the crowd.'
+elif args.ovc:
     folder = out / 'ovc/run-512'
     scores = json.loads((folder / 'report.json').read_text())['project']['demo']
     modes = {
@@ -91,7 +103,7 @@ modes = {
     'ideal': ('Ideal', 'We left Voice 3 out of this mix. This is the goal for the filter.'),
 }
 tracks = np.load(out / 'stems.npy')
-if experiment or args.neural or args.paired or args.ovc:
+if experiment or args.neural or args.paired or args.ovc or args.transfer:
     with np.load(out / 'cancel' / 'demo.npz') as demo:
         if not np.array_equal(tracks, demo['parts']):
             raise ValueError('The listening test and the experiment used different mixtures.')
@@ -111,7 +123,9 @@ page = page.replace('__LEVELS__', json.dumps(levels))
 page = page.replace('__METHOD__', method).replace('__RESULT__', result)
 page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
 filename = 'cancellation.html' if experiment else 'listen.html'
-if args.ovc:
+if args.transfer:
+    filename = 'transfer.html'
+elif args.ovc:
     filename = 'ovc.html'
 elif args.paired:
     filename = 'paired.html'
