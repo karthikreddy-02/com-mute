@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 out = here / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 options = parser.add_mutually_exclusive_group()
+options.add_argument('--ovc', action='store_true', help='Compare the OVC pilot and the regular filter')
 options.add_argument('--paired', action='store_true', help='Compare the paired training experiment')
 options.add_argument('--neural', action='store_true', help='Compare the offline neural masks')
 options.add_argument('--cancel', action='store_true', help='Compare the offline cancellation experiments')
@@ -17,7 +18,17 @@ options.add_argument('--one-second', action='store_true', help='Compare both Bra
 args = parser.parse_args()
 experiment = args.cancel
 folder = out / 'cancel' if experiment else out
-if args.paired:
+if args.ovc:
+    folder = out / 'ovc/run-512'
+    scores = json.loads((folder / 'report.json').read_text())['project']['demo']
+    modes = {
+        'regular': ('Regular', 'The Mac helper uses three seconds of reference audio.'),
+        'ovc': ('OVC pilot', 'We trained the model for 512 updates. Listen for changes to every voice.'),
+    }
+    method = ('This separate listening test uses four readers and a crowd. The OVC model uses the first two '
+              'seconds of the reference. Its training target excludes the crowd. The ideal Com-Mute mix keeps it.')
+    result = 'Switch between Regular and OVC pilot during the first overlap. Listen to both Voice 2 and Voice 3.'
+elif args.paired:
     folder = out / 'paired'
     scores = json.loads((folder / 'report.json').read_text())['demo']
     modes = {
@@ -80,7 +91,7 @@ modes = {
     'ideal': ('Ideal', 'We left Voice 3 out of this mix. This is the goal for the filter.'),
 }
 tracks = np.load(out / 'stems.npy')
-if experiment or args.neural or args.paired:
+if experiment or args.neural or args.paired or args.ovc:
     with np.load(out / 'cancel' / 'demo.npz') as demo:
         if not np.array_equal(tracks, demo['parts']):
             raise ValueError('The listening test and the experiment used different mixtures.')
@@ -100,7 +111,9 @@ page = page.replace('__LEVELS__', json.dumps(levels))
 page = page.replace('__METHOD__', method).replace('__RESULT__', result)
 page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
 filename = 'cancellation.html' if experiment else 'listen.html'
-if args.paired:
+if args.ovc:
+    filename = 'ovc.html'
+elif args.paired:
     filename = 'paired.html'
 elif args.neural:
     filename = 'neural.html'
