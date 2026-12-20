@@ -9,6 +9,9 @@ For stronger muting, select **Strict mute**. This silences both channels when Co
 You also lose overlapping speech, music and crowd noise during those moments. Missed speech can still get through.
 Select **CC for muted voice** for local English captions. The two settings work independently.
 
+**[Hear the optional wider filter in Brave](docs/pipeline.html)**. Select **First overlap** and switch between the two filters.
+Listen for Voice 2 while Com-Mute reduces Voice 3. [See the conversion tests and limits](demo/PIPELINE.md).
+
 **[Listen to a four-voice test](docs/listen.html)**. Download the HTML file and open it locally.
 Select **Preview Voice 3**. Press **Play** and compare **Regular**, **0.77 seconds**, **1 second** and **Ideal**.
 The page contains the real extension output and works offline. The ideal mix uses the separate source recordings.
@@ -84,6 +87,7 @@ While the helper filters the audio, the list stays fixed.
 | --- | --- |
 | **Mute** | Keeps reducing one voice until you select **Unmute** or end the session. |
 | **Strict mute** | Silences the whole mix on a match. This also silences other speakers during overlap. |
+| **Wider filter** | Keeps more high frequencies for voice matching. It can reduce other voices too. Starts off each session. |
 | **CC for muted voice** | Shows delayed English captions for speech the helper attributes to your selected voice. |
 | **Lookahead** | Delays the picture and sound by 0.77 seconds or 1 second while filtering. Starts off each session. |
 | **Mute all** | Silences the whole tab until you release it. Preserves the other settings. |
@@ -149,6 +153,8 @@ Two matching windows can create a new number. The worker keeps up to three secon
 If a sample is short, the extension repeats it to fill three seconds.
 **Mute** starts the local helper. It receives the selected sample and 40 ms blocks of mono tab audio.
 VoxLock estimates the selected speaker. A second voice check limits subtraction when the estimate resembles another speaker.
+The helper converts 48 kHz audio to 16 kHz for VoxLock. It converts only the voice estimate back to 48 kHz.
+Conversion and separation take 25.25 ms of the playback buffer by default. The wider filter uses 40 ms.
 The helper clears its recent audio history after 320 ms of silence or a swipe. It keeps the selected sample.
 The extension aligns the estimate and subtracts it from both original channels. Stereo differences remain.
 If the estimate accounts for almost all the center audio, Com-Mute fades out the small remainder.
@@ -167,6 +173,9 @@ Only the explicit developer comparison below saves the public test output.
 Filtering uses the CPU. We did not measure battery drain. Select **Stop listening** when finished.
 
 ## What the tests show
+
+The [audio conversion comparison](demo/PIPELINE.md) covers the updated helper.
+The earlier results below used the previous filter.
 
 ### Does a one-second delay help?
 
@@ -345,6 +354,9 @@ node tests/brave.cjs --filter
 node tests/brave.cjs --filter --lookahead --soak
 "$python" demo/score_brave.py --lookahead
 node tests/brave.cjs --filter --one-second
+"$python" demo/score_brave.py --one-second
+# Optional. Check both conversion settings while a voice stays selected.
+node tests/brave.cjs --filter --one-second --wide
 "$python" demo/score_brave.py --one-second
 # Optional. Replace the local listening page with your own measured run.
 "$python" demo/build_demo.py --one-second

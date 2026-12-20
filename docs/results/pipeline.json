@@ -1,0 +1,2621 @@
+{
+  "summary": {
+    "F": {
+      "legacy": {
+        "cases": 32,
+        "passes": 16,
+        "target_db": 15.97,
+        "other_db": 0.79,
+        "over_3db": 4,
+        "error_db": -7.64
+      },
+      "wide": {
+        "cases": 32,
+        "passes": 19,
+        "target_db": 22.91,
+        "other_db": 1.15,
+        "over_3db": 6,
+        "error_db": -8.27
+      },
+      "soxr": {
+        "cases": 32,
+        "passes": 14,
+        "target_db": 14.95,
+        "other_db": 0.73,
+        "over_3db": 4,
+        "error_db": -7.83
+      }
+    },
+    "N": {
+      "legacy": {
+        "cases": 32,
+        "passes": 17,
+        "target_db": 15.12,
+        "other_db": 1.03,
+        "over_3db": 4,
+        "error_db": -6.6
+      },
+      "wide": {
+        "cases": 32,
+        "passes": 19,
+        "target_db": 17.76,
+        "other_db": 1.2,
+        "over_3db": 7,
+        "error_db": -8.07
+      },
+      "soxr": {
+        "cases": 32,
+        "passes": 14,
+        "target_db": 14.71,
+        "other_db": 1.2,
+        "over_3db": 4,
+        "error_db": -6.72
+      }
+    },
+    "D": {
+      "legacy": {
+        "cases": 16,
+        "passes": 15,
+        "target_db": null,
+        "other_db": 0.03,
+        "over_3db": 1,
+        "error_db": -31.18
+      },
+      "wide": {
+        "cases": 16,
+        "passes": 15,
+        "target_db": null,
+        "other_db": 0.22,
+        "over_3db": 1,
+        "error_db": -25.37
+      },
+      "soxr": {
+        "cases": 16,
+        "passes": 15,
+        "target_db": null,
+        "other_db": 0.04,
+        "over_3db": 1,
+        "error_db": -28.8
+      }
+    },
+    "S": {
+      "legacy": {
+        "cases": 12,
+        "passes": 5,
+        "target_db": 16.72,
+        "other_db": 2.1,
+        "over_3db": 6,
+        "error_db": -5.35
+      },
+      "wide": {
+        "cases": 12,
+        "passes": 3,
+        "target_db": 17.48,
+        "other_db": 2.9,
+        "over_3db": 8,
+        "error_db": -5.12
+      },
+      "soxr": {
+        "cases": 12,
+        "passes": 5,
+        "target_db": 16.89,
+        "other_db": 2.23,
+        "over_3db": 6,
+        "error_db": -5.64
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "F00",
+      "legacy": {
+        "target_db": 17.762,
+        "other_db": [
+          2.1
+        ],
+        "error_db": -7.463,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 19.889,
+        "other_db": [
+          3.193
+        ],
+        "error_db": -5.189,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 14.119,
+        "other_db": [
+          2.362
+        ],
+        "error_db": -6.736,
+        "passed": false
+      }
+    },
+    {
+      "case": "F01",
+      "legacy": {
+        "target_db": 11.941,
+        "other_db": [
+          0.847
+        ],
+        "error_db": -4.596,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 25.465,
+        "other_db": [
+          1.912
+        ],
+        "error_db": -6.678,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 8.698,
+        "other_db": [
+          0.767
+        ],
+        "error_db": -3.395,
+        "passed": false
+      }
+    },
+    {
+      "case": "F02",
+      "legacy": {
+        "target_db": 5.895,
+        "other_db": [
+          2.23
+        ],
+        "error_db": -4.562,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 12.818,
+        "other_db": [
+          1.352
+        ],
+        "error_db": -8.196,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 6.038,
+        "other_db": [
+          2.827
+        ],
+        "error_db": -4.711,
+        "passed": false
+      }
+    },
+    {
+      "case": "F03",
+      "legacy": {
+        "target_db": 10.005,
+        "other_db": [
+          1.247
+        ],
+        "error_db": -7.138,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 11.224,
+        "other_db": [
+          3.558
+        ],
+        "error_db": -5.054,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 11.348,
+        "other_db": [
+          1.064
+        ],
+        "error_db": -7.916,
+        "passed": false
+      }
+    },
+    {
+      "case": "F04",
+      "legacy": {
+        "target_db": 15.299,
+        "other_db": [
+          0.435
+        ],
+        "error_db": -12.505,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 16.233,
+        "other_db": [
+          0.413
+        ],
+        "error_db": -12.585,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 13.607,
+        "other_db": [
+          0.396
+        ],
+        "error_db": -11.783,
+        "passed": false
+      }
+    },
+    {
+      "case": "F05",
+      "legacy": {
+        "target_db": 2.881,
+        "other_db": [
+          8.264
+        ],
+        "error_db": -0.513,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 3.504,
+        "other_db": [
+          9.82
+        ],
+        "error_db": -0.273,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 2.353,
+        "other_db": [
+          10.484
+        ],
+        "error_db": 0.101,
+        "passed": false
+      }
+    },
+    {
+      "case": "F06",
+      "legacy": {
+        "target_db": 6.281,
+        "other_db": [
+          0.302
+        ],
+        "error_db": -1.025,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 25.025,
+        "other_db": [
+          1.14
+        ],
+        "error_db": -8.929,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 6.579,
+        "other_db": [
+          0.383
+        ],
+        "error_db": -1.471,
+        "passed": false
+      }
+    },
+    {
+      "case": "F07",
+      "legacy": {
+        "target_db": 7.051,
+        "other_db": [
+          2.396
+        ],
+        "error_db": -1.135,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 23.64,
+        "other_db": [
+          2.875
+        ],
+        "error_db": -5.714,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 6.428,
+        "other_db": [
+          2.642
+        ],
+        "error_db": -0.674,
+        "passed": false
+      }
+    },
+    {
+      "case": "F08",
+      "legacy": {
+        "target_db": 8.594,
+        "other_db": [
+          0.932
+        ],
+        "error_db": -9.025,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 9.082,
+        "other_db": [
+          1.635
+        ],
+        "error_db": -8.284,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 8.249,
+        "other_db": [
+          0.73
+        ],
+        "error_db": -8.845,
+        "passed": false
+      }
+    },
+    {
+      "case": "F09",
+      "legacy": {
+        "target_db": 8.171,
+        "other_db": [
+          0.861
+        ],
+        "error_db": -4.638,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 12.93,
+        "other_db": [
+          1.341
+        ],
+        "error_db": -7.037,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 8.407,
+        "other_db": [
+          0.936
+        ],
+        "error_db": -4.974,
+        "passed": false
+      }
+    },
+    {
+      "case": "F10",
+      "legacy": {
+        "target_db": 26.959,
+        "other_db": [
+          1.819
+        ],
+        "error_db": -7.531,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 31.941,
+        "other_db": [
+          2.735
+        ],
+        "error_db": -6.209,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 27.813,
+        "other_db": [
+          1.743
+        ],
+        "error_db": -7.748,
+        "passed": true
+      }
+    },
+    {
+      "case": "F11",
+      "legacy": {
+        "target_db": 32.94,
+        "other_db": [
+          1.182
+        ],
+        "error_db": -8.407,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 31.603,
+        "other_db": [
+          1.065
+        ],
+        "error_db": -8.248,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 31.816,
+        "other_db": [
+          1.05
+        ],
+        "error_db": -8.391,
+        "passed": true
+      }
+    },
+    {
+      "case": "F12",
+      "legacy": {
+        "target_db": 21.198,
+        "other_db": [
+          3.465
+        ],
+        "error_db": -4.605,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 22.323,
+        "other_db": [
+          4.142
+        ],
+        "error_db": -4.461,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 20.918,
+        "other_db": [
+          3.479
+        ],
+        "error_db": -4.603,
+        "passed": false
+      }
+    },
+    {
+      "case": "F13",
+      "legacy": {
+        "target_db": 37.43,
+        "other_db": [
+          0.363
+        ],
+        "error_db": -14.397,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 40.011,
+        "other_db": [
+          0.356
+        ],
+        "error_db": -14.478,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 35.76,
+        "other_db": [
+          0.354
+        ],
+        "error_db": -14.095,
+        "passed": true
+      }
+    },
+    {
+      "case": "F14",
+      "legacy": {
+        "target_db": 20.785,
+        "other_db": [
+          0.517
+        ],
+        "error_db": -7.277,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 26.17,
+        "other_db": [
+          0.564
+        ],
+        "error_db": -9.449,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 20.675,
+        "other_db": [
+          0.518
+        ],
+        "error_db": -7.178,
+        "passed": true
+      }
+    },
+    {
+      "case": "F15",
+      "legacy": {
+        "target_db": 10.297,
+        "other_db": [
+          0.965
+        ],
+        "error_db": -8.912,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 11.495,
+        "other_db": [
+          1.08
+        ],
+        "error_db": -9.194,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 9.978,
+        "other_db": [
+          1.029
+        ],
+        "error_db": -9.247,
+        "passed": false
+      }
+    },
+    {
+      "case": "F16",
+      "legacy": {
+        "target_db": 25.083,
+        "other_db": [
+          0.534
+        ],
+        "error_db": -12.417,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 26.049,
+        "other_db": [
+          0.623
+        ],
+        "error_db": -12.579,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 24.832,
+        "other_db": [
+          0.604
+        ],
+        "error_db": -12.36,
+        "passed": true
+      }
+    },
+    {
+      "case": "F17",
+      "legacy": {
+        "target_db": 34.453,
+        "other_db": [
+          0.22
+        ],
+        "error_db": -13.138,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 31.123,
+        "other_db": [
+          0.291
+        ],
+        "error_db": -12.748,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 29.269,
+        "other_db": [
+          0.218
+        ],
+        "error_db": -12.998,
+        "passed": true
+      }
+    },
+    {
+      "case": "F18",
+      "legacy": {
+        "target_db": 24.153,
+        "other_db": [
+          0.575
+        ],
+        "error_db": -7.741,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 22.266,
+        "other_db": [
+          0.633
+        ],
+        "error_db": -6.773,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 23.786,
+        "other_db": [
+          0.558
+        ],
+        "error_db": -7.612,
+        "passed": true
+      }
+    },
+    {
+      "case": "F19",
+      "legacy": {
+        "target_db": 31.933,
+        "other_db": [
+          0.925
+        ],
+        "error_db": -11.007,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 28.411,
+        "other_db": [
+          1.167
+        ],
+        "error_db": -9.934,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 26.191,
+        "other_db": [
+          1.03
+        ],
+        "error_db": -10.187,
+        "passed": true
+      }
+    },
+    {
+      "case": "F20",
+      "legacy": {
+        "target_db": 10.447,
+        "other_db": [
+          0.406
+        ],
+        "error_db": -8.012,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 23.506,
+        "other_db": [
+          0.454
+        ],
+        "error_db": -14.499,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 10.504,
+        "other_db": [
+          0.453
+        ],
+        "error_db": -7.942,
+        "passed": false
+      }
+    },
+    {
+      "case": "F21",
+      "legacy": {
+        "target_db": 28.889,
+        "other_db": [
+          0.27
+        ],
+        "error_db": -12.991,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 32.278,
+        "other_db": [
+          0.33
+        ],
+        "error_db": -13.214,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 29.049,
+        "other_db": [
+          0.265
+        ],
+        "error_db": -12.904,
+        "passed": true
+      }
+    },
+    {
+      "case": "F22",
+      "legacy": {
+        "target_db": 0.791,
+        "other_db": [
+          0.246
+        ],
+        "error_db": -3.656,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 2.066,
+        "other_db": [
+          0.652
+        ],
+        "error_db": -4.649,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 0.93,
+        "other_db": [
+          0.378
+        ],
+        "error_db": -3.712,
+        "passed": false
+      }
+    },
+    {
+      "case": "F23",
+      "legacy": {
+        "target_db": 7.5,
+        "other_db": [
+          7.359
+        ],
+        "error_db": -2.157,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 3.207,
+        "other_db": [
+          5.971
+        ],
+        "error_db": -0.995,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 11.431,
+        "other_db": [
+          5.092
+        ],
+        "error_db": -4.286,
+        "passed": false
+      }
+    },
+    {
+      "case": "F24",
+      "legacy": {
+        "target_db": 32.198,
+        "other_db": [
+          0.732
+        ],
+        "error_db": -11.204,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 36.512,
+        "other_db": [
+          0.774
+        ],
+        "error_db": -11.251,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 35.488,
+        "other_db": [
+          0.713
+        ],
+        "error_db": -11.456,
+        "passed": true
+      }
+    },
+    {
+      "case": "F25",
+      "legacy": {
+        "target_db": 12.145,
+        "other_db": [
+          1.156
+        ],
+        "error_db": -9.964,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 13.707,
+        "other_db": [
+          1.185
+        ],
+        "error_db": -10.49,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 11.765,
+        "other_db": [
+          1.063
+        ],
+        "error_db": -10.221,
+        "passed": false
+      }
+    },
+    {
+      "case": "F26",
+      "legacy": {
+        "target_db": 14.564,
+        "other_db": [
+          5.701
+        ],
+        "error_db": -2.553,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 14.785,
+        "other_db": [
+          5.836
+        ],
+        "error_db": -2.56,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 15.771,
+        "other_db": [
+          5.347
+        ],
+        "error_db": -2.898,
+        "passed": false
+      }
+    },
+    {
+      "case": "F27",
+      "legacy": {
+        "target_db": 1.741,
+        "other_db": [
+          0.608
+        ],
+        "error_db": 0.132,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 7.469,
+        "other_db": [
+          2.087
+        ],
+        "error_db": -2.473,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 1.439,
+        "other_db": [
+          0.403
+        ],
+        "error_db": 0.429,
+        "passed": false
+      }
+    },
+    {
+      "case": "F28",
+      "legacy": {
+        "target_db": 16.639,
+        "other_db": [
+          0.478
+        ],
+        "error_db": -10.528,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 15.872,
+        "other_db": [
+          0.507
+        ],
+        "error_db": -10.227,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 16.326,
+        "other_db": [
+          0.485
+        ],
+        "error_db": -10.649,
+        "passed": true
+      }
+    },
+    {
+      "case": "F29",
+      "legacy": {
+        "target_db": 20.659,
+        "other_db": [
+          0.709
+        ],
+        "error_db": -7.501,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 27.157,
+        "other_db": [
+          0.784
+        ],
+        "error_db": -9.605,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 21.745,
+        "other_db": [
+          0.735
+        ],
+        "error_db": -7.705,
+        "passed": true
+      }
+    },
+    {
+      "case": "F30",
+      "legacy": {
+        "target_db": 30.22,
+        "other_db": [
+          0.567
+        ],
+        "error_db": -10.438,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 29.407,
+        "other_db": [
+          0.879
+        ],
+        "error_db": -10.029,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 28.63,
+        "other_db": [
+          0.557
+        ],
+        "error_db": -10.564,
+        "passed": true
+      }
+    },
+    {
+      "case": "F31",
+      "legacy": {
+        "target_db": 32.104,
+        "other_db": [
+          0.586
+        ],
+        "error_db": -10.221,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 37.841,
+        "other_db": [
+          1.491
+        ],
+        "error_db": -7.401,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 33.223,
+        "other_db": [
+          0.583
+        ],
+        "error_db": -10.31,
+        "passed": true
+      }
+    },
+    {
+      "case": "D00",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          1.399
+        ],
+        "error_db": -16.831,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          1.593
+        ],
+        "error_db": -16.502,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          1.374
+        ],
+        "error_db": -17.134,
+        "passed": true
+      }
+    },
+    {
+      "case": "D01",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.035
+        ],
+        "error_db": -37.059,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.354
+        ],
+        "error_db": -22.718,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.022
+        ],
+        "error_db": -39.206,
+        "passed": true
+      }
+    },
+    {
+      "case": "D02",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.011
+        ],
+        "error_db": -34.109,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.022
+        ],
+        "error_db": -33.096,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.012
+        ],
+        "error_db": -33.878,
+        "passed": true
+      }
+    },
+    {
+      "case": "D03",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.006
+        ],
+        "error_db": -43.013,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.02
+        ],
+        "error_db": -36.107,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.008
+        ],
+        "error_db": -42.296,
+        "passed": true
+      }
+    },
+    {
+      "case": "D04",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.007
+        ],
+        "error_db": -40.228,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.007
+        ],
+        "error_db": -40.855,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.006
+        ],
+        "error_db": -38.758,
+        "passed": true
+      }
+    },
+    {
+      "case": "D05",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.071
+        ],
+        "error_db": -30.548,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.189
+        ],
+        "error_db": -29.004,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.134
+        ],
+        "error_db": -25.992,
+        "passed": true
+      }
+    },
+    {
+      "case": "D06",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.026
+        ],
+        "error_db": -31.811,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.016
+        ],
+        "error_db": -32.613,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.03
+        ],
+        "error_db": -31.66,
+        "passed": true
+      }
+    },
+    {
+      "case": "D07",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.027
+        ],
+        "error_db": -28.705,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.042
+        ],
+        "error_db": -28.257,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.029
+        ],
+        "error_db": -28.718,
+        "passed": true
+      }
+    },
+    {
+      "case": "D08",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.02
+        ],
+        "error_db": -36.02,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.259
+        ],
+        "error_db": -25.835,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.015
+        ],
+        "error_db": -35.368,
+        "passed": true
+      }
+    },
+    {
+      "case": "D09",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.033
+        ],
+        "error_db": -34.685,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.249
+        ],
+        "error_db": -22.255,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.058
+        ],
+        "error_db": -26.613,
+        "passed": true
+      }
+    },
+    {
+      "case": "D10",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.031
+        ],
+        "error_db": -28.852,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.039
+        ],
+        "error_db": -28.691,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.027
+        ],
+        "error_db": -28.888,
+        "passed": true
+      }
+    },
+    {
+      "case": "D11",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          1.255
+        ],
+        "error_db": -15.994,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          1.17
+        ],
+        "error_db": -17.006,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          1.099
+        ],
+        "error_db": -17.241,
+        "passed": true
+      }
+    },
+    {
+      "case": "D12",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          3.888
+        ],
+        "error_db": -7.176,
+        "passed": false
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          5.107
+        ],
+        "error_db": -6.168,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          3.457
+        ],
+        "error_db": -7.948,
+        "passed": false
+      }
+    },
+    {
+      "case": "D13",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          1.031
+        ],
+        "error_db": -13.215,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          1.944
+        ],
+        "error_db": -12.689,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.145
+        ],
+        "error_db": -25.905,
+        "passed": true
+      }
+    },
+    {
+      "case": "D14",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.05
+        ],
+        "error_db": -35.011,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.159
+        ],
+        "error_db": -24.913,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.055
+        ],
+        "error_db": -33.139,
+        "passed": true
+      }
+    },
+    {
+      "case": "D15",
+      "legacy": {
+        "target_db": null,
+        "other_db": [
+          0.043
+        ],
+        "error_db": -28.703,
+        "passed": true
+      },
+      "wide": {
+        "target_db": null,
+        "other_db": [
+          0.334
+        ],
+        "error_db": -15.88,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": null,
+        "other_db": [
+          0.122
+        ],
+        "error_db": -22.342,
+        "passed": true
+      }
+    },
+    {
+      "case": "N00",
+      "legacy": {
+        "target_db": 24.941,
+        "other_db": [
+          1.027
+        ],
+        "error_db": -7.844,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 28.583,
+        "other_db": [
+          1.272
+        ],
+        "error_db": -8.327,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 23.874,
+        "other_db": [
+          1.137
+        ],
+        "error_db": -7.145,
+        "passed": true
+      }
+    },
+    {
+      "case": "N01",
+      "legacy": {
+        "target_db": 15.226,
+        "other_db": [
+          0.295
+        ],
+        "error_db": -11.428,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 15.539,
+        "other_db": [
+          0.386
+        ],
+        "error_db": -11.459,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 14.755,
+        "other_db": [
+          0.311
+        ],
+        "error_db": -11.305,
+        "passed": false
+      }
+    },
+    {
+      "case": "N02",
+      "legacy": {
+        "target_db": 24.405,
+        "other_db": [
+          0.433
+        ],
+        "error_db": -14.028,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 25.518,
+        "other_db": [
+          0.453
+        ],
+        "error_db": -14.234,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 24.697,
+        "other_db": [
+          0.432
+        ],
+        "error_db": -14.106,
+        "passed": true
+      }
+    },
+    {
+      "case": "N03",
+      "legacy": {
+        "target_db": 14.872,
+        "other_db": [
+          0.451
+        ],
+        "error_db": -9.949,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 19.153,
+        "other_db": [
+          0.545
+        ],
+        "error_db": -11.429,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 14.977,
+        "other_db": [
+          0.441
+        ],
+        "error_db": -9.92,
+        "passed": false
+      }
+    },
+    {
+      "case": "N04",
+      "legacy": {
+        "target_db": 12.399,
+        "other_db": [
+          0.453
+        ],
+        "error_db": -4.636,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 15.11,
+        "other_db": [
+          0.555
+        ],
+        "error_db": -5.88,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 14.668,
+        "other_db": [
+          0.551
+        ],
+        "error_db": -5.812,
+        "passed": false
+      }
+    },
+    {
+      "case": "N05",
+      "legacy": {
+        "target_db": 21.186,
+        "other_db": [
+          2.156
+        ],
+        "error_db": -6.179,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 28.256,
+        "other_db": [
+          1.284
+        ],
+        "error_db": -10.035,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 19.713,
+        "other_db": [
+          2.221
+        ],
+        "error_db": -5.724,
+        "passed": true
+      }
+    },
+    {
+      "case": "N06",
+      "legacy": {
+        "target_db": 7.207,
+        "other_db": [
+          6.636
+        ],
+        "error_db": -3.234,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 7.094,
+        "other_db": [
+          16.209
+        ],
+        "error_db": -0.166,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 7.557,
+        "other_db": [
+          10.497
+        ],
+        "error_db": -1.707,
+        "passed": false
+      }
+    },
+    {
+      "case": "N07",
+      "legacy": {
+        "target_db": 15.4,
+        "other_db": [
+          1.858
+        ],
+        "error_db": -5.059,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 26.297,
+        "other_db": [
+          2.061
+        ],
+        "error_db": -7.08,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 15.707,
+        "other_db": [
+          1.862
+        ],
+        "error_db": -5.37,
+        "passed": true
+      }
+    },
+    {
+      "case": "N08",
+      "legacy": {
+        "target_db": 15.009,
+        "other_db": [
+          2.143
+        ],
+        "error_db": -8.214,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 5.495,
+        "other_db": [
+          12.595
+        ],
+        "error_db": -0.095,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 13.33,
+        "other_db": [
+          2.871
+        ],
+        "error_db": -6.755,
+        "passed": false
+      }
+    },
+    {
+      "case": "N09",
+      "legacy": {
+        "target_db": 19.509,
+        "other_db": [
+          1.041
+        ],
+        "error_db": -9.537,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 28.205,
+        "other_db": [
+          1.008
+        ],
+        "error_db": -10.389,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 11.956,
+        "other_db": [
+          1.277
+        ],
+        "error_db": -6.165,
+        "passed": false
+      }
+    },
+    {
+      "case": "N10",
+      "legacy": {
+        "target_db": 26.666,
+        "other_db": [
+          0.422
+        ],
+        "error_db": -12.624,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 27.189,
+        "other_db": [
+          0.42
+        ],
+        "error_db": -12.756,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 26.763,
+        "other_db": [
+          0.405
+        ],
+        "error_db": -12.594,
+        "passed": true
+      }
+    },
+    {
+      "case": "N11",
+      "legacy": {
+        "target_db": 17.485,
+        "other_db": [
+          1.205
+        ],
+        "error_db": -6.365,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 18.07,
+        "other_db": [
+          1.471
+        ],
+        "error_db": -6.002,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 17.839,
+        "other_db": [
+          1.461
+        ],
+        "error_db": -5.988,
+        "passed": true
+      }
+    },
+    {
+      "case": "N12",
+      "legacy": {
+        "target_db": 19.933,
+        "other_db": [
+          0.716
+        ],
+        "error_db": -10.956,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 16.883,
+        "other_db": [
+          0.867
+        ],
+        "error_db": -10.165,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 18.566,
+        "other_db": [
+          0.721
+        ],
+        "error_db": -10.699,
+        "passed": true
+      }
+    },
+    {
+      "case": "N13",
+      "legacy": {
+        "target_db": 29.39,
+        "other_db": [
+          0.262
+        ],
+        "error_db": -12.238,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 27.468,
+        "other_db": [
+          0.267
+        ],
+        "error_db": -11.486,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 24.811,
+        "other_db": [
+          0.222
+        ],
+        "error_db": -11.71,
+        "passed": true
+      }
+    },
+    {
+      "case": "N14",
+      "legacy": {
+        "target_db": 9.921,
+        "other_db": [
+          0.146
+        ],
+        "error_db": -6.183,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 19.883,
+        "other_db": [
+          0.527
+        ],
+        "error_db": -11.263,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 10.904,
+        "other_db": [
+          0.171
+        ],
+        "error_db": -6.841,
+        "passed": false
+      }
+    },
+    {
+      "case": "N15",
+      "legacy": {
+        "target_db": 45.806,
+        "other_db": [
+          0.393
+        ],
+        "error_db": -12.323,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 56.09,
+        "other_db": [
+          0.325
+        ],
+        "error_db": -13.635,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 45.087,
+        "other_db": [
+          0.397
+        ],
+        "error_db": -12.064,
+        "passed": true
+      }
+    },
+    {
+      "case": "N16",
+      "legacy": {
+        "target_db": 11.511,
+        "other_db": [
+          1.924
+        ],
+        "error_db": -5.412,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 11.746,
+        "other_db": [
+          1.966
+        ],
+        "error_db": -5.917,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 12.124,
+        "other_db": [
+          1.401
+        ],
+        "error_db": -5.964,
+        "passed": false
+      }
+    },
+    {
+      "case": "N17",
+      "legacy": {
+        "target_db": 1.833,
+        "other_db": [
+          0.092
+        ],
+        "error_db": -3.468,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 2.042,
+        "other_db": [
+          0.202
+        ],
+        "error_db": -3.56,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 1.982,
+        "other_db": [
+          0.097
+        ],
+        "error_db": -3.561,
+        "passed": false
+      }
+    },
+    {
+      "case": "N18",
+      "legacy": {
+        "target_db": 3.59,
+        "other_db": [
+          2.554
+        ],
+        "error_db": -4.48,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 6.732,
+        "other_db": [
+          4.797
+        ],
+        "error_db": -3.391,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 3.405,
+        "other_db": [
+          2.084
+        ],
+        "error_db": -4.767,
+        "passed": false
+      }
+    },
+    {
+      "case": "N19",
+      "legacy": {
+        "target_db": 22.621,
+        "other_db": [
+          0.3
+        ],
+        "error_db": -11.144,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 22.917,
+        "other_db": [
+          0.333
+        ],
+        "error_db": -11.266,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 22.261,
+        "other_db": [
+          0.298
+        ],
+        "error_db": -10.927,
+        "passed": true
+      }
+    },
+    {
+      "case": "N20",
+      "legacy": {
+        "target_db": 4.741,
+        "other_db": [
+          7.971
+        ],
+        "error_db": 2.853,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 0.643,
+        "other_db": [
+          9.51
+        ],
+        "error_db": 5.456,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 5.557,
+        "other_db": [
+          7.368
+        ],
+        "error_db": 2.468,
+        "passed": false
+      }
+    },
+    {
+      "case": "N21",
+      "legacy": {
+        "target_db": 14.185,
+        "other_db": [
+          5.855
+        ],
+        "error_db": -3.575,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 17.445,
+        "other_db": [
+          4.166
+        ],
+        "error_db": -4.741,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 13.056,
+        "other_db": [
+          5.245
+        ],
+        "error_db": -3.786,
+        "passed": false
+      }
+    },
+    {
+      "case": "N22",
+      "legacy": {
+        "target_db": 6.721,
+        "other_db": [
+          1.808
+        ],
+        "error_db": -6.098,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 9.604,
+        "other_db": [
+          4.293
+        ],
+        "error_db": -4.728,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 7.982,
+        "other_db": [
+          1.692
+        ],
+        "error_db": -6.694,
+        "passed": false
+      }
+    },
+    {
+      "case": "N23",
+      "legacy": {
+        "target_db": 7.219,
+        "other_db": [
+          1.49
+        ],
+        "error_db": -5.45,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 11.959,
+        "other_db": [
+          1.456
+        ],
+        "error_db": -7.709,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 7.175,
+        "other_db": [
+          1.34
+        ],
+        "error_db": -5.661,
+        "passed": false
+      }
+    },
+    {
+      "case": "N24",
+      "legacy": {
+        "target_db": 23.449,
+        "other_db": [
+          0.895
+        ],
+        "error_db": -8.329,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 23.689,
+        "other_db": [
+          1.124
+        ],
+        "error_db": -7.817,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 22.712,
+        "other_db": [
+          0.927
+        ],
+        "error_db": -7.923,
+        "passed": true
+      }
+    },
+    {
+      "case": "N25",
+      "legacy": {
+        "target_db": 7.063,
+        "other_db": [
+          1.219
+        ],
+        "error_db": -4.161,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 11.172,
+        "other_db": [
+          1.396
+        ],
+        "error_db": -5.074,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 8.873,
+        "other_db": [
+          1.269
+        ],
+        "error_db": -4.371,
+        "passed": false
+      }
+    },
+    {
+      "case": "N26",
+      "legacy": {
+        "target_db": 28.5,
+        "other_db": [
+          0.253
+        ],
+        "error_db": -13.935,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 30.733,
+        "other_db": [
+          0.258
+        ],
+        "error_db": -14.083,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 28.052,
+        "other_db": [
+          0.232
+        ],
+        "error_db": -13.812,
+        "passed": true
+      }
+    },
+    {
+      "case": "N27",
+      "legacy": {
+        "target_db": 16.479,
+        "other_db": [
+          1.691
+        ],
+        "error_db": -7.402,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 22.31,
+        "other_db": [
+          1.467
+        ],
+        "error_db": -9.223,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 17.978,
+        "other_db": [
+          1.592
+        ],
+        "error_db": -8.089,
+        "passed": true
+      }
+    },
+    {
+      "case": "N28",
+      "legacy": {
+        "target_db": 20.731,
+        "other_db": [
+          0.302
+        ],
+        "error_db": -12.995,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 21.766,
+        "other_db": [
+          0.432
+        ],
+        "error_db": -12.519,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 20.892,
+        "other_db": [
+          0.279
+        ],
+        "error_db": -12.959,
+        "passed": true
+      }
+    },
+    {
+      "case": "N29",
+      "legacy": {
+        "target_db": 9.701,
+        "other_db": [
+          2.4
+        ],
+        "error_db": -5.169,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 9.068,
+        "other_db": [
+          1.577
+        ],
+        "error_db": -6.439,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 10.095,
+        "other_db": [
+          2.851
+        ],
+        "error_db": -5.232,
+        "passed": false
+      }
+    },
+    {
+      "case": "N30",
+      "legacy": {
+        "target_db": 0.353,
+        "other_db": [
+          0.164
+        ],
+        "error_db": -6.842,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 3.674,
+        "other_db": [
+          0.861
+        ],
+        "error_db": -8.368,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 0.256,
+        "other_db": [
+          0.168
+        ],
+        "error_db": -6.747,
+        "passed": false
+      }
+    },
+    {
+      "case": "N31",
+      "legacy": {
+        "target_db": 10.908,
+        "other_db": [
+          4.318
+        ],
+        "error_db": -4.611,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 10.893,
+        "other_db": [
+          5.651
+        ],
+        "error_db": -3.708,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 11.487,
+        "other_db": [
+          5.359
+        ],
+        "error_db": -3.998,
+        "passed": false
+      }
+    },
+    {
+      "case": "S00",
+      "legacy": {
+        "target_db": 18.996,
+        "other_db": [
+          4.468
+        ],
+        "error_db": -4.311,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 22.014,
+        "other_db": [
+          3.035
+        ],
+        "error_db": -6.111,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 20.438,
+        "other_db": [
+          3.381
+        ],
+        "error_db": -5.481,
+        "passed": false
+      }
+    },
+    {
+      "case": "S01",
+      "legacy": {
+        "target_db": 4.557,
+        "other_db": [
+          0.52,
+          2.52
+        ],
+        "error_db": -1.635,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 5.82,
+        "other_db": [
+          0.61,
+          1.897
+        ],
+        "error_db": -2.428,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 3.504,
+        "other_db": [
+          0.375,
+          2.08
+        ],
+        "error_db": -1.141,
+        "passed": false
+      }
+    },
+    {
+      "case": "S02",
+      "legacy": {
+        "target_db": 21.214,
+        "other_db": [
+          2.606,
+          0.511,
+          0.281
+        ],
+        "error_db": -12.354,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 21.354,
+        "other_db": [
+          3.061,
+          0.703,
+          0.366
+        ],
+        "error_db": -11.689,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 21.294,
+        "other_db": [
+          2.232,
+          0.522,
+          0.322
+        ],
+        "error_db": -12.449,
+        "passed": true
+      }
+    },
+    {
+      "case": "S03",
+      "legacy": {
+        "target_db": 38.414,
+        "other_db": [
+          0.776
+        ],
+        "error_db": -10.847,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 37.597,
+        "other_db": [
+          0.828
+        ],
+        "error_db": -11.041,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 39.682,
+        "other_db": [
+          0.743
+        ],
+        "error_db": -10.974,
+        "passed": true
+      }
+    },
+    {
+      "case": "S06",
+      "legacy": {
+        "target_db": 17.587,
+        "other_db": [
+          1.353
+        ],
+        "error_db": -5.42,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 22.01,
+        "other_db": [
+          2.71
+        ],
+        "error_db": -4.717,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 18.297,
+        "other_db": [
+          0.831
+        ],
+        "error_db": -6.342,
+        "passed": true
+      }
+    },
+    {
+      "case": "S07",
+      "legacy": {
+        "target_db": 7.201,
+        "other_db": [
+          1.97,
+          4.202
+        ],
+        "error_db": -2.959,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 13.193,
+        "other_db": [
+          5.02,
+          4.942
+        ],
+        "error_db": -3.728,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 7.254,
+        "other_db": [
+          2.499,
+          3.251
+        ],
+        "error_db": -2.875,
+        "passed": false
+      }
+    },
+    {
+      "case": "S08",
+      "legacy": {
+        "target_db": 12.373,
+        "other_db": [
+          3.997,
+          11.163,
+          0.859
+        ],
+        "error_db": -5.675,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 12.254,
+        "other_db": [
+          4.287,
+          10.273,
+          0.929
+        ],
+        "error_db": -5.826,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 11.705,
+        "other_db": [
+          3.82,
+          11.054,
+          0.792
+        ],
+        "error_db": -5.795,
+        "passed": false
+      }
+    },
+    {
+      "case": "S09",
+      "legacy": {
+        "target_db": 30.396,
+        "other_db": [
+          0.134
+        ],
+        "error_db": -16.153,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 32.011,
+        "other_db": [
+          0.464
+        ],
+        "error_db": -12.809,
+        "passed": true
+      },
+      "soxr": {
+        "target_db": 31.118,
+        "other_db": [
+          0.141
+        ],
+        "error_db": -16.45,
+        "passed": true
+      }
+    },
+    {
+      "case": "S12",
+      "legacy": {
+        "target_db": 14.311,
+        "other_db": [
+          5.477
+        ],
+        "error_db": -4.186,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 10.156,
+        "other_db": [
+          10.404
+        ],
+        "error_db": -1.213,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 13.653,
+        "other_db": [
+          4.385
+        ],
+        "error_db": -4.51,
+        "passed": false
+      }
+    },
+    {
+      "case": "S13",
+      "legacy": {
+        "target_db": 15.859,
+        "other_db": [
+          11.183,
+          0.798
+        ],
+        "error_db": -5.032,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 13.604,
+        "other_db": [
+          12.25,
+          0.96
+        ],
+        "error_db": -4.726,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 15.48,
+        "other_db": [
+          10.965,
+          0.859
+        ],
+        "error_db": -5.16,
+        "passed": false
+      }
+    },
+    {
+      "case": "S14",
+      "legacy": {
+        "target_db": 3.181,
+        "other_db": [
+          2.845,
+          2.105,
+          3.866
+        ],
+        "error_db": -5.281,
+        "passed": false
+      },
+      "wide": {
+        "target_db": 3.752,
+        "other_db": [
+          1.905,
+          2.902,
+          4.092
+        ],
+        "error_db": -5.148,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 3.341,
+        "other_db": [
+          3.521,
+          4.155,
+          7.562
+        ],
+        "error_db": -3.467,
+        "passed": false
+      }
+    },
+    {
+      "case": "S15",
+      "legacy": {
+        "target_db": 39.657,
+        "other_db": [
+          0.703
+        ],
+        "error_db": -13.385,
+        "passed": true
+      },
+      "wide": {
+        "target_db": 42.842,
+        "other_db": [
+          5.1
+        ],
+        "error_db": -5.1,
+        "passed": false
+      },
+      "soxr": {
+        "target_db": 39.581,
+        "other_db": [
+          0.944
+        ],
+        "error_db": -12.615,
+        "passed": true
+      }
+    }
+  ]
+}

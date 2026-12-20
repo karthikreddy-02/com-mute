@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 out = here / 'output'
 parser = argparse.ArgumentParser(description=__doc__)
 options = parser.add_mutually_exclusive_group()
+options.add_argument('--pipeline', action='store_true', help='Compare the two Brave audio converters')
 options.add_argument('--transfer', action='store_true', help='Compare VoxLock before and after tuning')
 options.add_argument('--ovc', action='store_true', help='Compare the OVC pilot and the regular filter')
 options.add_argument('--paired', action='store_true', help='Compare the paired training experiment')
@@ -19,7 +20,18 @@ options.add_argument('--one-second', action='store_true', help='Compare both Bra
 args = parser.parse_args()
 experiment = args.cancel
 folder = out / 'cancel' if experiment else out
-if args.transfer:
+if args.pipeline:
+    folder = out / 'pipeline'
+    modes = {
+        'legacy': ('Previous filter', 'Listen for Voice 2 when Voice 3 starts talking.'),
+        'wide': ('Wider filter', 'Listen for words from Voice 3 and changes to Voice 2.'),
+    }
+    scores = {key: json.loads((folder / (key + '.json')).read_text()) for key in modes}
+    method = ('Brave played the same recording twice with a one-second delay. '
+              'Each run learned the voices separately. We changed the audio conversion and kept the VoxLock weights. '
+              'We aligned both recordings and converted them to 16 kHz mono.')
+    result = 'Select First overlap. Switch between Previous filter and Wider filter while Voice 2 speaks.'
+elif args.transfer:
     folder = out / 'transfer'
     results = json.loads((folder / 'helper.json').read_text())
     scores = {key: value['demo'] for key, value in results.items()}
@@ -123,7 +135,9 @@ page = page.replace('__LEVELS__', json.dumps(levels))
 page = page.replace('__METHOD__', method).replace('__RESULT__', result)
 page = page.replace('__ASSETS__', json.dumps(assets, separators=(',', ':')))
 filename = 'cancellation.html' if experiment else 'listen.html'
-if args.transfer:
+if args.pipeline:
+    filename = 'pipeline.html'
+elif args.transfer:
     filename = 'transfer.html'
 elif args.ovc:
     filename = 'ovc.html'
