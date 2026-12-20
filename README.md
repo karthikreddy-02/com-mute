@@ -12,6 +12,9 @@ Select **CC for muted voice** for local English captions. The two settings work 
 **[Hear the optional wider filter in Brave](docs/pipeline.html)**. Select **First overlap** and switch between the two filters.
 Listen for Voice 2 while Com-Mute reduces Voice 3. [See the conversion tests and limits](demo/PIPELINE.md).
 
+[Why does the wrong speaker get quieter?](demo/IDENTITY.md) We tested a second speaker check on the same audio.
+The comparison runs offline. The installed filter still uses the original speaker check.
+
 **[Listen to a four-voice test](docs/listen.html)**. Download the HTML file and open it locally.
 Select **Preview Voice 3**. Press **Play** and compare **Regular**, **0.77 seconds**, **1 second** and **Ideal**.
 The page contains the real extension output and works offline. The ideal mix uses the separate source recordings.

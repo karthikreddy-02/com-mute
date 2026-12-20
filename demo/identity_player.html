@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Com-Mute · Speaker check</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0e1818;color:#f2faf8;margin:0;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+main{max-width:790px;padding:clamp(16px,5vw,45px);margin:auto}
+header,nav,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{color:#aaf3c6;font-weight:700}
+h1{font-size:clamp(26px,5vw,37px);letter-spacing:-.04em;margin:24px 0 4px}
+p,small{color:#bbcecc}p{margin:6px 0 18px}small{font-size:13px}
+section{border-radius:16px;margin:18px 0;background:#192929;padding:clamp(14px,3vw,24px)}
+button{font:inherit;background:#223839;color:inherit;border:1px solid #395554;border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:#aaf3c6}button[aria-pressed=true]{background:#abf1ca;color:#122323;border-color:transparent}
+#sounds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#sounds button{padding:10px 4px;font-size:14px}
+audio{width:100%;margin:15px 0 10px}#decisions{display:flex;gap:2px;margin:8px 0}
+#decisions i{height:12px;flex:1;background:#435854}#decisions i.changed{background:#ffb672}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 0;border-bottom:1px solid #354b47}th{font-size:14px}td:first-child,th:first-child{text-align:left}
+a{color:#abf1ca}@media(max-width:480px){#sounds{grid-template-columns:repeat(2,1fr)}th,td{font-size:13px}nav button{padding:6px 10px}}
+</style>
+<main>
+<header>Com-Mute <small>Local test · 3 seconds per clip</small></header>
+<h1>Which voice got quieter?</h1>
+<p>Play the voice sample first. Then compare the original mix, current mute and new check.</p>
+<div class="line"><nav id="cases" aria-label="Test clip"></nav><small id="mode"></small></div>
+<section>
+<p id="note"></p>
+<div id="sounds" role="group" aria-label="Audio track"></div>
+<audio controls preload="metadata" id="player"></audio>
+<div class="line"><small id="track" role="status"></small><label><input id="loop" type="checkbox"> Repeat</label></div>
+<div id="decisions" aria-hidden="true"></div>
+<small id="count"></small>
+</section>
+<table>
+<thead><tr><th>Reduction</th><th>Selected voice</th><th>Other voice *</th></tr></thead>
+<tbody id="loss"></tbody>
+</table>
+<p><small>* Largest loss among other speakers. The goal is at least 15 dB for the selected voice and at most 3 dB for others.</small></p>
+<small>VoxLock estimates what to remove. The new check reduces subtraction when a different known voice scores higher.
+The ideal mix omits the selected voice. These tests use <a href="https://www.openslr.org/12/">LibriSpeech</a>,
+<a href="https://wham.whisper.ai/">WHAM!</a> and <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">stadium audio</a>.
+Keep these test clips local.</small>
+</main>
+<script>
+const clips = __CLIPS__;
+const labels = ['Voice sample','Original mix','VoxLock estimate','Current mute','New check','Ideal mix'];
+const el = id => document.getElementById(id);
+const player = el('player');
+let current;
+function buttons(id, labels, select) {
+    return labels.map((label, index) => {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.onclick = () => select(index);
+        el(id).append(b);
+        return b;
+    });
+}
+function choose(buttons, index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+}
+function sound(index, play) {
+    player.pause();
+    choose(sounds, index);
+    el('track').textContent = labels[index];
+    player.src = current.audio[index];
+    if (play) player.play().catch(e => {
+        if (e.name !== 'AbortError') el('track').textContent = 'Press Play to start the clip.';
+    });
+}
+function show(index) {
+    current = Object.values(clips)[index];
+    choose(cases, index);
+    el('mode').textContent = current.mode;
+    el('note').textContent = current.note;
+    el('decisions').replaceChildren(...current.changes.map(changed => {
+        const block = document.createElement('i');
+        if (changed) block.className = 'changed';
+        return block;
+    }));
+    const n = current.changes.filter(Boolean).length;
+    el('count').textContent = 'The new check reduced subtraction in ' + n + ' of ' +
+        current.changes.length + ' decisions. Orange marks those decisions.';
+    el('loss').replaceChildren();
+    current.scores.forEach((s, i) => {
+        const row = el('loss').insertRow();
+        row.insertCell().textContent = labels[3+i];
+        row.insertCell().textContent = s.target_db == null ? 'Absent' : s.target_db.toFixed(2) + ' dB';
+        row.insertCell().textContent = Math.max(...s.other_db).toFixed(2) + ' dB';
+    });
+    sound(0, false);
+}
+const cases = buttons('cases', Object.keys(clips), show);
+const sounds = buttons('sounds', labels, i => sound(i, true));
+el('loop').onchange = () => { player.loop = el('loop').checked; };
+show(0);
+</script>
+</html>
