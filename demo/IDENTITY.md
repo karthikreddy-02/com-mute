@@ -32,7 +32,7 @@ On the 24 extra overlap mixes, the pass counts stayed at nine and eleven.
 Without the selected voice, comparing voices improved preservation from 23/24 to 24/24 with the default filter.
 The wider filter improved from 20/24 to 22/24.
 
-**Keep the current check.** Next, test whether a separate estimate of the other voice can protect it during subtraction.
+**Keep the current check.** The [four-voice experiment](FOUR_VOICES.md) tests separate estimates for the other speakers.
 
 ## Three examples
 

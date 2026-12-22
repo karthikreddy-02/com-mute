@@ -15,6 +15,10 @@ Listen for Voice 2 while Com-Mute reduces Voice 3. [See the conversion tests and
 [Why does the wrong speaker get quieter?](demo/IDENTITY.md) We tested a second speaker check on the same audio.
 The comparison runs offline. The installed filter still uses the original speaker check.
 
+[Can four parallel estimates protect the other three voices?](demo/FOUR_VOICES.md)
+Protection reduced the damage to other voices. Only 3 of 96 mute choices passed during four-way overlap.
+The current filter passed 5 of 96 on the same audio.
+
 **[Listen to a four-voice test](docs/listen.html)**. Download the HTML file and open it locally.
 Select **Preview Voice 3**. Press **Play** and compare **Regular**, **0.77 seconds**, **1 second** and **Ideal**.
 The page contains the real extension output and works offline. The ideal mix uses the separate source recordings.

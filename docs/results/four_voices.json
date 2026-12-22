@@ -1,0 +1,8282 @@
+{
+  "summary": {
+    "simultaneous": {
+      "current": {
+        "tests": 96,
+        "passes": 5,
+        "target_at_least_15db": 12,
+        "others_over_3db": 53,
+        "median_target_db": 4.32,
+        "median_worst_other_db": 3.2,
+        "median_error_db": -6.83
+      },
+      "protect": {
+        "tests": 96,
+        "passes": 3,
+        "target_at_least_15db": 9,
+        "others_over_3db": 37,
+        "median_target_db": 3.37,
+        "median_worst_other_db": 2.16,
+        "median_error_db": -7.04
+      },
+      "matched": {
+        "tests": 96,
+        "passes": 3,
+        "target_at_least_15db": 10,
+        "others_over_3db": 44,
+        "median_target_db": 3.83,
+        "median_worst_other_db": 2.76,
+        "median_error_db": -7.15
+      },
+      "new_passes": 1,
+      "lost_passes": 3,
+      "lower_error": 65
+    },
+    "whole": {
+      "current": {
+        "tests": 96,
+        "passes": 5,
+        "target_at_least_15db": 11,
+        "others_over_3db": 48,
+        "median_target_db": 4.84,
+        "median_worst_other_db": 3.04,
+        "median_error_db": -6.94
+      },
+      "protect": {
+        "tests": 96,
+        "passes": 6,
+        "target_at_least_15db": 11,
+        "others_over_3db": 34,
+        "median_target_db": 4.09,
+        "median_worst_other_db": 2.12,
+        "median_error_db": -7.22
+      },
+      "matched": {
+        "tests": 96,
+        "passes": 5,
+        "target_at_least_15db": 11,
+        "others_over_3db": 40,
+        "median_target_db": 4.13,
+        "median_worst_other_db": 2.57,
+        "median_error_db": -7.09
+      },
+      "new_passes": 1,
+      "lost_passes": 0,
+      "lower_error": 68
+    },
+    "stadium": {
+      "current": {
+        "tests": 12,
+        "passes": 5,
+        "target_at_least_15db": 7,
+        "others_over_3db": 6,
+        "median_target_db": 16.72,
+        "median_worst_other_db": 3.24,
+        "median_error_db": -5.35
+      },
+      "protect": {
+        "tests": 12,
+        "passes": 5,
+        "target_at_least_15db": 6,
+        "others_over_3db": 5,
+        "median_target_db": 15.5,
+        "median_worst_other_db": 2.22,
+        "median_error_db": -5.4
+      },
+      "matched": {
+        "tests": 12,
+        "passes": 5,
+        "target_at_least_15db": 6,
+        "others_over_3db": 5,
+        "median_target_db": 15.25,
+        "median_worst_other_db": 2.76,
+        "median_error_db": -5.56
+      },
+      "new_passes": 0,
+      "lost_passes": 0,
+      "lower_error": 7
+    },
+    "replays": {
+      "current": {
+        "tests": 6,
+        "passes": 0,
+        "target_at_least_15db": 0,
+        "others_over_3db": 6,
+        "median_target_db": 5.5,
+        "median_worst_other_db": 8.12,
+        "median_error_db": -0.34
+      },
+      "protect": {
+        "tests": 6,
+        "passes": 1,
+        "target_at_least_15db": 0,
+        "others_over_3db": 5,
+        "median_target_db": 4.87,
+        "median_worst_other_db": 5.55,
+        "median_error_db": -0.67
+      },
+      "matched": {
+        "tests": 6,
+        "passes": 1,
+        "target_at_least_15db": 0,
+        "others_over_3db": 5,
+        "median_target_db": 5.32,
+        "median_worst_other_db": 6.59,
+        "median_error_db": -0.59
+      },
+      "new_passes": 1,
+      "lost_passes": 0,
+      "lower_error": 5
+    }
+  },
+  "simultaneous_seconds": 29.9,
+  "startup_blocks_excluded": 21,
+  "parallel_ms_per_40ms": {
+    "blocks": 1296,
+    "mean_ms": 44.43,
+    "p50_p95_max_ms": [
+      53.19,
+      69.74,
+      132.87
+    ],
+    "over_40ms": 653
+  },
+  "serial_check_ms_per_40ms": {
+    "clips": [
+      "M00",
+      "V07"
+    ],
+    "parallel": {
+      "blocks": 108,
+      "mean_ms": 43.34,
+      "p50_p95_max_ms": [
+        40.49,
+        64.71,
+        114.17
+      ],
+      "over_40ms": 54
+    },
+    "serial": {
+      "blocks": 108,
+      "mean_ms": 155.52,
+      "p50_p95_max_ms": [
+        149.54,
+        229.48,
+        245.5
+      ],
+      "over_40ms": 108
+    }
+  },
+  "demo": {
+    "current": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.12,
+        -3.63,
+        -26.15,
+        -0.5,
+        -2.98
+      ],
+      "error_improvement_db": 8.02
+    },
+    "protect": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.09,
+        -2.43,
+        -24.45,
+        -0.34,
+        -2.61
+      ],
+      "error_improvement_db": 9.18
+    },
+    "matched": {
+      "gain_db_voices_1_2_3_4_crowd": [
+        -0.12,
+        -3.5,
+        -22.42,
+        -0.48,
+        -2.88
+      ],
+      "error_improvement_db": 8.17
+    }
+  },
+  "diagnosis": {
+    "closest_to_expected": 56,
+    "all_correct": 1,
+    "any_output_passes": {
+      "current": 5,
+      "protect": 3
+    },
+    "distinct_histogram": {
+      "0": 0,
+      "1": 2,
+      "2": 12,
+      "3": 9,
+      "4": 1
+    }
+  },
+  "per_clip_diagnosis": {
+    "M00": {
+      "closest": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "similarities": [
+        [
+          0.3083,
+          0.079,
+          0.1635,
+          0.7929
+        ],
+        [
+          0.0819,
+          0.1509,
+          0.8172,
+          0.0843
+        ],
+        [
+          0.086,
+          0.1487,
+          0.9408,
+          0.09
+        ],
+        [
+          0.1117,
+          0.1036,
+          0.1856,
+          0.8799
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [
+          4
+        ],
+        "protect": []
+      }
+    },
+    "M01": {
+      "closest": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "similarities": [
+        [
+          0.8965,
+          0.0583,
+          0.0648,
+          0.0881
+        ],
+        [
+          0.0841,
+          0.7283,
+          0.14,
+          0.1562
+        ],
+        [
+          0.0472,
+          0.6094,
+          0.6918,
+          0.1523
+        ],
+        [
+          0.6369,
+          0.1014,
+          0.1726,
+          0.2668
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M02": {
+      "closest": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "similarities": [
+        [
+          0.6482,
+          0.3313,
+          0.0879,
+          0.1837
+        ],
+        [
+          0.0586,
+          0.1522,
+          0.7972,
+          0.1085
+        ],
+        [
+          0.0626,
+          0.1452,
+          0.9218,
+          0.0941
+        ],
+        [
+          0.0743,
+          0.1543,
+          0.8033,
+          0.0765
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M03": {
+      "closest": [
+        4,
+        2,
+        3,
+        4
+      ],
+      "similarities": [
+        [
+          0.1319,
+          0.2886,
+          0.039,
+          0.6328
+        ],
+        [
+          0.2331,
+          0.6674,
+          0.0614,
+          0.4215
+        ],
+        [
+          0.2363,
+          0.1774,
+          0.8892,
+          0.0638
+        ],
+        [
+          0.1078,
+          0.1168,
+          0.0428,
+          0.8072
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M04": {
+      "closest": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "similarities": [
+        [
+          0.1948,
+          0.9032,
+          0.1254,
+          0.1901
+        ],
+        [
+          0.1527,
+          0.8803,
+          0.0539,
+          0.1903
+        ],
+        [
+          0.0985,
+          0.0809,
+          0.6279,
+          0.5369
+        ],
+        [
+          0.2167,
+          0.6673,
+          0.2227,
+          0.3623
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M05": {
+      "closest": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "similarities": [
+        [
+          0.9136,
+          0.1296,
+          0.1417,
+          0.0582
+        ],
+        [
+          0.2595,
+          0.267,
+          0.2359,
+          0.1181
+        ],
+        [
+          0.2717,
+          0.2001,
+          0.4583,
+          0.1228
+        ],
+        [
+          0.0794,
+          0.1435,
+          0.2463,
+          0.7636
+        ]
+      ],
+      "distinct": 4,
+      "correct": 4,
+      "any_output_passes": {
+        "current": [
+          1
+        ],
+        "protect": [
+          1
+        ]
+      }
+    },
+    "M06": {
+      "closest": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "similarities": [
+        [
+          0.36,
+          0.4945,
+          0.3578,
+          0.3437
+        ],
+        [
+          0.2005,
+          0.6745,
+          0.3627,
+          0.2491
+        ],
+        [
+          0.171,
+          0.1698,
+          0.7175,
+          0.1575
+        ],
+        [
+          0.2116,
+          0.4449,
+          0.3382,
+          0.4308
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M07": {
+      "closest": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "similarities": [
+        [
+          0.4797,
+          0.1252,
+          0.6195,
+          0.1754
+        ],
+        [
+          0.1003,
+          0.6825,
+          0.1806,
+          0.3823
+        ],
+        [
+          0.5763,
+          0.1299,
+          0.593,
+          0.1045
+        ],
+        [
+          0.1269,
+          0.4913,
+          0.1643,
+          0.462
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M08": {
+      "closest": [
+        1,
+        3,
+        3,
+        4
+      ],
+      "similarities": [
+        [
+          0.5234,
+          0.1991,
+          0.2956,
+          0.0975
+        ],
+        [
+          0.2566,
+          0.2349,
+          0.5271,
+          0.3946
+        ],
+        [
+          0.4097,
+          0.1638,
+          0.6659,
+          0.2306
+        ],
+        [
+          0.3603,
+          0.2463,
+          0.4886,
+          0.5044
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M09": {
+      "closest": [
+        4,
+        2,
+        3,
+        4
+      ],
+      "similarities": [
+        [
+          0.4116,
+          0.0937,
+          0.1462,
+          0.6591
+        ],
+        [
+          0.1293,
+          0.6141,
+          0.3028,
+          0.1412
+        ],
+        [
+          0.1301,
+          0.4792,
+          0.4916,
+          0.1047
+        ],
+        [
+          0.304,
+          0.089,
+          0.1403,
+          0.816
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M10": {
+      "closest": [
+        1,
+        4,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.5078,
+          0.108,
+          0.2394,
+          0.3145
+        ],
+        [
+          0.0199,
+          0.0916,
+          0.1032,
+          0.8443
+        ],
+        [
+          0.0617,
+          0.1344,
+          0.2712,
+          0.7753
+        ],
+        [
+          0.0432,
+          0.1353,
+          0.145,
+          0.9502
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M11": {
+      "closest": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "similarities": [
+        [
+          0.7524,
+          0.2608,
+          0.3549,
+          0.2182
+        ],
+        [
+          0.182,
+          0.5563,
+          0.4222,
+          0.1942
+        ],
+        [
+          0.2488,
+          0.1662,
+          0.6305,
+          0.1282
+        ],
+        [
+          0.1236,
+          0.3856,
+          0.536,
+          0.115
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M12": {
+      "closest": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.6185,
+          0.3372,
+          0.1938,
+          0.3002
+        ],
+        [
+          0.5277,
+          0.3902,
+          0.1305,
+          0.2487
+        ],
+        [
+          0.2924,
+          0.1592,
+          0.2008,
+          0.8032
+        ],
+        [
+          0.253,
+          0.1114,
+          0.2382,
+          0.8179
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M13": {
+      "closest": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.759,
+          0.2552,
+          0.3079,
+          0.122
+        ],
+        [
+          0.183,
+          0.5333,
+          0.1692,
+          0.1706
+        ],
+        [
+          0.1535,
+          0.0423,
+          0.1216,
+          0.8405
+        ],
+        [
+          0.1422,
+          0.0568,
+          0.1561,
+          0.8886
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [
+          4
+        ],
+        "protect": []
+      }
+    },
+    "M14": {
+      "closest": [
+        1,
+        1,
+        3,
+        4
+      ],
+      "similarities": [
+        [
+          0.6721,
+          0.5097,
+          0.2503,
+          0.1542
+        ],
+        [
+          0.4803,
+          0.4793,
+          0.2616,
+          0.1392
+        ],
+        [
+          0.3795,
+          0.3523,
+          0.5466,
+          0.3091
+        ],
+        [
+          0.1431,
+          0.1146,
+          0.2545,
+          0.682
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "M15": {
+      "closest": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.8313,
+          0.2315,
+          0.1874,
+          0.1634
+        ],
+        [
+          0.4137,
+          0.5197,
+          0.3933,
+          0.1988
+        ],
+        [
+          0.2632,
+          0.2701,
+          0.2811,
+          0.4962
+        ],
+        [
+          0.1209,
+          0.0606,
+          0.11,
+          0.9037
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [
+          4
+        ],
+        "protect": [
+          4
+        ]
+      }
+    },
+    "V00": {
+      "closest": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "similarities": [
+        [
+          0.367,
+          0.224,
+          0.6095,
+          0.1227
+        ],
+        [
+          0.2308,
+          0.5113,
+          0.4586,
+          0.3038
+        ],
+        [
+          0.1483,
+          0.266,
+          0.8426,
+          0.2676
+        ],
+        [
+          0.2345,
+          0.2123,
+          0.7209,
+          0.1675
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "V01": {
+      "closest": [
+        1,
+        4,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.6358,
+          0.2485,
+          0.3158,
+          0.4011
+        ],
+        [
+          0.1164,
+          0.1567,
+          0.3418,
+          0.6169
+        ],
+        [
+          0.4367,
+          0.2471,
+          0.41,
+          0.5092
+        ],
+        [
+          0.1977,
+          0.0661,
+          0.1454,
+          0.8348
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "V02": {
+      "closest": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "similarities": [
+        [
+          0.4865,
+          0.2997,
+          0.3122,
+          0.4401
+        ],
+        [
+          0.3834,
+          0.4722,
+          0.3567,
+          0.2901
+        ],
+        [
+          0.3074,
+          0.5119,
+          0.4217,
+          0.285
+        ],
+        [
+          0.324,
+          0.5248,
+          0.3179,
+          0.2721
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "V03": {
+      "closest": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "similarities": [
+        [
+          0.7489,
+          0.1828,
+          0.2415,
+          0.1831
+        ],
+        [
+          0.1639,
+          0.4167,
+          0.3605,
+          0.3326
+        ],
+        [
+          0.3429,
+          0.4762,
+          0.15,
+          0.4365
+        ],
+        [
+          0.2771,
+          0.4749,
+          0.1887,
+          0.5194
+        ]
+      ],
+      "distinct": 3,
+      "correct": 3,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "V04": {
+      "closest": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.21,
+          0.6797,
+          0.2326,
+          0.593
+        ],
+        [
+          0.1331,
+          0.9078,
+          0.0496,
+          0.0869
+        ],
+        [
+          0.16,
+          0.1709,
+          0.3626,
+          0.8306
+        ],
+        [
+          0.0922,
+          0.5372,
+          0.1708,
+          0.7148
+        ]
+      ],
+      "distinct": 2,
+      "correct": 2,
+      "any_output_passes": {
+        "current": [
+          2
+        ],
+        "protect": []
+      }
+    },
+    "V05": {
+      "closest": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "similarities": [
+        [
+          0.2563,
+          0.1833,
+          0.4646,
+          0.3863
+        ],
+        [
+          0.3378,
+          0.1634,
+          0.4079,
+          0.6829
+        ],
+        [
+          0.2378,
+          0.1013,
+          0.3107,
+          0.7058
+        ],
+        [
+          0.1256,
+          0.0764,
+          0.1827,
+          0.9205
+        ]
+      ],
+      "distinct": 2,
+      "correct": 1,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "V06": {
+      "closest": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "similarities": [
+        [
+          0.7513,
+          0.1293,
+          0.2833,
+          0.179
+        ],
+        [
+          0.5281,
+          0.4275,
+          0.1876,
+          0.3364
+        ],
+        [
+          0.6637,
+          0.1975,
+          0.4152,
+          0.1322
+        ],
+        [
+          0.7515,
+          0.2121,
+          0.284,
+          0.2963
+        ]
+      ],
+      "distinct": 1,
+      "correct": 1,
+      "any_output_passes": {
+        "current": [],
+        "protect": []
+      }
+    },
+    "V07": {
+      "closest": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "similarities": [
+        [
+          0.1725,
+          0.7643,
+          0.1351,
+          0.1845
+        ],
+        [
+          0.0727,
+          0.9501,
+          0.0729,
+          0.0745
+        ],
+        [
+          0.0738,
+          0.8798,
+          0.1351,
+          0.0964
+        ],
+        [
+          0.128,
+          0.7647,
+          0.1417,
+          0.1759
+        ]
+      ],
+      "distinct": 1,
+      "correct": 1,
+      "any_output_passes": {
+        "current": [],
+        "protect": [
+          2
+        ]
+      }
+    }
+  },
+  "cases": {
+    "simultaneous": [
+      {
+        "clip": "M00",
+        "selected": 1,
+        "current": {
+          "target_db": 3.135,
+          "other_db": [
+            1.136,
+            0.818,
+            9.776
+          ],
+          "error_db": -4.911,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.871,
+          "other_db": [
+            0.582,
+            0.36,
+            7.293
+          ],
+          "error_db": -5.489,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.844,
+          "other_db": [
+            1.042,
+            0.752,
+            8.46
+          ],
+          "error_db": -5.241,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M00",
+        "selected": 2,
+        "current": {
+          "target_db": 1.244,
+          "other_db": [
+            0.303,
+            2.834,
+            0.278
+          ],
+          "error_db": -9.785,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.535,
+          "other_db": [
+            0.039,
+            0.982,
+            0.067
+          ],
+          "error_db": -11.263,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.895,
+          "other_db": [
+            0.222,
+            1.981,
+            0.204
+          ],
+          "error_db": -10.787,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M00",
+        "selected": 3,
+        "current": {
+          "target_db": 24.565,
+          "other_db": [
+            0.933,
+            4.17,
+            0.878
+          ],
+          "error_db": -9.73,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 21.965,
+          "other_db": [
+            0.67,
+            3.963,
+            0.64
+          ],
+          "error_db": -9.816,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 21.902,
+          "other_db": [
+            0.91,
+            4.05,
+            0.857
+          ],
+          "error_db": -9.817,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M00",
+        "selected": 4,
+        "current": {
+          "target_db": 16.578,
+          "other_db": [
+            1.133,
+            1.737,
+            1.113
+          ],
+          "error_db": -10.909,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 14.379,
+          "other_db": [
+            0.535,
+            1.012,
+            0.596
+          ],
+          "error_db": -11.596,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 15.175,
+          "other_db": [
+            1.097,
+            1.679,
+            1.077
+          ],
+          "error_db": -10.995,
+          "passed": true
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 1,
+        "current": {
+          "target_db": 14.092,
+          "other_db": [
+            0.463,
+            0.604,
+            1.441
+          ],
+          "error_db": -10.519,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.613,
+          "other_db": [
+            0.204,
+            0.258,
+            1.124
+          ],
+          "error_db": -10.632,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.602,
+          "other_db": [
+            0.456,
+            0.595,
+            1.419
+          ],
+          "error_db": -10.514,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 2,
+        "current": {
+          "target_db": 4.414,
+          "other_db": [
+            0.433,
+            0.759,
+            1.508
+          ],
+          "error_db": -6.096,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.029,
+          "other_db": [
+            0.104,
+            0.147,
+            0.809
+          ],
+          "error_db": -4.989,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.882,
+          "other_db": [
+            0.391,
+            0.684,
+            1.353
+          ],
+          "error_db": -5.913,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 3,
+        "current": {
+          "target_db": 19.126,
+          "other_db": [
+            0.545,
+            10.465,
+            3.52
+          ],
+          "error_db": -5.02,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 18.268,
+          "other_db": [
+            0.326,
+            9.986,
+            2.985
+          ],
+          "error_db": -5.145,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 18.239,
+          "other_db": [
+            0.537,
+            10.197,
+            3.462
+          ],
+          "error_db": -5.121,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 4,
+        "current": {
+          "target_db": 1.952,
+          "other_db": [
+            2.612,
+            0.355,
+            0.709
+          ],
+          "error_db": -9.214,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.466,
+          "other_db": [
+            1.205,
+            0.107,
+            0.182
+          ],
+          "error_db": -10.049,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.614,
+          "other_db": [
+            2.143,
+            0.298,
+            0.594
+          ],
+          "error_db": -9.595,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 1,
+        "current": {
+          "target_db": 6.283,
+          "other_db": [
+            1.97,
+            0.249,
+            1.315
+          ],
+          "error_db": -11.478,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.979,
+          "other_db": [
+            1.381,
+            0.105,
+            1.126
+          ],
+          "error_db": -11.732,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.958,
+          "other_db": [
+            1.891,
+            0.24,
+            1.265
+          ],
+          "error_db": -11.534,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 2,
+        "current": {
+          "target_db": 1.579,
+          "other_db": [
+            0.799,
+            6.205,
+            1.404
+          ],
+          "error_db": -3.682,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.257,
+          "other_db": [
+            0.377,
+            4.358,
+            1.227
+          ],
+          "error_db": -4.318,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.361,
+          "other_db": [
+            0.693,
+            5.124,
+            1.212
+          ],
+          "error_db": -4.338,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 3,
+        "current": {
+          "target_db": 14.175,
+          "other_db": [
+            1.193,
+            2.079,
+            1.663
+          ],
+          "error_db": -6.647,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.892,
+          "other_db": [
+            0.897,
+            1.864,
+            1.415
+          ],
+          "error_db": -6.672,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 14.029,
+          "other_db": [
+            1.188,
+            2.07,
+            1.655
+          ],
+          "error_db": -6.637,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 4,
+        "current": {
+          "target_db": 0.647,
+          "other_db": [
+            0.686,
+            1.063,
+            3.749
+          ],
+          "error_db": -6.347,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.274,
+          "other_db": [
+            0.351,
+            0.703,
+            2.189
+          ],
+          "error_db": -7.055,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.458,
+          "other_db": [
+            0.485,
+            0.747,
+            2.507
+          ],
+          "error_db": -7.542,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 1,
+        "current": {
+          "target_db": 0.572,
+          "other_db": [
+            1.11,
+            0.122,
+            2.791
+          ],
+          "error_db": -8.314,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.217,
+          "other_db": [
+            0.328,
+            0.039,
+            1.532
+          ],
+          "error_db": -8.49,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.463,
+          "other_db": [
+            0.893,
+            0.1,
+            2.199
+          ],
+          "error_db": -8.66,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 2,
+        "current": {
+          "target_db": 6.03,
+          "other_db": [
+            1.974,
+            0.306,
+            3.62
+          ],
+          "error_db": -7.726,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.516,
+          "other_db": [
+            1.432,
+            0.158,
+            1.771
+          ],
+          "error_db": -8.113,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.548,
+          "other_db": [
+            1.849,
+            0.288,
+            3.368
+          ],
+          "error_db": -7.772,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 3,
+        "current": {
+          "target_db": 20.111,
+          "other_db": [
+            5.709,
+            2.167,
+            1.068
+          ],
+          "error_db": -7.467,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 19.66,
+          "other_db": [
+            5.116,
+            1.77,
+            0.904
+          ],
+          "error_db": -7.641,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 19.384,
+          "other_db": [
+            5.632,
+            2.144,
+            1.057
+          ],
+          "error_db": -7.511,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 4,
+        "current": {
+          "target_db": 8.404,
+          "other_db": [
+            0.901,
+            0.809,
+            0.255
+          ],
+          "error_db": -10.49,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.868,
+          "other_db": [
+            0.432,
+            0.345,
+            0.098
+          ],
+          "error_db": -10.315,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.838,
+          "other_db": [
+            0.862,
+            0.774,
+            0.244
+          ],
+          "error_db": -10.447,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 1,
+        "current": {
+          "target_db": 0.86,
+          "other_db": [
+            1.693,
+            0.396,
+            0.46
+          ],
+          "error_db": -9.951,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.222,
+          "other_db": [
+            0.342,
+            0.055,
+            0.076
+          ],
+          "error_db": -10.229,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.248,
+          "other_db": [
+            0.412,
+            0.107,
+            0.12
+          ],
+          "error_db": -10.235,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 2,
+        "current": {
+          "target_db": 14.324,
+          "other_db": [
+            3.488,
+            0.822,
+            2.403
+          ],
+          "error_db": -6.479,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.406,
+          "other_db": [
+            3.103,
+            0.567,
+            2.086
+          ],
+          "error_db": -6.214,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.531,
+          "other_db": [
+            3.393,
+            0.803,
+            2.341
+          ],
+          "error_db": -6.503,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 3,
+        "current": {
+          "target_db": 10.323,
+          "other_db": [
+            1.601,
+            0.432,
+            5.899
+          ],
+          "error_db": -7.838,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 9.822,
+          "other_db": [
+            1.234,
+            0.219,
+            4.883
+          ],
+          "error_db": -8.204,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.418,
+          "other_db": [
+            1.519,
+            0.411,
+            5.502
+          ],
+          "error_db": -8.099,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 4,
+        "current": {
+          "target_db": 2.403,
+          "other_db": [
+            2.462,
+            3.242,
+            1.755
+          ],
+          "error_db": -5.194,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.579,
+          "other_db": [
+            1.633,
+            1.556,
+            0.671
+          ],
+          "error_db": -5.462,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.943,
+          "other_db": [
+            1.998,
+            2.596,
+            1.431
+          ],
+          "error_db": -5.473,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 1,
+        "current": {
+          "target_db": 15.462,
+          "other_db": [
+            2.788,
+            2.704,
+            0.515
+          ],
+          "error_db": -8.649,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 15.268,
+          "other_db": [
+            2.601,
+            2.518,
+            0.355
+          ],
+          "error_db": -8.661,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 15.035,
+          "other_db": [
+            2.755,
+            2.671,
+            0.51
+          ],
+          "error_db": -8.645,
+          "passed": true
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 2,
+        "current": {
+          "target_db": 0.67,
+          "other_db": [
+            0.247,
+            0.472,
+            0.126
+          ],
+          "error_db": -11.64,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.29,
+          "other_db": [
+            0.072,
+            0.207,
+            0.025
+          ],
+          "error_db": -11.498,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.322,
+          "other_db": [
+            0.122,
+            0.228,
+            0.062
+          ],
+          "error_db": -11.561,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 3,
+        "current": {
+          "target_db": 1.627,
+          "other_db": [
+            0.443,
+            0.878,
+            0.221
+          ],
+          "error_db": -10.015,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.907,
+          "other_db": [
+            0.097,
+            0.4,
+            0.057
+          ],
+          "error_db": -9.643,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.048,
+          "other_db": [
+            0.293,
+            0.574,
+            0.147
+          ],
+          "error_db": -9.816,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 4,
+        "current": {
+          "target_db": 7.26,
+          "other_db": [
+            0.448,
+            2.45,
+            3.438
+          ],
+          "error_db": -6.467,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.082,
+          "other_db": [
+            0.263,
+            2.066,
+            3.027
+          ],
+          "error_db": -6.463,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.102,
+          "other_db": [
+            0.442,
+            2.41,
+            3.379
+          ],
+          "error_db": -6.462,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 1,
+        "current": {
+          "target_db": 2.067,
+          "other_db": [
+            2.592,
+            2.315,
+            2.268
+          ],
+          "error_db": -4.783,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.871,
+          "other_db": [
+            1.747,
+            1.395,
+            2.011
+          ],
+          "error_db": -5.032,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.784,
+          "other_db": [
+            2.228,
+            1.993,
+            1.954
+          ],
+          "error_db": -4.914,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 2,
+        "current": {
+          "target_db": 4.765,
+          "other_db": [
+            1.292,
+            2.871,
+            1.774
+          ],
+          "error_db": -5.819,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.506,
+          "other_db": [
+            0.922,
+            2.055,
+            1.276
+          ],
+          "error_db": -5.868,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.373,
+          "other_db": [
+            1.205,
+            2.658,
+            1.651
+          ],
+          "error_db": -5.781,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 3,
+        "current": {
+          "target_db": 6.338,
+          "other_db": [
+            1.064,
+            0.871,
+            0.884
+          ],
+          "error_db": -8.959,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.855,
+          "other_db": [
+            0.808,
+            0.641,
+            0.706
+          ],
+          "error_db": -8.762,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.235,
+          "other_db": [
+            1.051,
+            0.861,
+            0.874
+          ],
+          "error_db": -8.959,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 4,
+        "current": {
+          "target_db": 0.875,
+          "other_db": [
+            0.362,
+            0.682,
+            0.636
+          ],
+          "error_db": -7.292,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.496,
+          "other_db": [
+            0.133,
+            0.173,
+            0.197
+          ],
+          "error_db": -7.031,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.637,
+          "other_db": [
+            0.265,
+            0.499,
+            0.465
+          ],
+          "error_db": -7.153,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 1,
+        "current": {
+          "target_db": 4.233,
+          "other_db": [
+            1.382,
+            8.611,
+            1.858
+          ],
+          "error_db": -3.296,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.183,
+          "other_db": [
+            0.862,
+            7.312,
+            1.109
+          ],
+          "error_db": -3.096,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.784,
+          "other_db": [
+            1.256,
+            7.449,
+            1.685
+          ],
+          "error_db": -3.504,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 2,
+        "current": {
+          "target_db": 9.845,
+          "other_db": [
+            0.927,
+            1.872,
+            4.889
+          ],
+          "error_db": -7.034,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.988,
+          "other_db": [
+            0.572,
+            1.507,
+            4.429
+          ],
+          "error_db": -7.101,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.343,
+          "other_db": [
+            0.899,
+            1.813,
+            4.706
+          ],
+          "error_db": -7.144,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 3,
+        "current": {
+          "target_db": 9.888,
+          "other_db": [
+            6.486,
+            1.657,
+            1.232
+          ],
+          "error_db": -5.562,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 9.032,
+          "other_db": [
+            5.935,
+            1.244,
+            0.731
+          ],
+          "error_db": -5.735,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.027,
+          "other_db": [
+            6.025,
+            1.568,
+            1.168
+          ],
+          "error_db": -5.849,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 4,
+        "current": {
+          "target_db": 3.966,
+          "other_db": [
+            0.768,
+            3.748,
+            1.138
+          ],
+          "error_db": -6.648,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.209,
+          "other_db": [
+            0.461,
+            2.461,
+            0.653
+          ],
+          "error_db": -6.82,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.297,
+          "other_db": [
+            0.658,
+            3.122,
+            0.972
+          ],
+          "error_db": -6.938,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 1,
+        "current": {
+          "target_db": 2.606,
+          "other_db": [
+            1.33,
+            0.946,
+            0.72
+          ],
+          "error_db": -6.274,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.871,
+          "other_db": [
+            0.838,
+            0.316,
+            0.311
+          ],
+          "error_db": -5.909,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.246,
+          "other_db": [
+            1.158,
+            0.826,
+            0.63
+          ],
+          "error_db": -6.222,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 2,
+        "current": {
+          "target_db": 1.552,
+          "other_db": [
+            1.336,
+            1.802,
+            3.07
+          ],
+          "error_db": -7.276,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.893,
+          "other_db": [
+            0.678,
+            1.17,
+            1.785
+          ],
+          "error_db": -7.438,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.343,
+          "other_db": [
+            1.159,
+            1.557,
+            2.624
+          ],
+          "error_db": -7.521,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 3,
+        "current": {
+          "target_db": 5.964,
+          "other_db": [
+            5.271,
+            2.541,
+            4.15
+          ],
+          "error_db": -2.469,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.459,
+          "other_db": [
+            4.722,
+            2.133,
+            2.848
+          ],
+          "error_db": -2.383,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.456,
+          "other_db": [
+            4.839,
+            2.363,
+            3.831
+          ],
+          "error_db": -2.501,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 4,
+        "current": {
+          "target_db": 8.337,
+          "other_db": [
+            3.322,
+            2.913,
+            2.905
+          ],
+          "error_db": -8.014,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.764,
+          "other_db": [
+            2.458,
+            2.398,
+            2.032
+          ],
+          "error_db": -8.866,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.234,
+          "other_db": [
+            2.988,
+            2.627,
+            2.62
+          ],
+          "error_db": -8.492,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 1,
+        "current": {
+          "target_db": 7.251,
+          "other_db": [
+            0.771,
+            1.092,
+            5.055
+          ],
+          "error_db": -6.843,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.595,
+          "other_db": [
+            0.53,
+            0.735,
+            3.629
+          ],
+          "error_db": -7.454,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.439,
+          "other_db": [
+            0.711,
+            1.005,
+            4.555
+          ],
+          "error_db": -7.349,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 2,
+        "current": {
+          "target_db": 4.498,
+          "other_db": [
+            0.94,
+            1.532,
+            0.478
+          ],
+          "error_db": -8.753,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.512,
+          "other_db": [
+            0.543,
+            1.065,
+            0.229
+          ],
+          "error_db": -8.379,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.969,
+          "other_db": [
+            0.849,
+            1.378,
+            0.433
+          ],
+          "error_db": -8.768,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 3,
+        "current": {
+          "target_db": 3.109,
+          "other_db": [
+            1.019,
+            3.782,
+            0.394
+          ],
+          "error_db": -5.832,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.81,
+          "other_db": [
+            0.739,
+            3.049,
+            0.134
+          ],
+          "error_db": -5.779,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.919,
+          "other_db": [
+            0.964,
+            3.543,
+            0.374
+          ],
+          "error_db": -5.874,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 4,
+        "current": {
+          "target_db": 9.597,
+          "other_db": [
+            6.059,
+            0.849,
+            1.325
+          ],
+          "error_db": -5.722,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.954,
+          "other_db": [
+            5.15,
+            0.628,
+            0.916
+          ],
+          "error_db": -5.641,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.931,
+          "other_db": [
+            5.719,
+            0.814,
+            1.269
+          ],
+          "error_db": -5.714,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 1,
+        "current": {
+          "target_db": 2.46,
+          "other_db": [
+            0.4,
+            0.625,
+            0.398
+          ],
+          "error_db": -13.339,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.914,
+          "other_db": [
+            0.133,
+            0.263,
+            0.056
+          ],
+          "error_db": -13.268,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.989,
+          "other_db": [
+            0.332,
+            0.516,
+            0.33
+          ],
+          "error_db": -13.277,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 2,
+        "current": {
+          "target_db": 1.401,
+          "other_db": [
+            0.517,
+            0.751,
+            5.056
+          ],
+          "error_db": -5.566,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.612,
+          "other_db": [
+            0.148,
+            0.361,
+            2.666
+          ],
+          "error_db": -7.093,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.0,
+          "other_db": [
+            0.375,
+            0.541,
+            3.369
+          ],
+          "error_db": -7.278,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 3,
+        "current": {
+          "target_db": 1.525,
+          "other_db": [
+            0.641,
+            1.094,
+            2.246
+          ],
+          "error_db": -7.562,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.035,
+          "other_db": [
+            0.438,
+            0.449,
+            0.67
+          ],
+          "error_db": -8.547,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.861,
+          "other_db": [
+            0.37,
+            0.627,
+            1.246
+          ],
+          "error_db": -8.187,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 4,
+        "current": {
+          "target_db": 26.379,
+          "other_db": [
+            1.879,
+            4.6,
+            2.413
+          ],
+          "error_db": -6.275,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 26.334,
+          "other_db": [
+            1.78,
+            4.58,
+            2.287
+          ],
+          "error_db": -6.324,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 25.933,
+          "other_db": [
+            1.874,
+            4.584,
+            2.406
+          ],
+          "error_db": -6.287,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 1,
+        "current": {
+          "target_db": 9.055,
+          "other_db": [
+            3.232,
+            2.919,
+            3.776
+          ],
+          "error_db": -6.469,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.799,
+          "other_db": [
+            2.365,
+            2.226,
+            3.383
+          ],
+          "error_db": -6.854,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.307,
+          "other_db": [
+            3.041,
+            2.75,
+            3.547
+          ],
+          "error_db": -6.541,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 2,
+        "current": {
+          "target_db": 7.675,
+          "other_db": [
+            1.303,
+            3.054,
+            2.946
+          ],
+          "error_db": -7.067,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.92,
+          "other_db": [
+            0.703,
+            2.442,
+            2.191
+          ],
+          "error_db": -7.314,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.03,
+          "other_db": [
+            1.229,
+            2.857,
+            2.759
+          ],
+          "error_db": -7.324,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 3,
+        "current": {
+          "target_db": 2.641,
+          "other_db": [
+            1.072,
+            0.969,
+            1.167
+          ],
+          "error_db": -3.635,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.631,
+          "other_db": [
+            0.512,
+            0.386,
+            0.713
+          ],
+          "error_db": -2.854,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.238,
+          "other_db": [
+            0.926,
+            0.833,
+            1.004
+          ],
+          "error_db": -3.458,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 4,
+        "current": {
+          "target_db": 1.125,
+          "other_db": [
+            0.587,
+            2.735,
+            2.457
+          ],
+          "error_db": -7.751,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.484,
+          "other_db": [
+            0.179,
+            1.887,
+            1.569
+          ],
+          "error_db": -8.09,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.938,
+          "other_db": [
+            0.498,
+            2.239,
+            2.017
+          ],
+          "error_db": -8.403,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 1,
+        "current": {
+          "target_db": 5.486,
+          "other_db": [
+            5.193,
+            2.424,
+            1.597
+          ],
+          "error_db": -6.262,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.144,
+          "other_db": [
+            4.059,
+            1.584,
+            0.785
+          ],
+          "error_db": -5.923,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.866,
+          "other_db": [
+            4.615,
+            2.195,
+            1.453
+          ],
+          "error_db": -6.35,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 2,
+        "current": {
+          "target_db": 7.762,
+          "other_db": [
+            5.283,
+            1.825,
+            1.498
+          ],
+          "error_db": -6.926,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.571,
+          "other_db": [
+            4.503,
+            1.077,
+            1.243
+          ],
+          "error_db": -6.996,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.059,
+          "other_db": [
+            4.869,
+            1.709,
+            1.404
+          ],
+          "error_db": -7.331,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 3,
+        "current": {
+          "target_db": 4.211,
+          "other_db": [
+            3.286,
+            3.113,
+            8.296
+          ],
+          "error_db": -4.294,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.211,
+          "other_db": [
+            2.023,
+            1.789,
+            6.102
+          ],
+          "error_db": -5.081,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.558,
+          "other_db": [
+            2.797,
+            2.653,
+            6.705
+          ],
+          "error_db": -5.193,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 4,
+        "current": {
+          "target_db": 10.656,
+          "other_db": [
+            3.196,
+            2.376,
+            6.096
+          ],
+          "error_db": -4.388,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.938,
+          "other_db": [
+            1.937,
+            1.114,
+            5.156
+          ],
+          "error_db": -3.869,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.787,
+          "other_db": [
+            3.028,
+            2.257,
+            5.72
+          ],
+          "error_db": -4.404,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 1,
+        "current": {
+          "target_db": 16.313,
+          "other_db": [
+            5.301,
+            3.784,
+            0.75
+          ],
+          "error_db": -8.608,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 15.388,
+          "other_db": [
+            4.6,
+            3.426,
+            0.412
+          ],
+          "error_db": -8.793,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 15.031,
+          "other_db": [
+            5.094,
+            3.649,
+            0.728
+          ],
+          "error_db": -8.782,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 2,
+        "current": {
+          "target_db": 2.785,
+          "other_db": [
+            0.545,
+            0.567,
+            0.314
+          ],
+          "error_db": -11.739,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.021,
+          "other_db": [
+            0.123,
+            0.199,
+            0.154
+          ],
+          "error_db": -11.484,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.176,
+          "other_db": [
+            0.438,
+            0.456,
+            0.255
+          ],
+          "error_db": -11.652,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 3,
+        "current": {
+          "target_db": 1.173,
+          "other_db": [
+            1.476,
+            0.577,
+            6.891
+          ],
+          "error_db": -3.334,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.664,
+          "other_db": [
+            0.823,
+            0.236,
+            4.29
+          ],
+          "error_db": -4.066,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.903,
+          "other_db": [
+            1.132,
+            0.448,
+            4.859
+          ],
+          "error_db": -4.26,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 4,
+        "current": {
+          "target_db": 15.208,
+          "other_db": [
+            2.011,
+            1.177,
+            2.278
+          ],
+          "error_db": -6.641,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 14.001,
+          "other_db": [
+            1.052,
+            0.847,
+            1.784
+          ],
+          "error_db": -6.345,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 14.437,
+          "other_db": [
+            1.967,
+            1.152,
+            2.227
+          ],
+          "error_db": -6.665,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 1,
+        "current": {
+          "target_db": 10.434,
+          "other_db": [
+            8.767,
+            2.829,
+            2.014
+          ],
+          "error_db": -5.048,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 10.086,
+          "other_db": [
+            8.211,
+            2.52,
+            1.647
+          ],
+          "error_db": -5.158,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 10.054,
+          "other_db": [
+            8.48,
+            2.765,
+            1.97
+          ],
+          "error_db": -5.144,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 2,
+        "current": {
+          "target_db": 2.967,
+          "other_db": [
+            2.379,
+            1.295,
+            0.817
+          ],
+          "error_db": -6.735,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.482,
+          "other_db": [
+            1.139,
+            0.752,
+            0.439
+          ],
+          "error_db": -6.244,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.052,
+          "other_db": [
+            1.664,
+            0.922,
+            0.587
+          ],
+          "error_db": -6.832,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 3,
+        "current": {
+          "target_db": 3.386,
+          "other_db": [
+            2.103,
+            2.369,
+            2.279
+          ],
+          "error_db": -5.508,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.674,
+          "other_db": [
+            1.133,
+            1.23,
+            1.384
+          ],
+          "error_db": -5.52,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.843,
+          "other_db": [
+            1.787,
+            2.007,
+            1.934
+          ],
+          "error_db": -5.516,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 4,
+        "current": {
+          "target_db": 6.586,
+          "other_db": [
+            0.74,
+            0.67,
+            1.368
+          ],
+          "error_db": -9.56,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.731,
+          "other_db": [
+            0.328,
+            0.33,
+            0.916
+          ],
+          "error_db": -9.4,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.964,
+          "other_db": [
+            0.69,
+            0.624,
+            1.272
+          ],
+          "error_db": -9.623,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 1,
+        "current": {
+          "target_db": 13.687,
+          "other_db": [
+            5.733,
+            4.053,
+            1.789
+          ],
+          "error_db": -5.805,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 12.839,
+          "other_db": [
+            4.51,
+            3.105,
+            1.048
+          ],
+          "error_db": -6.123,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 12.451,
+          "other_db": [
+            5.415,
+            3.85,
+            1.71
+          ],
+          "error_db": -5.911,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 2,
+        "current": {
+          "target_db": 7.18,
+          "other_db": [
+            1.943,
+            4.359,
+            1.06
+          ],
+          "error_db": -9.882,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.232,
+          "other_db": [
+            0.884,
+            3.203,
+            0.343
+          ],
+          "error_db": -11.079,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.393,
+          "other_db": [
+            1.564,
+            3.407,
+            0.862
+          ],
+          "error_db": -10.722,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 3,
+        "current": {
+          "target_db": 1.011,
+          "other_db": [
+            0.451,
+            1.086,
+            0.978
+          ],
+          "error_db": -9.805,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.339,
+          "other_db": [
+            0.086,
+            0.247,
+            0.234
+          ],
+          "error_db": -9.697,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.503,
+          "other_db": [
+            0.227,
+            0.539,
+            0.487
+          ],
+          "error_db": -9.847,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 4,
+        "current": {
+          "target_db": 20.012,
+          "other_db": [
+            1.06,
+            1.493,
+            1.856
+          ],
+          "error_db": -9.74,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 19.12,
+          "other_db": [
+            0.795,
+            1.019,
+            1.564
+          ],
+          "error_db": -9.879,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 19.161,
+          "other_db": [
+            1.047,
+            1.474,
+            1.832
+          ],
+          "error_db": -9.784,
+          "passed": true
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 1,
+        "current": {
+          "target_db": 2.099,
+          "other_db": [
+            0.988,
+            1.775,
+            0.532
+          ],
+          "error_db": -8.609,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.695,
+          "other_db": [
+            0.558,
+            0.897,
+            0.132
+          ],
+          "error_db": -8.637,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.76,
+          "other_db": [
+            0.837,
+            1.493,
+            0.453
+          ],
+          "error_db": -8.76,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 2,
+        "current": {
+          "target_db": 1.55,
+          "other_db": [
+            0.755,
+            0.815,
+            0.919
+          ],
+          "error_db": -7.57,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.979,
+          "other_db": [
+            0.296,
+            0.151,
+            0.319
+          ],
+          "error_db": -7.271,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.77,
+          "other_db": [
+            0.384,
+            0.413,
+            0.468
+          ],
+          "error_db": -7.129,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 3,
+        "current": {
+          "target_db": 9.691,
+          "other_db": [
+            2.17,
+            3.696,
+            3.775
+          ],
+          "error_db": -5.419,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 9.38,
+          "other_db": [
+            1.921,
+            3.403,
+            3.741
+          ],
+          "error_db": -5.279,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.087,
+          "other_db": [
+            2.084,
+            3.535,
+            3.611
+          ],
+          "error_db": -5.373,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 4,
+        "current": {
+          "target_db": 0.773,
+          "other_db": [
+            1.313,
+            0.982,
+            2.219
+          ],
+          "error_db": -6.392,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.41,
+          "other_db": [
+            0.981,
+            0.604,
+            0.992
+          ],
+          "error_db": -6.569,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.702,
+          "other_db": [
+            1.188,
+            0.89,
+            1.998
+          ],
+          "error_db": -6.521,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 1,
+        "current": {
+          "target_db": 7.774,
+          "other_db": [
+            2.61,
+            4.441,
+            2.292
+          ],
+          "error_db": -7.53,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.438,
+          "other_db": [
+            2.412,
+            3.534,
+            1.384
+          ],
+          "error_db": -8.104,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.726,
+          "other_db": [
+            2.345,
+            3.944,
+            2.063
+          ],
+          "error_db": -7.804,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 2,
+        "current": {
+          "target_db": 1.252,
+          "other_db": [
+            0.77,
+            3.432,
+            2.823
+          ],
+          "error_db": -5.905,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.671,
+          "other_db": [
+            0.23,
+            2.551,
+            1.922
+          ],
+          "error_db": -6.361,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.133,
+          "other_db": [
+            0.698,
+            3.063,
+            2.528
+          ],
+          "error_db": -6.21,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 3,
+        "current": {
+          "target_db": 5.351,
+          "other_db": [
+            3.951,
+            2.338,
+            2.663
+          ],
+          "error_db": -7.653,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.418,
+          "other_db": [
+            2.621,
+            2.006,
+            1.613
+          ],
+          "error_db": -8.792,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.813,
+          "other_db": [
+            3.582,
+            2.139,
+            2.432
+          ],
+          "error_db": -8.035,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 4,
+        "current": {
+          "target_db": 8.698,
+          "other_db": [
+            2.387,
+            0.888,
+            2.21
+          ],
+          "error_db": -4.689,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.891,
+          "other_db": [
+            1.47,
+            0.647,
+            1.304
+          ],
+          "error_db": -4.367,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.97,
+          "other_db": [
+            2.249,
+            0.841,
+            2.084
+          ],
+          "error_db": -4.588,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 1,
+        "current": {
+          "target_db": 6.106,
+          "other_db": [
+            1.646,
+            1.986,
+            4.387
+          ],
+          "error_db": -8.474,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.701,
+          "other_db": [
+            1.16,
+            1.418,
+            4.056
+          ],
+          "error_db": -8.997,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.995,
+          "other_db": [
+            1.407,
+            1.692,
+            3.655
+          ],
+          "error_db": -8.976,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 2,
+        "current": {
+          "target_db": 2.102,
+          "other_db": [
+            3.444,
+            1.776,
+            2.064
+          ],
+          "error_db": -2.837,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.475,
+          "other_db": [
+            2.152,
+            1.131,
+            1.313
+          ],
+          "error_db": -2.648,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.767,
+          "other_db": [
+            2.858,
+            1.498,
+            1.736
+          ],
+          "error_db": -2.791,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 3,
+        "current": {
+          "target_db": 3.412,
+          "other_db": [
+            4.552,
+            3.755,
+            3.263
+          ],
+          "error_db": -3.321,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.225,
+          "other_db": [
+            3.426,
+            3.43,
+            2.524
+          ],
+          "error_db": -3.525,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.239,
+          "other_db": [
+            4.305,
+            3.561,
+            3.098
+          ],
+          "error_db": -3.401,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 4,
+        "current": {
+          "target_db": 2.052,
+          "other_db": [
+            3.093,
+            2.536,
+            1.7
+          ],
+          "error_db": -6.589,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.268,
+          "other_db": [
+            1.852,
+            1.993,
+            1.023
+          ],
+          "error_db": -6.734,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.665,
+          "other_db": [
+            2.48,
+            2.047,
+            1.385
+          ],
+          "error_db": -7.004,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 1,
+        "current": {
+          "target_db": 10.076,
+          "other_db": [
+            0.932,
+            5.164,
+            1.929
+          ],
+          "error_db": -7.258,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 10.053,
+          "other_db": [
+            0.789,
+            5.035,
+            1.683
+          ],
+          "error_db": -7.327,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.891,
+          "other_db": [
+            0.922,
+            5.095,
+            1.908
+          ],
+          "error_db": -7.287,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 2,
+        "current": {
+          "target_db": 0.487,
+          "other_db": [
+            0.207,
+            1.092,
+            0.647
+          ],
+          "error_db": -1.787,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.227,
+          "other_db": [
+            0.013,
+            0.446,
+            0.283
+          ],
+          "error_db": -1.548,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.383,
+          "other_db": [
+            0.163,
+            0.852,
+            0.517
+          ],
+          "error_db": -1.706,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 3,
+        "current": {
+          "target_db": 0.752,
+          "other_db": [
+            0.755,
+            0.896,
+            1.29
+          ],
+          "error_db": -10.437,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.191,
+          "other_db": [
+            0.187,
+            0.56,
+            0.633
+          ],
+          "error_db": -10.514,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.601,
+          "other_db": [
+            0.602,
+            0.714,
+            1.034
+          ],
+          "error_db": -10.678,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 4,
+        "current": {
+          "target_db": 2.714,
+          "other_db": [
+            0.996,
+            1.531,
+            1.637
+          ],
+          "error_db": -7.32,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.35,
+          "other_db": [
+            0.209,
+            1.284,
+            0.884
+          ],
+          "error_db": -7.324,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.192,
+          "other_db": [
+            0.815,
+            1.247,
+            1.333
+          ],
+          "error_db": -7.264,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 1,
+        "current": {
+          "target_db": 5.327,
+          "other_db": [
+            9.374,
+            2.749,
+            7.696
+          ],
+          "error_db": -4.394,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.701,
+          "other_db": [
+            6.418,
+            2.34,
+            6.216
+          ],
+          "error_db": -5.555,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.469,
+          "other_db": [
+            7.517,
+            2.361,
+            6.296
+          ],
+          "error_db": -5.386,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 2,
+        "current": {
+          "target_db": 15.21,
+          "other_db": [
+            2.928,
+            0.542,
+            0.801
+          ],
+          "error_db": -10.062,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 13.655,
+          "other_db": [
+            2.439,
+            0.318,
+            0.226
+          ],
+          "error_db": -9.494,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.442,
+          "other_db": [
+            2.764,
+            0.516,
+            0.761
+          ],
+          "error_db": -10.017,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 3,
+        "current": {
+          "target_db": 2.577,
+          "other_db": [
+            2.013,
+            0.986,
+            6.009
+          ],
+          "error_db": -5.258,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.02,
+          "other_db": [
+            1.288,
+            0.191,
+            4.162
+          ],
+          "error_db": -5.69,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.208,
+          "other_db": [
+            1.733,
+            0.855,
+            4.983
+          ],
+          "error_db": -5.537,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 4,
+        "current": {
+          "target_db": 8.871,
+          "other_db": [
+            1.642,
+            5.547,
+            1.633
+          ],
+          "error_db": -5.663,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.36,
+          "other_db": [
+            1.095,
+            3.001,
+            1.341
+          ],
+          "error_db": -6.709,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.592,
+          "other_db": [
+            1.482,
+            4.88,
+            1.474
+          ],
+          "error_db": -5.852,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 1,
+        "current": {
+          "target_db": 0.646,
+          "other_db": [
+            1.127,
+            1.313,
+            0.621
+          ],
+          "error_db": -6.078,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.329,
+          "other_db": [
+            0.587,
+            0.701,
+            0.13
+          ],
+          "error_db": -5.983,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.571,
+          "other_db": [
+            0.994,
+            1.155,
+            0.549
+          ],
+          "error_db": -6.081,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 2,
+        "current": {
+          "target_db": 1.134,
+          "other_db": [
+            0.963,
+            1.362,
+            1.244
+          ],
+          "error_db": -13.01,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.473,
+          "other_db": [
+            0.452,
+            0.512,
+            0.227
+          ],
+          "error_db": -14.295,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.693,
+          "other_db": [
+            0.588,
+            0.826,
+            0.754
+          ],
+          "error_db": -13.957,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 3,
+        "current": {
+          "target_db": 3.308,
+          "other_db": [
+            1.967,
+            2.044,
+            4.185
+          ],
+          "error_db": -5.218,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.478,
+          "other_db": [
+            1.773,
+            1.641,
+            2.16
+          ],
+          "error_db": -5.983,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.868,
+          "other_db": [
+            1.722,
+            1.79,
+            3.599
+          ],
+          "error_db": -5.612,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 4,
+        "current": {
+          "target_db": 24.465,
+          "other_db": [
+            1.819,
+            3.146,
+            4.472
+          ],
+          "error_db": -6.813,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 24.072,
+          "other_db": [
+            1.723,
+            2.806,
+            4.155
+          ],
+          "error_db": -6.906,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 22.057,
+          "other_db": [
+            1.778,
+            3.07,
+            4.354
+          ],
+          "error_db": -6.901,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 1,
+        "current": {
+          "target_db": 6.065,
+          "other_db": [
+            2.323,
+            4.592,
+            2.462
+          ],
+          "error_db": -1.496,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.787,
+          "other_db": [
+            1.872,
+            4.315,
+            1.999
+          ],
+          "error_db": -1.29,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.833,
+          "other_db": [
+            2.252,
+            4.431,
+            2.386
+          ],
+          "error_db": -1.463,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 2,
+        "current": {
+          "target_db": 3.253,
+          "other_db": [
+            1.568,
+            1.15,
+            2.089
+          ],
+          "error_db": -9.378,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.731,
+          "other_db": [
+            0.718,
+            0.777,
+            1.511
+          ],
+          "error_db": -9.622,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.74,
+          "other_db": [
+            1.341,
+            0.987,
+            1.778
+          ],
+          "error_db": -9.598,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 3,
+        "current": {
+          "target_db": 3.427,
+          "other_db": [
+            2.402,
+            1.736,
+            0.903
+          ],
+          "error_db": -8.387,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.43,
+          "other_db": [
+            1.224,
+            0.95,
+            0.347
+          ],
+          "error_db": -9.129,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.907,
+          "other_db": [
+            2.057,
+            1.495,
+            0.783
+          ],
+          "error_db": -8.69,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 4,
+        "current": {
+          "target_db": 4.222,
+          "other_db": [
+            5.53,
+            3.567,
+            4.226
+          ],
+          "error_db": -5.015,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.904,
+          "other_db": [
+            4.537,
+            2.795,
+            3.32
+          ],
+          "error_db": -5.821,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.524,
+          "other_db": [
+            4.553,
+            2.997,
+            3.527
+          ],
+          "error_db": -5.822,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 1,
+        "current": {
+          "target_db": 2.135,
+          "other_db": [
+            3.027,
+            0.97,
+            2.217
+          ],
+          "error_db": -7.688,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.555,
+          "other_db": [
+            1.186,
+            0.672,
+            1.58
+          ],
+          "error_db": -9.462,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.344,
+          "other_db": [
+            1.873,
+            0.627,
+            1.391
+          ],
+          "error_db": -9.161,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 2,
+        "current": {
+          "target_db": 21.602,
+          "other_db": [
+            3.152,
+            1.268,
+            2.097
+          ],
+          "error_db": -6.798,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 21.44,
+          "other_db": [
+            2.965,
+            1.114,
+            1.946
+          ],
+          "error_db": -6.814,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 21.387,
+          "other_db": [
+            3.143,
+            1.265,
+            2.092
+          ],
+          "error_db": -6.799,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 3,
+        "current": {
+          "target_db": 0.385,
+          "other_db": [
+            0.442,
+            1.32,
+            0.423
+          ],
+          "error_db": -7.044,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.133,
+          "other_db": [
+            0.076,
+            0.225,
+            0.073
+          ],
+          "error_db": -7.237,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.076,
+          "other_db": [
+            0.087,
+            0.252,
+            0.08
+          ],
+          "error_db": -7.18,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 4,
+        "current": {
+          "target_db": 2.771,
+          "other_db": [
+            2.129,
+            4.058,
+            1.318
+          ],
+          "error_db": -6.874,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.313,
+          "other_db": [
+            1.469,
+            2.143,
+            1.065
+          ],
+          "error_db": -8.627,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.913,
+          "other_db": [
+            1.488,
+            2.742,
+            0.935
+          ],
+          "error_db": -8.744,
+          "passed": false
+        }
+      }
+    ],
+    "whole": [
+      {
+        "clip": "M00",
+        "selected": 1,
+        "current": {
+          "target_db": 3.201,
+          "other_db": [
+            0.542,
+            1.53,
+            9.562
+          ],
+          "error_db": -4.178,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.818,
+          "other_db": [
+            0.228,
+            0.737,
+            7.926
+          ],
+          "error_db": -4.714,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.902,
+          "other_db": [
+            0.498,
+            1.4,
+            8.29
+          ],
+          "error_db": -4.738,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M00",
+        "selected": 2,
+        "current": {
+          "target_db": 2.751,
+          "other_db": [
+            0.411,
+            2.137,
+            0.133
+          ],
+          "error_db": -9.567,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.291,
+          "other_db": [
+            0.108,
+            0.711,
+            0.048
+          ],
+          "error_db": -10.139,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.926,
+          "other_db": [
+            0.301,
+            1.513,
+            0.098
+          ],
+          "error_db": -9.773,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M00",
+        "selected": 3,
+        "current": {
+          "target_db": 23.562,
+          "other_db": [
+            1.033,
+            1.85,
+            0.455
+          ],
+          "error_db": -11.845,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 21.591,
+          "other_db": [
+            0.755,
+            1.601,
+            0.222
+          ],
+          "error_db": -12.187,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 21.169,
+          "other_db": [
+            1.009,
+            1.804,
+            0.444
+          ],
+          "error_db": -11.928,
+          "passed": true
+        }
+      },
+      {
+        "clip": "M00",
+        "selected": 4,
+        "current": {
+          "target_db": 14.32,
+          "other_db": [
+            1.578,
+            0.966,
+            1.397
+          ],
+          "error_db": -7.026,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.726,
+          "other_db": [
+            0.922,
+            0.603,
+            0.673
+          ],
+          "error_db": -7.467,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.272,
+          "other_db": [
+            1.526,
+            0.935,
+            1.351
+          ],
+          "error_db": -7.072,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 1,
+        "current": {
+          "target_db": 13.733,
+          "other_db": [
+            0.591,
+            0.507,
+            1.794
+          ],
+          "error_db": -9.784,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.344,
+          "other_db": [
+            0.367,
+            0.222,
+            1.491
+          ],
+          "error_db": -9.866,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.268,
+          "other_db": [
+            0.582,
+            0.5,
+            1.766
+          ],
+          "error_db": -9.795,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 2,
+        "current": {
+          "target_db": 4.182,
+          "other_db": [
+            0.343,
+            0.874,
+            1.504
+          ],
+          "error_db": -6.166,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.895,
+          "other_db": [
+            0.097,
+            0.308,
+            0.886
+          ],
+          "error_db": -5.134,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.684,
+          "other_db": [
+            0.31,
+            0.787,
+            1.349
+          ],
+          "error_db": -6.016,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 3,
+        "current": {
+          "target_db": 16.057,
+          "other_db": [
+            0.479,
+            8.452,
+            2.859
+          ],
+          "error_db": -5.285,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 15.312,
+          "other_db": [
+            0.251,
+            8.05,
+            2.421
+          ],
+          "error_db": -5.341,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 15.457,
+          "other_db": [
+            0.473,
+            8.262,
+            2.814
+          ],
+          "error_db": -5.374,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M01",
+        "selected": 4,
+        "current": {
+          "target_db": 1.73,
+          "other_db": [
+            3.396,
+            0.466,
+            0.791
+          ],
+          "error_db": -8.609,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.216,
+          "other_db": [
+            2.127,
+            0.184,
+            0.234
+          ],
+          "error_db": -9.219,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.433,
+          "other_db": [
+            2.762,
+            0.39,
+            0.661
+          ],
+          "error_db": -9.329,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 1,
+        "current": {
+          "target_db": 5.401,
+          "other_db": [
+            2.577,
+            0.142,
+            1.587
+          ],
+          "error_db": -10.538,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.23,
+          "other_db": [
+            2.131,
+            0.045,
+            1.346
+          ],
+          "error_db": -10.659,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.136,
+          "other_db": [
+            2.471,
+            0.137,
+            1.524
+          ],
+          "error_db": -10.581,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 2,
+        "current": {
+          "target_db": 1.012,
+          "other_db": [
+            0.56,
+            9.041,
+            1.3
+          ],
+          "error_db": -2.831,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.806,
+          "other_db": [
+            0.305,
+            6.527,
+            1.079
+          ],
+          "error_db": -3.62,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.879,
+          "other_db": [
+            0.487,
+            7.223,
+            1.124
+          ],
+          "error_db": -3.646,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 3,
+        "current": {
+          "target_db": 20.031,
+          "other_db": [
+            0.701,
+            1.203,
+            1.544
+          ],
+          "error_db": -8.197,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 19.737,
+          "other_db": [
+            0.526,
+            1.059,
+            1.347
+          ],
+          "error_db": -8.198,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 19.714,
+          "other_db": [
+            0.698,
+            1.197,
+            1.537
+          ],
+          "error_db": -8.193,
+          "passed": true
+        }
+      },
+      {
+        "clip": "M02",
+        "selected": 4,
+        "current": {
+          "target_db": 0.656,
+          "other_db": [
+            0.552,
+            0.908,
+            2.92
+          ],
+          "error_db": -8.009,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.331,
+          "other_db": [
+            0.307,
+            0.671,
+            1.282
+          ],
+          "error_db": -9.066,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.464,
+          "other_db": [
+            0.392,
+            0.646,
+            1.984
+          ],
+          "error_db": -9.181,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 1,
+        "current": {
+          "target_db": 1.224,
+          "other_db": [
+            3.281,
+            0.169,
+            2.438
+          ],
+          "error_db": -8.035,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.68,
+          "other_db": [
+            2.078,
+            0.067,
+            1.258
+          ],
+          "error_db": -8.501,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.984,
+          "other_db": [
+            2.57,
+            0.137,
+            1.93
+          ],
+          "error_db": -8.722,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 2,
+        "current": {
+          "target_db": 7.499,
+          "other_db": [
+            2.669,
+            0.227,
+            2.609
+          ],
+          "error_db": -8.194,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.99,
+          "other_db": [
+            2.103,
+            0.101,
+            1.2
+          ],
+          "error_db": -8.364,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.846,
+          "other_db": [
+            2.494,
+            0.214,
+            2.438
+          ],
+          "error_db": -8.24,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 3,
+        "current": {
+          "target_db": 23.109,
+          "other_db": [
+            3.911,
+            1.205,
+            1.042
+          ],
+          "error_db": -8.96,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 22.241,
+          "other_db": [
+            3.184,
+            0.998,
+            0.834
+          ],
+          "error_db": -9.115,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 22.07,
+          "other_db": [
+            3.864,
+            1.193,
+            1.031
+          ],
+          "error_db": -8.997,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M03",
+        "selected": 4,
+        "current": {
+          "target_db": 8.201,
+          "other_db": [
+            2.565,
+            1.204,
+            0.325
+          ],
+          "error_db": -10.304,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.743,
+          "other_db": [
+            1.997,
+            0.507,
+            0.127
+          ],
+          "error_db": -10.41,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.657,
+          "other_db": [
+            2.443,
+            1.151,
+            0.312
+          ],
+          "error_db": -10.311,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 1,
+        "current": {
+          "target_db": 0.617,
+          "other_db": [
+            1.753,
+            0.436,
+            0.427
+          ],
+          "error_db": -9.144,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.152,
+          "other_db": [
+            0.361,
+            0.063,
+            0.147
+          ],
+          "error_db": -9.56,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.171,
+          "other_db": [
+            0.426,
+            0.118,
+            0.113
+          ],
+          "error_db": -9.579,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 2,
+        "current": {
+          "target_db": 14.981,
+          "other_db": [
+            2.239,
+            0.968,
+            1.544
+          ],
+          "error_db": -6.836,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.695,
+          "other_db": [
+            1.87,
+            0.705,
+            1.292
+          ],
+          "error_db": -6.325,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 14.114,
+          "other_db": [
+            2.182,
+            0.945,
+            1.506
+          ],
+          "error_db": -6.81,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 3,
+        "current": {
+          "target_db": 9.683,
+          "other_db": [
+            3.16,
+            0.321,
+            4.218
+          ],
+          "error_db": -8.949,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 9.223,
+          "other_db": [
+            2.599,
+            0.154,
+            3.462
+          ],
+          "error_db": -9.359,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.867,
+          "other_db": [
+            2.98,
+            0.305,
+            3.96
+          ],
+          "error_db": -9.208,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M04",
+        "selected": 4,
+        "current": {
+          "target_db": 2.48,
+          "other_db": [
+            2.848,
+            4.173,
+            1.813
+          ],
+          "error_db": -4.786,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.834,
+          "other_db": [
+            2.111,
+            2.465,
+            0.739
+          ],
+          "error_db": -5.221,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.005,
+          "other_db": [
+            2.296,
+            3.305,
+            1.478
+          ],
+          "error_db": -5.351,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 1,
+        "current": {
+          "target_db": 15.47,
+          "other_db": [
+            3.446,
+            2.364,
+            0.471
+          ],
+          "error_db": -9.272,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 15.029,
+          "other_db": [
+            3.205,
+            2.127,
+            0.246
+          ],
+          "error_db": -9.251,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 15.042,
+          "other_db": [
+            3.402,
+            2.336,
+            0.466
+          ],
+          "error_db": -9.276,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 2,
+        "current": {
+          "target_db": 0.816,
+          "other_db": [
+            0.374,
+            0.446,
+            0.101
+          ],
+          "error_db": -12.336,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.314,
+          "other_db": [
+            0.11,
+            0.174,
+            0.019
+          ],
+          "error_db": -12.22,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.391,
+          "other_db": [
+            0.184,
+            0.216,
+            0.05
+          ],
+          "error_db": -12.299,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 3,
+        "current": {
+          "target_db": 1.536,
+          "other_db": [
+            0.633,
+            0.878,
+            0.215
+          ],
+          "error_db": -9.523,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.853,
+          "other_db": [
+            0.187,
+            0.353,
+            0.04
+          ],
+          "error_db": -9.228,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.991,
+          "other_db": [
+            0.418,
+            0.574,
+            0.142
+          ],
+          "error_db": -9.367,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M05",
+        "selected": 4,
+        "current": {
+          "target_db": 8.525,
+          "other_db": [
+            0.495,
+            2.196,
+            4.082
+          ],
+          "error_db": -6.076,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.345,
+          "other_db": [
+            0.31,
+            1.836,
+            3.688
+          ],
+          "error_db": -6.086,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.324,
+          "other_db": [
+            0.488,
+            2.161,
+            4.009
+          ],
+          "error_db": -6.072,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 1,
+        "current": {
+          "target_db": 2.417,
+          "other_db": [
+            2.159,
+            1.304,
+            2.65
+          ],
+          "error_db": -6.441,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.252,
+          "other_db": [
+            1.459,
+            0.702,
+            2.346
+          ],
+          "error_db": -6.772,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.08,
+          "other_db": [
+            1.863,
+            1.133,
+            2.276
+          ],
+          "error_db": -6.614,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 2,
+        "current": {
+          "target_db": 4.108,
+          "other_db": [
+            1.206,
+            1.757,
+            1.797
+          ],
+          "error_db": -5.879,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.77,
+          "other_db": [
+            0.858,
+            1.028,
+            1.282
+          ],
+          "error_db": -5.814,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.782,
+          "other_db": [
+            1.124,
+            1.635,
+            1.672
+          ],
+          "error_db": -5.823,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 3,
+        "current": {
+          "target_db": 11.927,
+          "other_db": [
+            1.039,
+            1.116,
+            0.903
+          ],
+          "error_db": -9.097,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 11.501,
+          "other_db": [
+            0.734,
+            0.919,
+            0.706
+          ],
+          "error_db": -8.965,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 11.647,
+          "other_db": [
+            1.027,
+            1.102,
+            0.892
+          ],
+          "error_db": -9.101,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M06",
+        "selected": 4,
+        "current": {
+          "target_db": 1.222,
+          "other_db": [
+            0.382,
+            0.548,
+            0.346
+          ],
+          "error_db": -8.213,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.818,
+          "other_db": [
+            0.152,
+            0.151,
+            0.101
+          ],
+          "error_db": -7.94,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.885,
+          "other_db": [
+            0.281,
+            0.402,
+            0.255
+          ],
+          "error_db": -8.02,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 1,
+        "current": {
+          "target_db": 4.539,
+          "other_db": [
+            1.152,
+            8.339,
+            1.813
+          ],
+          "error_db": -3.64,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.606,
+          "other_db": [
+            0.663,
+            7.091,
+            1.044
+          ],
+          "error_db": -3.439,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.049,
+          "other_db": [
+            1.049,
+            7.23,
+            1.645
+          ],
+          "error_db": -3.794,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 2,
+        "current": {
+          "target_db": 12.607,
+          "other_db": [
+            0.817,
+            1.891,
+            4.961
+          ],
+          "error_db": -7.338,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 11.733,
+          "other_db": [
+            0.529,
+            1.532,
+            4.499
+          ],
+          "error_db": -7.407,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 11.84,
+          "other_db": [
+            0.793,
+            1.831,
+            4.774
+          ],
+          "error_db": -7.447,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 3,
+        "current": {
+          "target_db": 9.57,
+          "other_db": [
+            6.298,
+            1.707,
+            1.208
+          ],
+          "error_db": -5.931,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.744,
+          "other_db": [
+            5.728,
+            1.13,
+            0.661
+          ],
+          "error_db": -6.242,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.752,
+          "other_db": [
+            5.855,
+            1.614,
+            1.145
+          ],
+          "error_db": -6.245,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M07",
+        "selected": 4,
+        "current": {
+          "target_db": 3.852,
+          "other_db": [
+            0.581,
+            2.868,
+            1.112
+          ],
+          "error_db": -7.358,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.089,
+          "other_db": [
+            0.334,
+            1.632,
+            0.629
+          ],
+          "error_db": -7.509,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.205,
+          "other_db": [
+            0.499,
+            2.41,
+            0.95
+          ],
+          "error_db": -7.602,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 1,
+        "current": {
+          "target_db": 1.658,
+          "other_db": [
+            0.926,
+            0.869,
+            0.902
+          ],
+          "error_db": -3.955,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.224,
+          "other_db": [
+            0.551,
+            0.266,
+            0.481
+          ],
+          "error_db": -3.689,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.44,
+          "other_db": [
+            0.809,
+            0.76,
+            0.788
+          ],
+          "error_db": -3.907,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 2,
+        "current": {
+          "target_db": 3.195,
+          "other_db": [
+            0.924,
+            1.594,
+            3.16
+          ],
+          "error_db": -7.983,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.615,
+          "other_db": [
+            0.488,
+            0.961,
+            2.282
+          ],
+          "error_db": -8.114,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.728,
+          "other_db": [
+            0.804,
+            1.38,
+            2.699
+          ],
+          "error_db": -8.196,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 3,
+        "current": {
+          "target_db": 5.779,
+          "other_db": [
+            2.351,
+            2.253,
+            2.761
+          ],
+          "error_db": -5.428,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.283,
+          "other_db": [
+            2.031,
+            1.597,
+            1.789
+          ],
+          "error_db": -5.462,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.293,
+          "other_db": [
+            2.188,
+            2.097,
+            2.565
+          ],
+          "error_db": -5.468,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M08",
+        "selected": 4,
+        "current": {
+          "target_db": 5.279,
+          "other_db": [
+            1.912,
+            3.161,
+            2.791
+          ],
+          "error_db": -7.412,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.628,
+          "other_db": [
+            1.487,
+            2.527,
+            2.039
+          ],
+          "error_db": -7.652,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.689,
+          "other_db": [
+            1.734,
+            2.847,
+            2.52
+          ],
+          "error_db": -7.695,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 1,
+        "current": {
+          "target_db": 6.899,
+          "other_db": [
+            0.59,
+            1.508,
+            4.937
+          ],
+          "error_db": -6.918,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.279,
+          "other_db": [
+            0.374,
+            1.194,
+            3.574
+          ],
+          "error_db": -7.45,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.141,
+          "other_db": [
+            0.545,
+            1.385,
+            4.452
+          ],
+          "error_db": -7.432,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 2,
+        "current": {
+          "target_db": 5.994,
+          "other_db": [
+            0.985,
+            1.432,
+            0.444
+          ],
+          "error_db": -9.058,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.842,
+          "other_db": [
+            0.606,
+            1.02,
+            0.205
+          ],
+          "error_db": -8.701,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.229,
+          "other_db": [
+            0.889,
+            1.289,
+            0.402
+          ],
+          "error_db": -9.09,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 3,
+        "current": {
+          "target_db": 2.847,
+          "other_db": [
+            1.001,
+            5.059,
+            0.383
+          ],
+          "error_db": -4.522,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.59,
+          "other_db": [
+            0.747,
+            4.179,
+            0.116
+          ],
+          "error_db": -4.509,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.676,
+          "other_db": [
+            0.947,
+            4.714,
+            0.363
+          ],
+          "error_db": -4.588,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M09",
+        "selected": 4,
+        "current": {
+          "target_db": 8.999,
+          "other_db": [
+            5.265,
+            0.718,
+            1.213
+          ],
+          "error_db": -6.335,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.312,
+          "other_db": [
+            4.367,
+            0.525,
+            0.766
+          ],
+          "error_db": -6.205,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.397,
+          "other_db": [
+            4.984,
+            0.688,
+            1.162
+          ],
+          "error_db": -6.321,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 1,
+        "current": {
+          "target_db": 4.0,
+          "other_db": [
+            0.851,
+            0.652,
+            0.413
+          ],
+          "error_db": -12.179,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.268,
+          "other_db": [
+            0.336,
+            0.273,
+            0.103
+          ],
+          "error_db": -12.245,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.175,
+          "other_db": [
+            0.701,
+            0.537,
+            0.342
+          ],
+          "error_db": -12.13,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 2,
+        "current": {
+          "target_db": 4.351,
+          "other_db": [
+            0.729,
+            1.283,
+            4.668
+          ],
+          "error_db": -5.775,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.632,
+          "other_db": [
+            0.34,
+            0.803,
+            2.396
+          ],
+          "error_db": -6.804,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.94,
+          "other_db": [
+            0.526,
+            0.916,
+            3.134
+          ],
+          "error_db": -6.98,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 3,
+        "current": {
+          "target_db": 2.163,
+          "other_db": [
+            0.984,
+            2.127,
+            1.944
+          ],
+          "error_db": -7.715,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.602,
+          "other_db": [
+            0.672,
+            0.958,
+            0.583
+          ],
+          "error_db": -8.498,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.201,
+          "other_db": [
+            0.565,
+            1.184,
+            1.087
+          ],
+          "error_db": -8.126,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M10",
+        "selected": 4,
+        "current": {
+          "target_db": 23.613,
+          "other_db": [
+            1.932,
+            9.744,
+            2.601
+          ],
+          "error_db": -4.332,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 23.339,
+          "other_db": [
+            1.762,
+            9.584,
+            2.362
+          ],
+          "error_db": -4.358,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 23.293,
+          "other_db": [
+            1.926,
+            9.696,
+            2.593
+          ],
+          "error_db": -4.348,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 1,
+        "current": {
+          "target_db": 9.099,
+          "other_db": [
+            3.665,
+            2.674,
+            3.477
+          ],
+          "error_db": -6.785,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.777,
+          "other_db": [
+            2.447,
+            2.006,
+            2.93
+          ],
+          "error_db": -7.254,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.345,
+          "other_db": [
+            3.444,
+            2.521,
+            3.27
+          ],
+          "error_db": -6.861,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 2,
+        "current": {
+          "target_db": 8.936,
+          "other_db": [
+            1.241,
+            2.523,
+            3.234
+          ],
+          "error_db": -7.918,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.15,
+          "other_db": [
+            0.649,
+            1.976,
+            2.558
+          ],
+          "error_db": -8.201,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.127,
+          "other_db": [
+            1.171,
+            2.366,
+            3.025
+          ],
+          "error_db": -8.188,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 3,
+        "current": {
+          "target_db": 2.869,
+          "other_db": [
+            1.043,
+            0.875,
+            1.188
+          ],
+          "error_db": -3.086,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.877,
+          "other_db": [
+            0.461,
+            0.381,
+            0.801
+          ],
+          "error_db": -2.28,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.425,
+          "other_db": [
+            0.901,
+            0.754,
+            1.021
+          ],
+          "error_db": -2.886,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M11",
+        "selected": 4,
+        "current": {
+          "target_db": 1.022,
+          "other_db": [
+            0.653,
+            2.854,
+            2.322
+          ],
+          "error_db": -7.987,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.38,
+          "other_db": [
+            0.235,
+            1.849,
+            1.494
+          ],
+          "error_db": -8.311,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.853,
+          "other_db": [
+            0.551,
+            2.334,
+            1.909
+          ],
+          "error_db": -8.607,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 1,
+        "current": {
+          "target_db": 7.448,
+          "other_db": [
+            4.2,
+            2.479,
+            1.359
+          ],
+          "error_db": -7.428,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.13,
+          "other_db": [
+            3.33,
+            1.638,
+            0.604
+          ],
+          "error_db": -7.185,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.51,
+          "other_db": [
+            3.758,
+            2.243,
+            1.238
+          ],
+          "error_db": -7.515,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 2,
+        "current": {
+          "target_db": 7.983,
+          "other_db": [
+            5.083,
+            2.432,
+            1.063
+          ],
+          "error_db": -7.584,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.834,
+          "other_db": [
+            3.825,
+            1.661,
+            0.845
+          ],
+          "error_db": -7.865,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.251,
+          "other_db": [
+            4.688,
+            2.271,
+            0.998
+          ],
+          "error_db": -7.974,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 3,
+        "current": {
+          "target_db": 3.889,
+          "other_db": [
+            2.759,
+            2.323,
+            8.626
+          ],
+          "error_db": -4.137,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.063,
+          "other_db": [
+            1.578,
+            1.269,
+            6.274
+          ],
+          "error_db": -4.948,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.294,
+          "other_db": [
+            2.359,
+            1.993,
+            6.942
+          ],
+          "error_db": -5.008,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M12",
+        "selected": 4,
+        "current": {
+          "target_db": 12.946,
+          "other_db": [
+            2.556,
+            1.732,
+            4.848
+          ],
+          "error_db": -5.493,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 11.31,
+          "other_db": [
+            1.528,
+            0.832,
+            4.011
+          ],
+          "error_db": -5.113,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 11.73,
+          "other_db": [
+            2.427,
+            1.649,
+            4.569
+          ],
+          "error_db": -5.508,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 1,
+        "current": {
+          "target_db": 17.307,
+          "other_db": [
+            4.621,
+            3.578,
+            0.714
+          ],
+          "error_db": -9.274,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 16.419,
+          "other_db": [
+            3.842,
+            3.217,
+            0.389
+          ],
+          "error_db": -9.626,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 15.855,
+          "other_db": [
+            4.448,
+            3.451,
+            0.693
+          ],
+          "error_db": -9.453,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 2,
+        "current": {
+          "target_db": 2.828,
+          "other_db": [
+            0.493,
+            0.779,
+            0.354
+          ],
+          "error_db": -12.006,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.136,
+          "other_db": [
+            0.109,
+            0.349,
+            0.148
+          ],
+          "error_db": -11.952,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.208,
+          "other_db": [
+            0.396,
+            0.624,
+            0.286
+          ],
+          "error_db": -11.985,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 3,
+        "current": {
+          "target_db": 1.393,
+          "other_db": [
+            1.256,
+            0.696,
+            6.847
+          ],
+          "error_db": -3.49,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.908,
+          "other_db": [
+            0.631,
+            0.321,
+            4.112
+          ],
+          "error_db": -4.361,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.07,
+          "other_db": [
+            0.966,
+            0.539,
+            4.831
+          ],
+          "error_db": -4.457,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M13",
+        "selected": 4,
+        "current": {
+          "target_db": 18.228,
+          "other_db": [
+            2.139,
+            1.279,
+            2.209
+          ],
+          "error_db": -6.696,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 17.078,
+          "other_db": [
+            1.224,
+            0.933,
+            1.683
+          ],
+          "error_db": -6.703,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 17.093,
+          "other_db": [
+            2.091,
+            1.252,
+            2.16
+          ],
+          "error_db": -6.745,
+          "passed": true
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 1,
+        "current": {
+          "target_db": 9.322,
+          "other_db": [
+            7.742,
+            2.193,
+            1.694
+          ],
+          "error_db": -5.157,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 9.0,
+          "other_db": [
+            7.205,
+            1.875,
+            1.371
+          ],
+          "error_db": -5.252,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.006,
+          "other_db": [
+            7.505,
+            2.145,
+            1.658
+          ],
+          "error_db": -5.258,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 2,
+        "current": {
+          "target_db": 2.99,
+          "other_db": [
+            2.09,
+            1.025,
+            0.71
+          ],
+          "error_db": -5.89,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.572,
+          "other_db": [
+            0.987,
+            0.583,
+            0.38
+          ],
+          "error_db": -5.108,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.067,
+          "other_db": [
+            1.469,
+            0.733,
+            0.511
+          ],
+          "error_db": -5.648,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 3,
+        "current": {
+          "target_db": 4.579,
+          "other_db": [
+            2.061,
+            1.99,
+            2.263
+          ],
+          "error_db": -6.346,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.892,
+          "other_db": [
+            1.135,
+            1.007,
+            1.438
+          ],
+          "error_db": -6.452,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.798,
+          "other_db": [
+            1.752,
+            1.692,
+            1.92
+          ],
+          "error_db": -6.359,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M14",
+        "selected": 4,
+        "current": {
+          "target_db": 5.645,
+          "other_db": [
+            0.77,
+            0.501,
+            1.24
+          ],
+          "error_db": -9.407,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.92,
+          "other_db": [
+            0.353,
+            0.267,
+            0.845
+          ],
+          "error_db": -9.226,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.14,
+          "other_db": [
+            0.718,
+            0.468,
+            1.154
+          ],
+          "error_db": -9.446,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 1,
+        "current": {
+          "target_db": 14.238,
+          "other_db": [
+            4.892,
+            4.068,
+            2.092
+          ],
+          "error_db": -6.019,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.343,
+          "other_db": [
+            3.921,
+            3.262,
+            1.224
+          ],
+          "error_db": -6.466,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 12.907,
+          "other_db": [
+            4.634,
+            3.863,
+            1.998
+          ],
+          "error_db": -6.15,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 2,
+        "current": {
+          "target_db": 5.771,
+          "other_db": [
+            1.813,
+            3.789,
+            1.258
+          ],
+          "error_db": -9.528,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.906,
+          "other_db": [
+            0.799,
+            2.719,
+            0.461
+          ],
+          "error_db": -10.596,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.426,
+          "other_db": [
+            1.462,
+            2.984,
+            1.021
+          ],
+          "error_db": -10.266,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 3,
+        "current": {
+          "target_db": 1.193,
+          "other_db": [
+            0.425,
+            1.062,
+            0.82
+          ],
+          "error_db": -9.813,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.518,
+          "other_db": [
+            0.077,
+            0.279,
+            0.191
+          ],
+          "error_db": -9.646,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.59,
+          "other_db": [
+            0.215,
+            0.528,
+            0.41
+          ],
+          "error_db": -9.721,
+          "passed": false
+        }
+      },
+      {
+        "clip": "M15",
+        "selected": 4,
+        "current": {
+          "target_db": 19.737,
+          "other_db": [
+            0.966,
+            1.35,
+            1.593
+          ],
+          "error_db": -10.026,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 19.022,
+          "other_db": [
+            0.728,
+            0.925,
+            1.3
+          ],
+          "error_db": -10.166,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 18.914,
+          "other_db": [
+            0.954,
+            1.333,
+            1.573
+          ],
+          "error_db": -10.059,
+          "passed": true
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 1,
+        "current": {
+          "target_db": 3.459,
+          "other_db": [
+            1.989,
+            3.338,
+            1.406
+          ],
+          "error_db": -6.354,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.249,
+          "other_db": [
+            1.305,
+            2.11,
+            0.628
+          ],
+          "error_db": -7.016,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.862,
+          "other_db": [
+            1.67,
+            2.766,
+            1.187
+          ],
+          "error_db": -6.709,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 2,
+        "current": {
+          "target_db": 1.004,
+          "other_db": [
+            0.782,
+            0.474,
+            0.705
+          ],
+          "error_db": -7.193,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.398,
+          "other_db": [
+            0.346,
+            0.079,
+            0.176
+          ],
+          "error_db": -6.787,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.507,
+          "other_db": [
+            0.398,
+            0.243,
+            0.36
+          ],
+          "error_db": -6.892,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 3,
+        "current": {
+          "target_db": 9.469,
+          "other_db": [
+            1.033,
+            4.43,
+            7.723
+          ],
+          "error_db": -4.405,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.866,
+          "other_db": [
+            0.61,
+            4.0,
+            6.85
+          ],
+          "error_db": -4.577,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.887,
+          "other_db": [
+            0.994,
+            4.23,
+            7.297
+          ],
+          "error_db": -4.587,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V00",
+        "selected": 4,
+        "current": {
+          "target_db": 7.617,
+          "other_db": [
+            1.156,
+            3.116,
+            4.772
+          ],
+          "error_db": -5.14,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.886,
+          "other_db": [
+            0.609,
+            2.606,
+            3.168
+          ],
+          "error_db": -5.598,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.597,
+          "other_db": [
+            1.047,
+            2.789,
+            4.225
+          ],
+          "error_db": -5.39,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 1,
+        "current": {
+          "target_db": 7.729,
+          "other_db": [
+            2.375,
+            4.642,
+            1.613
+          ],
+          "error_db": -7.499,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.208,
+          "other_db": [
+            1.812,
+            3.612,
+            0.869
+          ],
+          "error_db": -8.211,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.689,
+          "other_db": [
+            2.137,
+            4.116,
+            1.457
+          ],
+          "error_db": -7.978,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 2,
+        "current": {
+          "target_db": 3.108,
+          "other_db": [
+            1.01,
+            7.208,
+            2.372
+          ],
+          "error_db": -4.433,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.707,
+          "other_db": [
+            0.428,
+            5.855,
+            1.625
+          ],
+          "error_db": -4.761,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.78,
+          "other_db": [
+            0.914,
+            6.256,
+            2.13
+          ],
+          "error_db": -4.804,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 3,
+        "current": {
+          "target_db": 11.393,
+          "other_db": [
+            4.795,
+            2.443,
+            2.663
+          ],
+          "error_db": -6.864,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 10.365,
+          "other_db": [
+            3.488,
+            1.939,
+            1.906
+          ],
+          "error_db": -7.524,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 9.782,
+          "other_db": [
+            4.326,
+            2.234,
+            2.432
+          ],
+          "error_db": -7.231,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V01",
+        "selected": 4,
+        "current": {
+          "target_db": 8.32,
+          "other_db": [
+            2.391,
+            1.185,
+            1.458
+          ],
+          "error_db": -5.998,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.336,
+          "other_db": [
+            1.427,
+            0.912,
+            0.851
+          ],
+          "error_db": -5.629,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 7.639,
+          "other_db": [
+            2.253,
+            1.121,
+            1.379
+          ],
+          "error_db": -5.96,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 1,
+        "current": {
+          "target_db": 3.257,
+          "other_db": [
+            1.484,
+            1.489,
+            2.438
+          ],
+          "error_db": -9.525,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.799,
+          "other_db": [
+            0.871,
+            0.994,
+            2.08
+          ],
+          "error_db": -10.065,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.744,
+          "other_db": [
+            1.271,
+            1.275,
+            2.069
+          ],
+          "error_db": -10.015,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 2,
+        "current": {
+          "target_db": 2.17,
+          "other_db": [
+            2.128,
+            1.178,
+            2.019
+          ],
+          "error_db": -4.68,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.572,
+          "other_db": [
+            1.377,
+            0.701,
+            1.645
+          ],
+          "error_db": -4.39,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.824,
+          "other_db": [
+            1.789,
+            0.999,
+            1.699
+          ],
+          "error_db": -4.641,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 3,
+        "current": {
+          "target_db": 3.215,
+          "other_db": [
+            3.266,
+            3.738,
+            2.051
+          ],
+          "error_db": -3.589,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.05,
+          "other_db": [
+            2.688,
+            3.362,
+            1.647
+          ],
+          "error_db": -3.647,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.053,
+          "other_db": [
+            3.101,
+            3.545,
+            1.954
+          ],
+          "error_db": -3.643,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V02",
+        "selected": 4,
+        "current": {
+          "target_db": 1.601,
+          "other_db": [
+            1.95,
+            2.152,
+            1.263
+          ],
+          "error_db": -4.673,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.115,
+          "other_db": [
+            1.132,
+            1.503,
+            0.673
+          ],
+          "error_db": -4.557,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.305,
+          "other_db": [
+            1.585,
+            1.745,
+            1.034
+          ],
+          "error_db": -4.736,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 1,
+        "current": {
+          "target_db": 13.701,
+          "other_db": [
+            0.826,
+            5.032,
+            2.061
+          ],
+          "error_db": -7.796,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.587,
+          "other_db": [
+            0.668,
+            4.832,
+            1.688
+          ],
+          "error_db": -7.938,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.379,
+          "other_db": [
+            0.818,
+            4.966,
+            2.039
+          ],
+          "error_db": -7.832,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 2,
+        "current": {
+          "target_db": 0.702,
+          "other_db": [
+            0.244,
+            1.667,
+            0.787
+          ],
+          "error_db": -2.401,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.459,
+          "other_db": [
+            0.012,
+            0.902,
+            0.379
+          ],
+          "error_db": -2.213,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.55,
+          "other_db": [
+            0.192,
+            1.288,
+            0.622
+          ],
+          "error_db": -2.312,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 3,
+        "current": {
+          "target_db": 0.886,
+          "other_db": [
+            0.776,
+            1.191,
+            1.559
+          ],
+          "error_db": -9.829,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.232,
+          "other_db": [
+            0.172,
+            0.845,
+            0.888
+          ],
+          "error_db": -9.817,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.706,
+          "other_db": [
+            0.619,
+            0.946,
+            1.239
+          ],
+          "error_db": -10.197,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V03",
+        "selected": 4,
+        "current": {
+          "target_db": 3.401,
+          "other_db": [
+            1.929,
+            1.483,
+            1.981
+          ],
+          "error_db": -7.016,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.971,
+          "other_db": [
+            0.885,
+            1.191,
+            1.155
+          ],
+          "error_db": -7.362,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.718,
+          "other_db": [
+            1.564,
+            1.209,
+            1.606
+          ],
+          "error_db": -7.114,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 1,
+        "current": {
+          "target_db": 5.936,
+          "other_db": [
+            7.249,
+            2.319,
+            4.192
+          ],
+          "error_db": -5.522,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.122,
+          "other_db": [
+            5.365,
+            1.686,
+            3.133
+          ],
+          "error_db": -6.263,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.95,
+          "other_db": [
+            5.961,
+            2.0,
+            3.555
+          ],
+          "error_db": -6.176,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 2,
+        "current": {
+          "target_db": 9.746,
+          "other_db": [
+            4.299,
+            0.927,
+            5.067
+          ],
+          "error_db": -5.915,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 8.875,
+          "other_db": [
+            3.531,
+            0.478,
+            4.303
+          ],
+          "error_db": -6.251,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 8.933,
+          "other_db": [
+            4.039,
+            0.881,
+            4.746
+          ],
+          "error_db": -6.261,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 3,
+        "current": {
+          "target_db": 4.435,
+          "other_db": [
+            1.792,
+            0.829,
+            2.413
+          ],
+          "error_db": -5.915,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.648,
+          "other_db": [
+            1.019,
+            0.225,
+            1.676
+          ],
+          "error_db": -6.068,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.738,
+          "other_db": [
+            1.546,
+            0.721,
+            2.07
+          ],
+          "error_db": -6.16,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V04",
+        "selected": 4,
+        "current": {
+          "target_db": 7.758,
+          "other_db": [
+            3.615,
+            3.965,
+            4.122
+          ],
+          "error_db": -3.818,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.519,
+          "other_db": [
+            2.724,
+            2.176,
+            3.385
+          ],
+          "error_db": -3.678,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.705,
+          "other_db": [
+            3.223,
+            3.528,
+            3.665
+          ],
+          "error_db": -3.851,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 1,
+        "current": {
+          "target_db": 1.984,
+          "other_db": [
+            1.48,
+            2.387,
+            0.687
+          ],
+          "error_db": -5.588,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.655,
+          "other_db": [
+            1.009,
+            1.767,
+            0.143
+          ],
+          "error_db": -5.632,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.737,
+          "other_db": [
+            1.3,
+            2.083,
+            0.607
+          ],
+          "error_db": -5.71,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 2,
+        "current": {
+          "target_db": 2.285,
+          "other_db": [
+            1.114,
+            1.697,
+            1.315
+          ],
+          "error_db": -11.114,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.207,
+          "other_db": [
+            0.465,
+            0.877,
+            0.259
+          ],
+          "error_db": -11.7,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.354,
+          "other_db": [
+            0.678,
+            1.019,
+            0.796
+          ],
+          "error_db": -11.826,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 3,
+        "current": {
+          "target_db": 5.124,
+          "other_db": [
+            2.879,
+            4.24,
+            3.959
+          ],
+          "error_db": -4.144,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.295,
+          "other_db": [
+            2.582,
+            3.792,
+            2.039
+          ],
+          "error_db": -4.3,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.372,
+          "other_db": [
+            2.503,
+            3.646,
+            3.412
+          ],
+          "error_db": -4.328,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V05",
+        "selected": 4,
+        "current": {
+          "target_db": 22.296,
+          "other_db": [
+            1.945,
+            1.831,
+            3.699
+          ],
+          "error_db": -8.24,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 21.846,
+          "other_db": [
+            1.568,
+            1.528,
+            2.825
+          ],
+          "error_db": -8.926,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 20.397,
+          "other_db": [
+            1.901,
+            1.79,
+            3.606
+          ],
+          "error_db": -8.354,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 1,
+        "current": {
+          "target_db": 6.314,
+          "other_db": [
+            2.124,
+            2.656,
+            2.738
+          ],
+          "error_db": -2.776,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 5.76,
+          "other_db": [
+            1.587,
+            2.217,
+            2.279
+          ],
+          "error_db": -2.423,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.068,
+          "other_db": [
+            2.06,
+            2.573,
+            2.652
+          ],
+          "error_db": -2.752,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 2,
+        "current": {
+          "target_db": 5.1,
+          "other_db": [
+            2.14,
+            2.208,
+            2.134
+          ],
+          "error_db": -7.832,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.498,
+          "other_db": [
+            1.1,
+            1.668,
+            1.487
+          ],
+          "error_db": -8.346,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.218,
+          "other_db": [
+            1.822,
+            1.878,
+            1.817
+          ],
+          "error_db": -8.074,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 3,
+        "current": {
+          "target_db": 3.363,
+          "other_db": [
+            3.589,
+            2.662,
+            1.108
+          ],
+          "error_db": -6.228,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.678,
+          "other_db": [
+            2.421,
+            1.833,
+            0.497
+          ],
+          "error_db": -6.675,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.855,
+          "other_db": [
+            3.041,
+            2.274,
+            0.959
+          ],
+          "error_db": -6.78,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V06",
+        "selected": 4,
+        "current": {
+          "target_db": 4.174,
+          "other_db": [
+            5.537,
+            2.769,
+            3.458
+          ],
+          "error_db": -5.438,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.767,
+          "other_db": [
+            4.176,
+            1.831,
+            2.699
+          ],
+          "error_db": -6.347,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.486,
+          "other_db": [
+            4.559,
+            2.344,
+            2.908
+          ],
+          "error_db": -6.236,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 1,
+        "current": {
+          "target_db": 2.126,
+          "other_db": [
+            3.33,
+            1.094,
+            1.765
+          ],
+          "error_db": -6.964,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 1.576,
+          "other_db": [
+            1.424,
+            0.764,
+            1.213
+          ],
+          "error_db": -8.521,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.338,
+          "other_db": [
+            2.048,
+            0.704,
+            1.119
+          ],
+          "error_db": -8.3,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 2,
+        "current": {
+          "target_db": 18.844,
+          "other_db": [
+            2.617,
+            1.672,
+            1.7
+          ],
+          "error_db": -6.811,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 18.729,
+          "other_db": [
+            2.433,
+            1.467,
+            1.464
+          ],
+          "error_db": -6.868,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 18.692,
+          "other_db": [
+            2.61,
+            1.667,
+            1.696
+          ],
+          "error_db": -6.81,
+          "passed": true
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 3,
+        "current": {
+          "target_db": 0.421,
+          "other_db": [
+            0.402,
+            1.315,
+            0.349
+          ],
+          "error_db": -7.046,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 0.138,
+          "other_db": [
+            0.07,
+            0.23,
+            0.061
+          ],
+          "error_db": -7.192,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 0.082,
+          "other_db": [
+            0.079,
+            0.255,
+            0.067
+          ],
+          "error_db": -7.136,
+          "passed": false
+        }
+      },
+      {
+        "clip": "V07",
+        "selected": 4,
+        "current": {
+          "target_db": 2.359,
+          "other_db": [
+            1.847,
+            3.529,
+            1.491
+          ],
+          "error_db": -7.25,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.016,
+          "other_db": [
+            1.236,
+            1.692,
+            1.147
+          ],
+          "error_db": -8.907,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 1.641,
+          "other_db": [
+            1.298,
+            2.411,
+            1.054
+          ],
+          "error_db": -8.699,
+          "passed": false
+        }
+      }
+    ],
+    "stadium": [
+      {
+        "clip": "S00",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 18.996,
+          "other_db": [
+            4.468
+          ],
+          "error_db": -4.311,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 16.753,
+          "other_db": [
+            3.412
+          ],
+          "error_db": -4.797,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 16.245,
+          "other_db": [
+            4.197
+          ],
+          "error_db": -4.593,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S01",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 4.557,
+          "other_db": [
+            0.52,
+            2.52
+          ],
+          "error_db": -1.635,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.651,
+          "other_db": [
+            0.302,
+            1.191
+          ],
+          "error_db": -1.044,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 4.046,
+          "other_db": [
+            0.473,
+            2.267
+          ],
+          "error_db": -1.517,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S02",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 21.214,
+          "other_db": [
+            2.606,
+            0.511,
+            0.281
+          ],
+          "error_db": -12.354,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 19.578,
+          "other_db": [
+            2.15,
+            0.387,
+            0.163
+          ],
+          "error_db": -12.445,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 19.554,
+          "other_db": [
+            2.545,
+            0.5,
+            0.276
+          ],
+          "error_db": -12.433,
+          "passed": true
+        }
+      },
+      {
+        "clip": "S03",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 38.414,
+          "other_db": [
+            0.776
+          ],
+          "error_db": -10.847,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 35.33,
+          "other_db": [
+            0.739
+          ],
+          "error_db": -10.917,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 35.235,
+          "other_db": [
+            0.772
+          ],
+          "error_db": -10.88,
+          "passed": true
+        }
+      },
+      {
+        "clip": "S06",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 17.587,
+          "other_db": [
+            1.353
+          ],
+          "error_db": -5.42,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 16.291,
+          "other_db": [
+            0.765
+          ],
+          "error_db": -4.977,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 16.581,
+          "other_db": [
+            1.326
+          ],
+          "error_db": -5.374,
+          "passed": true
+        }
+      },
+      {
+        "clip": "S07",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 7.201,
+          "other_db": [
+            1.97,
+            4.202
+          ],
+          "error_db": -2.959,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.344,
+          "other_db": [
+            1.386,
+            3.208
+          ],
+          "error_db": -2.551,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.825,
+          "other_db": [
+            1.894,
+            4.019
+          ],
+          "error_db": -2.986,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S08",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 12.373,
+          "other_db": [
+            3.997,
+            11.163,
+            0.859
+          ],
+          "error_db": -5.675,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 11.509,
+          "other_db": [
+            3.314,
+            10.231,
+            0.542
+          ],
+          "error_db": -5.942,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 11.418,
+          "other_db": [
+            3.812,
+            10.364,
+            0.826
+          ],
+          "error_db": -5.917,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S09",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 30.396,
+          "other_db": [
+            0.134
+          ],
+          "error_db": -16.153,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 27.557,
+          "other_db": [
+            0.096
+          ],
+          "error_db": -15.443,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 28.473,
+          "other_db": [
+            0.133
+          ],
+          "error_db": -16.17,
+          "passed": true
+        }
+      },
+      {
+        "clip": "S12",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 14.311,
+          "other_db": [
+            5.477
+          ],
+          "error_db": -4.186,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 13.125,
+          "other_db": [
+            4.834
+          ],
+          "error_db": -4.183,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 13.338,
+          "other_db": [
+            5.264
+          ],
+          "error_db": -4.302,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S13",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 15.859,
+          "other_db": [
+            11.183,
+            0.798
+          ],
+          "error_db": -5.032,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 14.7,
+          "other_db": [
+            9.247,
+            0.401
+          ],
+          "error_db": -5.424,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 14.254,
+          "other_db": [
+            10.337,
+            0.766
+          ],
+          "error_db": -5.276,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S14",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 3.181,
+          "other_db": [
+            2.845,
+            2.105,
+            3.866
+          ],
+          "error_db": -5.281,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.018,
+          "other_db": [
+            2.148,
+            1.069,
+            2.294
+          ],
+          "error_db": -5.369,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.478,
+          "other_db": [
+            2.226,
+            1.662,
+            2.984
+          ],
+          "error_db": -5.741,
+          "passed": false
+        }
+      },
+      {
+        "clip": "S15",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 39.657,
+          "other_db": [
+            0.703
+          ],
+          "error_db": -13.385,
+          "passed": true
+        },
+        "protect": {
+          "target_db": 36.518,
+          "other_db": [
+            0.361
+          ],
+          "error_db": -14.23,
+          "passed": true
+        },
+        "matched": {
+          "target_db": 33.593,
+          "other_db": [
+            0.696
+          ],
+          "error_db": -13.459,
+          "passed": true
+        }
+      }
+    ],
+    "replays": [
+      {
+        "clip": "F05",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 2.881,
+          "other_db": [
+            8.264
+          ],
+          "error_db": -0.513,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 2.604,
+          "other_db": [
+            5.625
+          ],
+          "error_db": -1.083,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 2.478,
+          "other_db": [
+            6.737
+          ],
+          "error_db": -0.929,
+          "passed": false
+        }
+      },
+      {
+        "clip": "F23",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 7.5,
+          "other_db": [
+            7.359
+          ],
+          "error_db": -2.157,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 7.137,
+          "other_db": [
+            5.47
+          ],
+          "error_db": -2.778,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.552,
+          "other_db": [
+            6.436
+          ],
+          "error_db": -2.467,
+          "passed": false
+        }
+      },
+      {
+        "clip": "N06",
+        "selected": 1,
+        "filter": "wide",
+        "current": {
+          "target_db": 7.094,
+          "other_db": [
+            16.209
+          ],
+          "error_db": -0.166,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 6.974,
+          "other_db": [
+            14.856
+          ],
+          "error_db": -0.258,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 6.961,
+          "other_db": [
+            15.649
+          ],
+          "error_db": -0.248,
+          "passed": false
+        }
+      },
+      {
+        "clip": "N08",
+        "selected": 1,
+        "filter": "wide",
+        "current": {
+          "target_db": 5.495,
+          "other_db": [
+            12.595
+          ],
+          "error_db": -0.095,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 4.865,
+          "other_db": [
+            10.649
+          ],
+          "error_db": -0.199,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 5.319,
+          "other_db": [
+            11.962
+          ],
+          "error_db": -0.224,
+          "passed": false
+        }
+      },
+      {
+        "clip": "N20",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": 4.741,
+          "other_db": [
+            7.971
+          ],
+          "error_db": 2.853,
+          "passed": false
+        },
+        "protect": {
+          "target_db": 3.098,
+          "other_db": [
+            5.343
+          ],
+          "error_db": 3.609,
+          "passed": false
+        },
+        "matched": {
+          "target_db": 3.614,
+          "other_db": [
+            5.778
+          ],
+          "error_db": 3.016,
+          "passed": false
+        }
+      },
+      {
+        "clip": "D12",
+        "selected": 1,
+        "filter": "legacy",
+        "current": {
+          "target_db": null,
+          "other_db": [
+            3.888
+          ],
+          "error_db": -7.176,
+          "passed": false
+        },
+        "protect": {
+          "target_db": null,
+          "other_db": [
+            2.474
+          ],
+          "error_db": -9.365,
+          "passed": true
+        },
+        "matched": {
+          "target_db": null,
+          "other_db": [
+            2.859
+          ],
+          "error_db": -9.365,
+          "passed": true
+        }
+      }
+    ]
+  }
+}

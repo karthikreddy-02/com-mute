@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Com-Mute · Four voices</title>
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;background:#0e1919;color:#f5fbf9;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:clamp(16px,5vw,42px)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:#a5f3ca;font-weight:700}
+h1{letter-spacing:-.045em;font-size:clamp(26px,5vw,38px);margin:20px 0 5px}
+p,small{color:#bed2cf}p{margin:0 0 16px}small{font-size:13px}
+button,select{border:1px solid #44605b;border-radius:9px;background:#243936;color:inherit;
+  font:inherit;cursor:pointer;padding:9px 6px;min-width:0}
+select{width:100%;padding:10px}
+button:hover,select:hover{border-color:#a5f3ca}
+button[aria-pressed=true]{color:#10201e;background:#a5f3ca;border-color:transparent}
+section{background:#192b29;border-radius:18px;margin:16px 0;padding:clamp(12px,3vw,22px)}
+#voices,#tracks{display:grid;gap:7px;grid-template-columns:repeat(4,1fr);margin:8px 0 16px}
+#tracks{grid-template-columns:repeat(3,1fr);margin-bottom:6px}
+audio{width:100%;margin:10px 0 4px}
+table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{border-bottom:1px solid #34504b;padding:9px 3px}
+th:first-child,td:first-child{text-align:left}
+td[data-selected=true],th[data-selected=true],a{color:#a5f3ca}
+td[data-missed=true]{color:#ffbe89}
+#scope{display:block;margin:12px 0 21px}
+@media(max-width:550px){#tracks{grid-template-columns:repeat(2,1fr)}button,select{font-size:14px}table{font-size:13px}}
+</style>
+<main>
+<header>Com-Mute <small>Offline listening test</small></header>
+<h1>Mute one voice. Hear the other three.</h1>
+<p>Hear the selected voice alone. Compare it with the model estimate. Then try both mutes.</p>
+<select id="case" aria-label="Test recording"></select>
+<section>
+<strong>Choose a voice to mute</strong>
+<div role="group" aria-label="Selected voice" id="voices"></div>
+<p id="match"></p>
+<div role="group" aria-label="Play a track" id="tracks"></div>
+<audio id="player" controls preload="metadata"></audio>
+<div class="line"><small id="status" role="status"></small><label><input id="loop" type="checkbox"> Repeat</label></div>
+</section>
+<table>
+<thead><tr><th>Loss in dB</th><th>Voice 1</th><th>Voice 2</th><th>Voice 3</th><th>Voice 4</th></tr></thead>
+<tbody id="loss"></tbody>
+</table>
+<small id="scope"></small>
+<p>Orange marks missed goals. The selected voice must lose at least 15 dB. Each other voice can lose up to 3 dB.</p>
+<small>The ideal mix uses the original recordings without the selected voice.
+We trimmed, mixed and filtered <a href="https://www.openslr.org/12/">LibriSpeech</a> by Panayotov, Chen, Povey and Khudanpur
+and <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">stadium audio</a> by Work With Sounds / Torsten Nilsson.
+Both sources use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>
+</main>
+<script>
+const clips = __CLIPS__;
+const labels = {sample:'Voice alone', estimate:'Model estimate', original:'Original mix',
+                current:'Current mute', protect:'Protect three', ideal:'Ideal mix'};
+const el = id => document.getElementById(id);
+const player = el('player');
+const selector = el('case');
+let clip, selected, mode;
+function button(group, key, title, click) {
+    const b = document.createElement('button');
+    b.dataset.key = key;
+    b.textContent = title;
+    b.onclick = click;
+    el(group).append(b);
+}
+function mark(group, key) {
+    for (const b of el(group).children) b.setAttribute('aria-pressed', String(b.dataset.key === String(key)));
+}
+function sound(key, play) {
+    const position = play && !player.paused && key !== 'sample' && mode !== 'sample' ? player.currentTime : 0;
+    player.pause();
+    mode = key;
+    mark('tracks', key);
+    player.src = clip.audio[key === 'original' ? key : key + selected];
+    player.currentTime = position;
+    el('status').textContent = labels[key] + ' · Voice ' + (selected + 1) + ' selected';
+    if (play) player.play().catch(error => {
+        if (error.name !== 'AbortError') el('status').textContent = 'Press Play to start the recording.';
+    });
+}
+function choose(i) {
+    selected = i;
+    mark('voices', i);
+    const match = clip.closest[i];
+    el('match').textContent = match ? 'The estimate for Voice ' + (i+1) + ' most closely matches Voice ' + match + '.'
+                                    : 'The model produced silence.';
+    el('loss').replaceChildren();
+    const headings = document.querySelectorAll('thead th');
+    for (let k=0; k<4; k++) headings[k+1].dataset.selected = k === i;
+    for (const key of ['current','protect']) {
+        const score = clip.scores[i][key];
+        const values = score.other_db.slice();
+        values.splice(i, 0, score.target_db);
+        const row = el('loss').insertRow();
+        row.insertCell().textContent = labels[key];
+        values.forEach((value, j) => {
+            const cell = row.insertCell();
+            cell.dataset.selected = j === i;
+            cell.dataset.missed = j === i ? value < 15 : value > 3;
+            cell.textContent = value.toFixed(2);
+        });
+    }
+}
+function show() {
+    clip = clips[selector.value];
+    choose(clip.selection - 1);
+    el('scope').textContent = selector.value === 'demo' ? 'Scores cover the full 13 seconds.'
+        : 'Playback covers all 3 seconds. Scores cover only moments when all four speak.';
+    sound('original', false);
+}
+for (const [id, scene] of Object.entries(clips)) selector.add(new Option(id + ' · ' + scene.title, id));
+for (let i=0; i<4; i++) button('voices', i, 'Voice ' + (i+1), () => {
+    choose(i);
+    sound(mode, !player.paused);
+});
+for (const [key, title] of Object.entries(labels)) button('tracks', key, title, () => sound(key, true));
+selector.onchange = show;
+el('loop').onchange = () => { player.loop = el('loop').checked; };
+show();
+</script>
+</html>
